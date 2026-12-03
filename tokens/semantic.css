@@ -1,0 +1,105 @@
+/* Semantic typography styles and spacing. Generated from semantic.tokens.json. Do not edit by hand.
+   Load after tokens.css. Use a class (.type-text-md) or the variables (font: var(--text-style-text-md-font)). */
+:root {
+  /* text styles: font shorthand + letter-spacing */
+  --text-style-label-lg-font: var(--font-weight-medium) var(--font-size-300)/var(--line-height-lead-03) var(--font-family-primary);
+  --text-style-label-lg-letter-spacing: var(--letter-spacing-none);
+  --text-style-label-lg-strong-font: var(--font-weight-bold) var(--font-size-300)/var(--line-height-lead-03) var(--font-family-primary);
+  --text-style-label-lg-strong-letter-spacing: var(--letter-spacing-none);
+  --text-style-label-md-font: var(--font-weight-medium) var(--font-size-200)/var(--line-height-lead-02) var(--font-family-primary);
+  --text-style-label-md-letter-spacing: var(--letter-spacing-none);
+  --text-style-label-md-strong-font: var(--font-weight-bold) var(--font-size-200)/var(--line-height-lead-02) var(--font-family-primary);
+  --text-style-label-md-strong-letter-spacing: var(--letter-spacing-none);
+  --text-style-label-sm-font: var(--font-weight-medium) var(--font-size-100)/var(--line-height-lead-01) var(--font-family-primary);
+  --text-style-label-sm-letter-spacing: var(--letter-spacing-none);
+  --text-style-label-sm-strong-font: var(--font-weight-bold) var(--font-size-100)/var(--line-height-lead-01) var(--font-family-primary);
+  --text-style-label-sm-strong-letter-spacing: var(--letter-spacing-none);
+  --text-style-label-lg-regular-font: var(--font-weight-regular) var(--font-size-300)/var(--line-height-lead-03) var(--font-family-primary);
+  --text-style-label-lg-regular-letter-spacing: var(--letter-spacing-none);
+  --text-style-label-md-regular-font: var(--font-weight-regular) var(--font-size-200)/var(--line-height-lead-02) var(--font-family-primary);
+  --text-style-label-md-regular-letter-spacing: var(--letter-spacing-none);
+  --text-style-label-sm-regular-font: var(--font-weight-regular) var(--font-size-100)/var(--line-height-lead-01) var(--font-family-primary);
+  --text-style-label-sm-regular-letter-spacing: var(--letter-spacing-none);
+  --text-style-text-lg-font: var(--font-weight-regular) var(--font-size-300)/var(--line-height-lead-05) var(--font-family-primary);
+  --text-style-text-lg-letter-spacing: var(--letter-spacing-none);
+  --text-style-text-lg-strong-font: var(--font-weight-bold) var(--font-size-300)/var(--line-height-lead-05) var(--font-family-primary);
+  --text-style-text-lg-strong-letter-spacing: var(--letter-spacing-none);
+  --text-style-text-md-font: var(--font-weight-regular) var(--font-size-200)/var(--line-height-lead-04) var(--font-family-primary);
+  --text-style-text-md-letter-spacing: var(--letter-spacing-none);
+  --text-style-text-md-strong-font: var(--font-weight-bold) var(--font-size-200)/var(--line-height-lead-04) var(--font-family-primary);
+  --text-style-text-md-strong-letter-spacing: var(--letter-spacing-none);
+  --text-style-text-sm-font: var(--font-weight-regular) var(--font-size-100)/var(--line-height-lead-02) var(--font-family-primary);
+  --text-style-text-sm-letter-spacing: var(--letter-spacing-none);
+  --text-style-text-sm-strong-font: var(--font-weight-bold) var(--font-size-100)/var(--line-height-lead-02) var(--font-family-primary);
+  --text-style-text-sm-strong-letter-spacing: var(--letter-spacing-none);
+  --text-style-titling-title-lg-font: var(--font-weight-bold) var(--font-size-550)/var(--line-height-lead-07) var(--font-family-primary);
+  --text-style-titling-title-lg-letter-spacing: var(--letter-spacing-none);
+  --text-style-titling-title-sm-font: var(--font-weight-bold) var(--font-size-400)/var(--line-height-lead-05) var(--font-family-primary);
+  --text-style-titling-title-sm-letter-spacing: var(--letter-spacing-none);
+  --text-style-titling-eyebrow-font: var(--font-weight-medium) var(--font-size-200)/var(--line-height-lead-01) var(--font-family-primary);
+  --text-style-titling-eyebrow-letter-spacing: var(--letter-spacing-loosened);
+  --text-style-display-sm-strong-font: var(--font-weight-bold) var(--font-size-600)/var(--line-height-lead-07) var(--font-family-primary);
+  --text-style-display-sm-strong-letter-spacing: var(--letter-spacing-none);
+  --text-style-display-sm-subtle-font: var(--font-weight-regular) var(--font-size-600)/var(--line-height-lead-07) var(--font-family-primary);
+  --text-style-display-sm-subtle-letter-spacing: var(--letter-spacing-none);
+  --text-style-display-lg-strong-font: var(--font-weight-bold) var(--font-size-1000)/var(--line-height-lead-09) var(--font-family-primary);
+  --text-style-display-lg-strong-letter-spacing: var(--letter-spacing-none);
+  --text-style-display-lg-subtle-font: var(--font-weight-regular) var(--font-size-1000)/var(--line-height-lead-09) var(--font-family-primary);
+  --text-style-display-lg-subtle-letter-spacing: var(--letter-spacing-none);
+
+  /* space-inset: Padding inside a component (all sides). */
+  --space-inset-2xs: var(--space-0-125);
+  --space-inset-xs: var(--space-0-25);
+  --space-inset-sm: var(--space-0-5);
+  --space-inset-md: var(--space-0-75);
+  --space-inset-lg: var(--space-1);
+  --space-inset-xl: var(--space-1-5);
+  --space-inset-2xl: var(--space-2);
+
+  /* space-stack: Vertical gap between stacked elements. */
+  --space-stack-2xs: var(--space-0-125);
+  --space-stack-xs: var(--space-0-25);
+  --space-stack-sm: var(--space-0-5);
+  --space-stack-md: var(--space-1);
+  --space-stack-lg: var(--space-1-5);
+  --space-stack-xl: var(--space-2);
+  --space-stack-2xl: var(--space-3);
+
+  /* space-inline: Horizontal gap between elements in a row. */
+  --space-inline-2xs: var(--space-0-125);
+  --space-inline-xs: var(--space-0-25);
+  --space-inline-sm: var(--space-0-5);
+  --space-inline-md: var(--space-0-75);
+  --space-inline-lg: var(--space-1);
+  --space-inline-xl: var(--space-1-5);
+
+  /* space-layout: Page-level spacing. */
+  --space-layout-gutter-compact: var(--space-1);
+  --space-layout-gutter: var(--space-1-5);
+  --space-layout-section: var(--space-3);
+  --space-layout-section-lg: var(--space-4);
+}
+
+/* text style classes */
+.type-label-lg { font: var(--text-style-label-lg-font); letter-spacing: var(--text-style-label-lg-letter-spacing); }
+.type-label-lg-strong { font: var(--text-style-label-lg-strong-font); letter-spacing: var(--text-style-label-lg-strong-letter-spacing); }
+.type-label-md { font: var(--text-style-label-md-font); letter-spacing: var(--text-style-label-md-letter-spacing); }
+.type-label-md-strong { font: var(--text-style-label-md-strong-font); letter-spacing: var(--text-style-label-md-strong-letter-spacing); }
+.type-label-sm { font: var(--text-style-label-sm-font); letter-spacing: var(--text-style-label-sm-letter-spacing); }
+.type-label-sm-strong { font: var(--text-style-label-sm-strong-font); letter-spacing: var(--text-style-label-sm-strong-letter-spacing); }
+.type-label-lg-regular { font: var(--text-style-label-lg-regular-font); letter-spacing: var(--text-style-label-lg-regular-letter-spacing); }
+.type-label-md-regular { font: var(--text-style-label-md-regular-font); letter-spacing: var(--text-style-label-md-regular-letter-spacing); }
+.type-label-sm-regular { font: var(--text-style-label-sm-regular-font); letter-spacing: var(--text-style-label-sm-regular-letter-spacing); }
+.type-text-lg { font: var(--text-style-text-lg-font); letter-spacing: var(--text-style-text-lg-letter-spacing); }
+.type-text-lg-strong { font: var(--text-style-text-lg-strong-font); letter-spacing: var(--text-style-text-lg-strong-letter-spacing); }
+.type-text-md { font: var(--text-style-text-md-font); letter-spacing: var(--text-style-text-md-letter-spacing); }
+.type-text-md-strong { font: var(--text-style-text-md-strong-font); letter-spacing: var(--text-style-text-md-strong-letter-spacing); }
+.type-text-sm { font: var(--text-style-text-sm-font); letter-spacing: var(--text-style-text-sm-letter-spacing); }
+.type-text-sm-strong { font: var(--text-style-text-sm-strong-font); letter-spacing: var(--text-style-text-sm-strong-letter-spacing); }
+.type-titling-title-lg { font: var(--text-style-titling-title-lg-font); letter-spacing: var(--text-style-titling-title-lg-letter-spacing); }
+.type-titling-title-sm { font: var(--text-style-titling-title-sm-font); letter-spacing: var(--text-style-titling-title-sm-letter-spacing); }
+.type-titling-eyebrow { font: var(--text-style-titling-eyebrow-font); letter-spacing: var(--text-style-titling-eyebrow-letter-spacing); font-variant-caps: small-caps; }
+.type-display-sm-strong { font: var(--text-style-display-sm-strong-font); letter-spacing: var(--text-style-display-sm-strong-letter-spacing); }
+.type-display-sm-subtle { font: var(--text-style-display-sm-subtle-font); letter-spacing: var(--text-style-display-sm-subtle-letter-spacing); }
+.type-display-lg-strong { font: var(--text-style-display-lg-strong-font); letter-spacing: var(--text-style-display-lg-strong-letter-spacing); }
+.type-display-lg-subtle { font: var(--text-style-display-lg-subtle-font); letter-spacing: var(--text-style-display-lg-subtle-letter-spacing); }

@@ -1,0 +1,857 @@
+{
+  "$description": "Global (primitive) tokens, transcribed from the Figma 'Global' collection. Semantic aliases should reference these, e.g. {color.blue.500}.",
+  "space": {
+    "$type": "dimension",
+    "0": {
+      "$value": "0px"
+    },
+    "0-125": {
+      "$value": "2px"
+    },
+    "0-25": {
+      "$value": "4px"
+    },
+    "0-5": {
+      "$value": "8px"
+    },
+    "0-75": {
+      "$value": "12px"
+    },
+    "1": {
+      "$value": "16px"
+    },
+    "1-25": {
+      "$value": "20px"
+    },
+    "1-5": {
+      "$value": "24px"
+    },
+    "2": {
+      "$value": "32px"
+    },
+    "2-5": {
+      "$value": "40px"
+    },
+    "3": {
+      "$value": "48px"
+    },
+    "4": {
+      "$value": "64px"
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "50": {
+      "$value": "4px"
+    },
+    "100": {
+      "$value": "8px"
+    },
+    "150": {
+      "$value": "12px"
+    },
+    "200": {
+      "$value": "16px"
+    },
+    "300": {
+      "$value": "20px"
+    },
+    "400": {
+      "$value": "24px"
+    },
+    "500": {
+      "$value": "28px"
+    },
+    "550": {
+      "$value": "32px"
+    },
+    "600": {
+      "$value": "36px"
+    },
+    "700": {
+      "$value": "40px"
+    },
+    "750": {
+      "$value": "44px"
+    },
+    "800": {
+      "$value": "48px"
+    },
+    "850": {
+      "$value": "56px"
+    },
+    "900": {
+      "$value": "60px"
+    },
+    "1000": {
+      "$value": "96px"
+    },
+    "1100": {
+      "$value": "144px"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px"
+    },
+    "standard": {
+      "$value": "1px"
+    },
+    "thick": {
+      "$value": "2px"
+    }
+  },
+  "corner-radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px"
+    },
+    "100": {
+      "$value": "2px"
+    },
+    "200": {
+      "$value": "4px"
+    },
+    "300": {
+      "$value": "6px"
+    },
+    "400": {
+      "$value": "8px"
+    },
+    "rounded": {
+      "$value": "9999px"
+    }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "$description": "App-level default. Each application may override this (redefine --font-family-primary).",
+    "$extensions": {
+      "themeable": true
+    },
+    "primary": {
+      "$value": "Roboto"
+    }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "100": {
+      "$value": "12px"
+    },
+    "200": {
+      "$value": "14px"
+    },
+    "300": {
+      "$value": "16px"
+    },
+    "400": {
+      "$value": "20px"
+    },
+    "500": {
+      "$value": "24px"
+    },
+    "550": {
+      "$value": "26px"
+    },
+    "600": {
+      "$value": "28px"
+    },
+    "800": {
+      "$value": "30px"
+    },
+    "900": {
+      "$value": "36px"
+    },
+    "1000": {
+      "$value": "42px"
+    },
+    "$description": "App-level defaults: each application may override the values; keep the names.",
+    "$extensions": {
+      "themeable": true
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "$description": "App-level defaults tuned for the default font (variable weights). Each application may override the values; keep the names.",
+    "$extensions": {
+      "themeable": true
+    },
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500,
+      "$description": "Typed as a string (T) in Figma; stored here as a number."
+    },
+    "bold": {
+      "$value": 600
+    }
+  },
+  "letter-spacing": {
+    "$type": "number",
+    "$description": "Multiplier of the font size (em). Figma shows 0.65, meaning 0.65% of font size = 0.0065em (confirmed by PJ). App-level defaults: each application may override the values; keep the names.",
+    "$extensions": {
+      "css-unit": "em",
+      "themeable": true
+    },
+    "none": {
+      "$value": 0
+    },
+    "loosened": {
+      "$value": 0.0065
+    }
+  },
+  "line-height": {
+    "$type": "dimension",
+    "lead-000": {
+      "$value": "12px"
+    },
+    "lead-00": {
+      "$value": "14px"
+    },
+    "lead-01": {
+      "$value": "16px"
+    },
+    "lead-02": {
+      "$value": "18px"
+    },
+    "lead-03": {
+      "$value": "20px"
+    },
+    "lead-04": {
+      "$value": "22px"
+    },
+    "lead-05": {
+      "$value": "24px"
+    },
+    "lead-06": {
+      "$value": "28px"
+    },
+    "lead-07": {
+      "$value": "32px"
+    },
+    "lead-08": {
+      "$value": "42px"
+    },
+    "lead-09": {
+      "$value": "48px"
+    },
+    "$description": "App-level defaults: each application may override the values; keep the names.",
+    "$extensions": {
+      "themeable": true
+    }
+  },
+  "icon-size": {
+    "$type": "dimension",
+    "100": {
+      "$value": "12px"
+    },
+    "200": {
+      "$value": "18px"
+    },
+    "300": {
+      "$value": "24px"
+    },
+    "400": {
+      "$value": "32px"
+    },
+    "500": {
+      "$value": "48px"
+    }
+  },
+  "dot-size": {
+    "$type": "dimension",
+    "100": {
+      "$value": "4px"
+    },
+    "200": {
+      "$value": "6px"
+    },
+    "300": {
+      "$value": "8px"
+    }
+  },
+  "motion": {
+    "$description": "Motion. Added 2026-12-01 (PJ approved animated button loader). Always honour prefers-reduced-motion.",
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": "100ms",
+        "$description": "Micro feedback: hover, press."
+      },
+      "moderate": {
+        "$value": "200ms",
+        "$description": "Small transitions: fades, toggles."
+      },
+      "slow": {
+        "$value": "400ms",
+        "$description": "Larger transitions: panels, dialogs."
+      },
+      "loop": {
+        "$value": "1200ms",
+        "$description": "One cycle of a looping loader."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$description": "Default for most transitions."
+      },
+      "linear": {
+        "$value": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "$description": "Constant speed: loops and progress."
+      },
+      "in-out": {
+        "$value": [
+          0.4,
+          0,
+          0.2,
+          1
+        ],
+        "$description": "Symmetric: pulsing loaders."
+      }
+    }
+  },
+  "color": {
+    "$type": "color",
+    "base": {
+      "white": {
+        "$value": "#FFFFFF"
+      },
+      "black": {
+        "$value": "#000000"
+      }
+    },
+    "blush": {
+      "50": {
+        "$value": "#FFF1F0"
+      },
+      "100": {
+        "$value": "#FFE5E3"
+      },
+      "200": {
+        "$value": "#F8D3D1"
+      },
+      "300": {
+        "$value": "#EAB7B4"
+      },
+      "400": {
+        "$value": "#DF9B97"
+      },
+      "500": {
+        "$value": "#D27C77"
+      },
+      "600": {
+        "$value": "#CA635D"
+      },
+      "700": {
+        "$value": "#B64F49"
+      },
+      "800": {
+        "$value": "#9A3E38"
+      },
+      "900": {
+        "$value": "#782A25"
+      },
+      "1000": {
+        "$value": "#511714"
+      }
+    },
+    "brown": {
+      "50": {
+        "$value": "#FFEDE0"
+      },
+      "100": {
+        "$value": "#F9D5BC"
+      },
+      "200": {
+        "$value": "#E7B795"
+      },
+      "300": {
+        "$value": "#CF956B"
+      },
+      "400": {
+        "$value": "#B26C3A"
+      },
+      "500": {
+        "$value": "#98501C"
+      },
+      "600": {
+        "$value": "#743508"
+      },
+      "700": {
+        "$value": "#5F2800"
+      },
+      "800": {
+        "$value": "#4A1F00"
+      },
+      "900": {
+        "$value": "#391800"
+      },
+      "1000": {
+        "$value": "#2C1300"
+      }
+    },
+    "green": {
+      "50": {
+        "$value": "#F1FFF2"
+      },
+      "100": {
+        "$value": "#D5F0D7"
+      },
+      "200": {
+        "$value": "#AEDBB1"
+      },
+      "300": {
+        "$value": "#7CBE83"
+      },
+      "400": {
+        "$value": "#47A058"
+      },
+      "500": {
+        "$value": "#158839"
+      },
+      "600": {
+        "$value": "#007228"
+      },
+      "700": {
+        "$value": "#005D1D"
+      },
+      "800": {
+        "$value": "#004B17"
+      },
+      "900": {
+        "$value": "#013E14"
+      },
+      "1000": {
+        "$value": "#043914"
+      }
+    },
+    "grey": {
+      "50": {
+        "$value": "#FAFAFA"
+      },
+      "100": {
+        "$value": "#F4F4F4"
+      },
+      "200": {
+        "$value": "#E6E6E6"
+      },
+      "300": {
+        "$value": "#CFCFCF"
+      },
+      "400": {
+        "$value": "#A3A3A3"
+      },
+      "500": {
+        "$value": "#7C7B7C"
+      },
+      "600": {
+        "$value": "#5D5D5D"
+      },
+      "700": {
+        "$value": "#444444"
+      },
+      "800": {
+        "$value": "#2E2E2E"
+      },
+      "900": {
+        "$value": "#292929"
+      },
+      "1000": {
+        "$value": "#191919"
+      }
+    },
+    "blue": {
+      "50": {
+        "$value": "#F7F9FD"
+      },
+      "100": {
+        "$value": "#E5EFFF"
+      },
+      "200": {
+        "$value": "#C7DDFC"
+      },
+      "300": {
+        "$value": "#89B9FF"
+      },
+      "400": {
+        "$value": "#4089F4"
+      },
+      "500": {
+        "$value": "#0058DB"
+      },
+      "600": {
+        "$value": "#0049B6"
+      },
+      "700": {
+        "$value": "#003D98"
+      },
+      "800": {
+        "$value": "#002E73"
+      },
+      "900": {
+        "$value": "#00265F"
+      },
+      "1000": {
+        "$value": "#001B42"
+      }
+    },
+    "lavender": {
+      "50": {
+        "$value": "#F1EFFE"
+      },
+      "100": {
+        "$value": "#E4E1FF"
+      },
+      "200": {
+        "$value": "#DAD6FF"
+      },
+      "300": {
+        "$value": "#CAC4FF"
+      },
+      "400": {
+        "$value": "#B1A9FD"
+      },
+      "500": {
+        "$value": "#9085FB"
+      },
+      "600": {
+        "$value": "#7063F2"
+      },
+      "700": {
+        "$value": "#5446DE"
+      },
+      "800": {
+        "$value": "#3021BE"
+      },
+      "900": {
+        "$value": "#1B0DA1"
+      },
+      "1000": {
+        "$value": "#0C007B"
+      }
+    },
+    "orange": {
+      "50": {
+        "$value": "#FFEEE1"
+      },
+      "100": {
+        "$value": "#FFCBA2"
+      },
+      "200": {
+        "$value": "#FFAC6A"
+      },
+      "300": {
+        "$value": "#FA8E39"
+      },
+      "400": {
+        "$value": "#E17017"
+      },
+      "500": {
+        "$value": "#C15500"
+      },
+      "600": {
+        "$value": "#B04D00"
+      },
+      "700": {
+        "$value": "#974200"
+      },
+      "800": {
+        "$value": "#7C3600"
+      },
+      "900": {
+        "$value": "#592700"
+      },
+      "1000": {
+        "$value": "#451E00"
+      }
+    },
+    "purple": {
+      "50": {
+        "$value": "#F7EDFF"
+      },
+      "100": {
+        "$value": "#F0DBFF"
+      },
+      "200": {
+        "$value": "#E4BFFF"
+      },
+      "300": {
+        "$value": "#D194FF"
+      },
+      "400": {
+        "$value": "#C272FE"
+      },
+      "500": {
+        "$value": "#A84FEB"
+      },
+      "600": {
+        "$value": "#9331DD"
+      },
+      "700": {
+        "$value": "#7913C6"
+      },
+      "800": {
+        "$value": "#5C049F"
+      },
+      "900": {
+        "$value": "#3E006E"
+      },
+      "1000": {
+        "$value": "#2A004B"
+      }
+    },
+    "red": {
+      "50": {
+        "$value": "#FFEFEF"
+      },
+      "100": {
+        "$value": "#FFD8D8"
+      },
+      "200": {
+        "$value": "#FFBFC0"
+      },
+      "300": {
+        "$value": "#FA898B"
+      },
+      "400": {
+        "$value": "#F15559"
+      },
+      "500": {
+        "$value": "#DF382E"
+      },
+      "600": {
+        "$value": "#C8340E"
+      },
+      "700": {
+        "$value": "#AA1600"
+      },
+      "800": {
+        "$value": "#861001"
+      },
+      "900": {
+        "$value": "#6B1005"
+      },
+      "1000": {
+        "$value": "#450800"
+      }
+    },
+    "rose": {
+      "50": {
+        "$value": "#FDECF0"
+      },
+      "100": {
+        "$value": "#FBD8E1"
+      },
+      "200": {
+        "$value": "#F5B8CA"
+      },
+      "300": {
+        "$value": "#ED8CAB"
+      },
+      "400": {
+        "$value": "#E25C88"
+      },
+      "500": {
+        "$value": "#D8356A"
+      },
+      "600": {
+        "$value": "#BC2058"
+      },
+      "700": {
+        "$value": "#99174A"
+      },
+      "800": {
+        "$value": "#7A103D"
+      },
+      "900": {
+        "$value": "#590A2F"
+      },
+      "1000": {
+        "$value": "#390621"
+      }
+    },
+    "skyblue": {
+      "50": {
+        "$value": "#F5FBFF"
+      },
+      "100": {
+        "$value": "#E6F5FF"
+      },
+      "200": {
+        "$value": "#BBE0FF"
+      },
+      "300": {
+        "$value": "#8FCBFD"
+      },
+      "400": {
+        "$value": "#58B1F9"
+      },
+      "500": {
+        "$value": "#0D9AF0"
+      },
+      "600": {
+        "$value": "#0084DE"
+      },
+      "700": {
+        "$value": "#006CC5"
+      },
+      "800": {
+        "$value": "#0057AC"
+      },
+      "900": {
+        "$value": "#03488B"
+      },
+      "1000": {
+        "$value": "#193E60"
+      }
+    },
+    "slate": {
+      "50": {
+        "$value": "#F2F7FA"
+      },
+      "100": {
+        "$value": "#E6EFF5"
+      },
+      "200": {
+        "$value": "#C7D6DE"
+      },
+      "300": {
+        "$value": "#9FB5C0"
+      },
+      "400": {
+        "$value": "#7894A2"
+      },
+      "500": {
+        "$value": "#5B7A89"
+      },
+      "600": {
+        "$value": "#456372"
+      },
+      "700": {
+        "$value": "#324D5A"
+      },
+      "800": {
+        "$value": "#233A45"
+      },
+      "900": {
+        "$value": "#1A2D36"
+      },
+      "1000": {
+        "$value": "#162830"
+      }
+    },
+    "teal": {
+      "50": {
+        "$value": "#F3FCFC"
+      },
+      "100": {
+        "$value": "#E4F7F6"
+      },
+      "200": {
+        "$value": "#BCE9E8"
+      },
+      "300": {
+        "$value": "#90DCDB"
+      },
+      "400": {
+        "$value": "#63D3D1"
+      },
+      "500": {
+        "$value": "#03B9B8"
+      },
+      "600": {
+        "$value": "#008E8D"
+      },
+      "700": {
+        "$value": "#006E6E"
+      },
+      "800": {
+        "$value": "#005150"
+      },
+      "900": {
+        "$value": "#003B3B"
+      },
+      "1000": {
+        "$value": "#003333"
+      }
+    },
+    "yellow": {
+      "50": {
+        "$value": "#FEF8E6"
+      },
+      "100": {
+        "$value": "#FFF4D6"
+      },
+      "200": {
+        "$value": "#FFE9AD"
+      },
+      "300": {
+        "$value": "#FFDF74"
+      },
+      "400": {
+        "$value": "#FFD13A"
+      },
+      "500": {
+        "$value": "#F7BD00"
+      },
+      "600": {
+        "$value": "#E3AE00"
+      },
+      "700": {
+        "$value": "#BE9100"
+      },
+      "800": {
+        "$value": "#8F6D00"
+      },
+      "900": {
+        "$value": "#684F00"
+      },
+      "1000": {
+        "$value": "#4F3A03"
+      }
+    },
+    "ai-gradient": {
+      "$description": "Fixed colours for the AI gradient only. Not for general UI.",
+      "blue-100": {
+        "$value": "#DBEEFF"
+      },
+      "blue-200": {
+        "$value": "#BEDCF7"
+      },
+      "blue-500": {
+        "$value": "#0783FF"
+      },
+      "blue-800": {
+        "$value": "#2E5375"
+      },
+      "purple-100": {
+        "$value": "#F7F2FF"
+      },
+      "purple-200": {
+        "$value": "#E0D2F6"
+      },
+      "purple-500": {
+        "$value": "#AD6AFF"
+      },
+      "purple-800": {
+        "$value": "#461B8B"
+      },
+      "pink-500": {
+        "$value": "#FF0091"
+      }
+    }
+  }
+}

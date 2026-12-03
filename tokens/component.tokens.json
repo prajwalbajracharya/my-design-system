@@ -1,0 +1,113 @@
+{
+  "$description": "Component-tier tokens shown in the same Figma collection.",
+  "component": {
+    "avatar-group": {
+      "$type": "dimension",
+      "overlap-1": {
+        "$value": "-4px"
+      },
+      "overlap-2": {
+        "$value": "-6px"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "stepper-segment-height": {
+        "$value": "6px"
+      }
+    },
+    "button": {
+      "$type": "dimension",
+      "height-standard": {
+        "$value": "{size.700}"
+      },
+      "height-compact": {
+        "$value": "{size.550}"
+      },
+      "height-ultra-compact": {
+        "$value": "{size.500}"
+      },
+      "padding-inline-standard": {
+        "$value": "{space.inset.lg}"
+      },
+      "padding-inline-compact": {
+        "$value": "{space.inset.md}"
+      },
+      "padding-inline-ultra-compact": {
+        "$value": "{space.inset.sm}"
+      },
+      "gap-standard": {
+        "$value": "{space.inline.sm}"
+      },
+      "gap-compact": {
+        "$value": "{space.inline.sm}"
+      },
+      "gap-ultra-compact": {
+        "$value": "{space.inline.xs}"
+      },
+      "icon-size-standard": {
+        "$value": "{icon-size.200}"
+      },
+      "icon-size-compact": {
+        "$value": "{icon-size.200}"
+      },
+      "icon-size-ultra-compact": {
+        "$value": "{icon-size.100}"
+      },
+      "icon-only-icon-size-standard": {
+        "$value": "{icon-size.300}"
+      },
+      "icon-only-icon-size-compact": {
+        "$value": "{icon-size.200}"
+      },
+      "icon-only-icon-size-ultra-compact": {
+        "$value": "{icon-size.100}"
+      },
+      "loader-dot-1-standard": {
+        "$value": "{dot-size.300}"
+      },
+      "loader-dot-2-standard": {
+        "$value": "{dot-size.200}"
+      },
+      "loader-dot-3-standard": {
+        "$value": "{dot-size.100}"
+      },
+      "loader-dot-1-compact": {
+        "$value": "{dot-size.300}"
+      },
+      "loader-dot-2-compact": {
+        "$value": "{dot-size.200}"
+      },
+      "loader-dot-3-compact": {
+        "$value": "{dot-size.100}"
+      },
+      "loader-dot-1-ultra-compact": {
+        "$value": "{dot-size.200}"
+      },
+      "loader-dot-2-ultra-compact": {
+        "$value": "{dot-size.100}"
+      },
+      "loader-dot-3-ultra-compact": {
+        "$value": "{dot-size.100}"
+      },
+      "loader-gap-standard": {
+        "$value": "{space.inline.sm}"
+      },
+      "loader-gap-compact": {
+        "$value": "{space.inline.xs}"
+      },
+      "loader-gap-ultra-compact": {
+        "$value": "{space.inline.xs}"
+      },
+      "focus-ring-offset": {
+        "$value": "{space.0-125}"
+      },
+      "loader-duration": {
+        "$value": "{motion.duration.loop}"
+      },
+      "loader-easing": {
+        "$value": "{motion.easing.in-out}"
+      }
+    }
+  }
+}

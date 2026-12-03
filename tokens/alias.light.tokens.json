@@ -1,0 +1,731 @@
+{
+  "$description": "Alias tokens (light mode): semantic colours, component colours and chart colours. Both mode files have identical paths.",
+  "color": {
+    "background": {
+      "$type": "color",
+      "page": {
+        "$value": "{color.neutral.100}"
+      },
+      "surface": {
+        "default": {
+          "$value": "{color.base.white}"
+        },
+        "raised": {
+          "$value": "{color.base.white}"
+        },
+        "overlay": {
+          "$value": "{color.base.white}"
+        },
+        "inverse": {
+          "$value": "{color.neutral-tint.900}"
+        }
+      },
+      "transparent": {
+        "$value": "{color.base.white}",
+        "$extensions": {
+          "mix": {
+            "color": "{color.base.white}",
+            "alpha": 0.0,
+            "resolved": "#FFFFFF00"
+          },
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": 0.0,
+              "space": "srgb"
+            }
+          }
+        }
+      },
+      "overlay": {
+        "$value": "{color.base.black}",
+        "$extensions": {
+          "mix": {
+            "color": "{color.base.black}",
+            "alpha": 0.6,
+            "resolved": "#00000099"
+          },
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": 0.6,
+              "space": "srgb"
+            }
+          }
+        },
+        "$description": "Scrim behind modals."
+      },
+      "input": {
+        "default": {
+          "$value": "{color.base.white}"
+        },
+        "disabled": {
+          "$value": "{color.neutral.100}"
+        }
+      },
+      "disabled": {
+        "$value": "{color.neutral.200}"
+      },
+      "neutral": {
+        "strong": {
+          "$value": "{color.neutral.600}"
+        },
+        "default": {
+          "$value": "{color.neutral.200}"
+        },
+        "subtle": {
+          "$value": "{color.neutral.100}"
+        },
+        "subtle-hover": {
+          "$value": "{color.neutral.200}"
+        },
+        "subtle-pressed": {
+          "$value": "{color.neutral.300}"
+        },
+        "transparent-hover": {
+          "$value": "{color.neutral.1000}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.neutral.1000}",
+              "alpha": 0.06,
+              "resolved": "#1919190F"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.06,
+                "space": "srgb"
+              }
+            }
+          }
+        },
+        "transparent-pressed": {
+          "$value": "{color.neutral.1000}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.neutral.1000}",
+              "alpha": 0.12,
+              "resolved": "#1919191F"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.12,
+                "space": "srgb"
+              }
+            }
+          }
+        }
+      },
+      "core": {
+        "subtle": {
+          "$value": "{color.core.50}"
+        },
+        "strong": {
+          "$value": "{color.core.500}",
+          "$description": "Uses step 500: the theme's main colour."
+        },
+        "strong-hover": {
+          "$value": "{color.core.700}"
+        },
+        "strong-pressed": {
+          "$value": "{color.core.800}"
+        },
+        "transparent-hover": {
+          "$value": "{color.core.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.500}",
+              "alpha": 0.08,
+              "resolved": "#0058DB14"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.08,
+                "space": "srgb"
+              }
+            }
+          }
+        },
+        "transparent-pressed": {
+          "$value": "{color.core.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.500}",
+              "alpha": 0.16,
+              "resolved": "#0058DB29"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.16,
+                "space": "srgb"
+              }
+            }
+          }
+        }
+      },
+      "danger": {
+        "subtle": {
+          "$value": "{color.danger.50}"
+        },
+        "strong": {
+          "$value": "{color.danger.600}"
+        },
+        "strong-hover": {
+          "$value": "{color.danger.700}"
+        },
+        "strong-pressed": {
+          "$value": "{color.danger.800}"
+        },
+        "transparent-hover": {
+          "$value": "{color.danger.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.danger.500}",
+              "alpha": 0.08,
+              "resolved": "#DF382E14"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.08,
+                "space": "srgb"
+              }
+            }
+          }
+        },
+        "transparent-pressed": {
+          "$value": "{color.danger.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.danger.500}",
+              "alpha": 0.16,
+              "resolved": "#DF382E29"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.16,
+                "space": "srgb"
+              }
+            }
+          }
+        }
+      },
+      "info": {
+        "subtle": {
+          "$value": "{color.info.50}"
+        },
+        "strong": {
+          "$value": "{color.info.700}",
+          "$description": "Uses step 700 because the info palette (skyblue) is light; 600 fails 4.5:1 with white text."
+        }
+      },
+      "support": {
+        "subtle": {
+          "$value": "{color.support.50}"
+        },
+        "strong": {
+          "$value": "{color.support.600}"
+        }
+      },
+      "critical": {
+        "subtle": {
+          "$value": "{color.critical.50}"
+        },
+        "strong": {
+          "$value": "{color.critical.600}"
+        }
+      },
+      "success": {
+        "subtle": {
+          "$value": "{color.success.50}"
+        },
+        "strong": {
+          "$value": "{color.success.600}"
+        }
+      },
+      "pending": {
+        "subtle": {
+          "$value": "{color.pending.50}"
+        },
+        "default": {
+          "$value": "{color.pending.400}",
+          "$description": "Decorative fill only (dots, bars). Don't put text on it: white text is 3.2:1."
+        },
+        "strong": {
+          "$value": "{color.pending.600}"
+        }
+      },
+      "selected": {
+        "default": {
+          "$value": "{color.core.50}"
+        },
+        "hover": {
+          "$value": "{color.core.100}"
+        },
+        "pressed": {
+          "$value": "{color.core.200}"
+        }
+      },
+      "accent": {
+        "1": {
+          "$value": "{color.lavender.200}"
+        },
+        "2": {
+          "$value": "{color.blush.200}"
+        },
+        "3": {
+          "$value": "{color.teal.200}"
+        },
+        "4": {
+          "$value": "{color.yellow.200}"
+        },
+        "5": {
+          "$value": "{color.brown.200}"
+        },
+        "6": {
+          "$value": "{color.slate.200}"
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "neutral": {
+        "strong": {
+          "$value": "{color.neutral.500}"
+        },
+        "strong-hover": {
+          "$value": "{color.neutral.600}"
+        },
+        "subtle": {
+          "$value": "{color.neutral.300}",
+          "$description": "Dividers and decorative borders. Not for inputs (below 3:1); use border.input."
+        }
+      },
+      "input": {
+        "default": {
+          "$value": "{color.neutral.500}"
+        },
+        "hover": {
+          "$value": "{color.neutral.600}"
+        }
+      },
+      "disabled": {
+        "$value": "{color.neutral.200}"
+      },
+      "focus": {
+        "$value": "{color.core.500}"
+      },
+      "surface": {
+        "$value": "{color.base.white}",
+        "$description": "Same colour as the surface. Use for cut-out rings, e.g. overlapping avatars."
+      },
+      "core": {
+        "strong": {
+          "$value": "{color.core.500}"
+        },
+        "subtle": {
+          "$value": "{color.core.100}"
+        }
+      },
+      "danger": {
+        "strong": {
+          "$value": "{color.danger.500}"
+        },
+        "subtle": {
+          "$value": "{color.danger.100}"
+        }
+      },
+      "info": {
+        "strong": {
+          "$value": "{color.info.500}"
+        },
+        "subtle": {
+          "$value": "{color.info.100}"
+        }
+      },
+      "support": {
+        "strong": {
+          "$value": "{color.support.500}"
+        },
+        "subtle": {
+          "$value": "{color.support.100}"
+        }
+      },
+      "critical": {
+        "strong": {
+          "$value": "{color.critical.500}"
+        },
+        "subtle": {
+          "$value": "{color.critical.100}"
+        }
+      },
+      "success": {
+        "strong": {
+          "$value": "{color.success.500}"
+        },
+        "subtle": {
+          "$value": "{color.success.100}"
+        }
+      },
+      "pending": {
+        "strong": {
+          "$value": "{color.pending.500}"
+        },
+        "subtle": {
+          "$value": "{color.pending.100}"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.neutral.900}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.600}"
+      },
+      "placeholder": {
+        "$value": "{color.neutral.600}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.400}"
+      },
+      "inverse": {
+        "$value": "{color.base.white}",
+        "$description": "Text on background.surface.inverse. Flips with the mode."
+      },
+      "on-strong": {
+        "$value": "{color.base.white}",
+        "$description": "Text on any *.strong background. White in both modes."
+      },
+      "core": {
+        "$value": "{color.core.500}"
+      },
+      "core-strong": {
+        "$value": "{color.core.600}"
+      },
+      "link": {
+        "$value": "{color.core.500}"
+      },
+      "link-hover": {
+        "$value": "{color.core.700}"
+      },
+      "danger": {
+        "$value": "{color.danger.600}"
+      },
+      "info": {
+        "$value": "{color.info.700}"
+      },
+      "support": {
+        "$value": "{color.support.600}"
+      },
+      "critical": {
+        "$value": "{color.critical.600}"
+      },
+      "success": {
+        "$value": "{color.success.600}"
+      },
+      "pending": {
+        "$value": "{color.pending.600}"
+      },
+      "accent1": {
+        "$value": "{color.lavender.800}"
+      },
+      "accent2": {
+        "$value": "{color.blush.800}"
+      },
+      "accent3": {
+        "$value": "{color.teal.800}"
+      },
+      "accent4": {
+        "$value": "{color.yellow.900}"
+      },
+      "accent5": {
+        "$value": "{color.brown.800}"
+      },
+      "accent6": {
+        "$value": "{color.slate.800}"
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.neutral.800}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.500}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.400}"
+      },
+      "inverse": {
+        "$value": "{color.base.white}",
+        "$description": "Icons on background.surface.inverse. Flips with the mode."
+      },
+      "on-strong": {
+        "$value": "{color.base.white}",
+        "$description": "Icons on any *.strong background. White in both modes."
+      },
+      "core": {
+        "$value": "{color.core.500}"
+      },
+      "core-strong": {
+        "$value": "{color.core.600}"
+      },
+      "danger": {
+        "$value": "{color.danger.500}"
+      },
+      "info": {
+        "$value": "{color.info.600}"
+      },
+      "support": {
+        "$value": "{color.support.500}"
+      },
+      "critical": {
+        "$value": "{color.critical.500}"
+      },
+      "success": {
+        "$value": "{color.success.500}"
+      },
+      "pending": {
+        "$value": "{color.pending.500}"
+      }
+    },
+    "gradient": {
+      "ai": {
+        "$type": "color",
+        "background-strong-start": {
+          "$value": "{color.ai-gradient.blue-500}"
+        },
+        "background-strong-mid": {
+          "$value": "{color.ai-gradient.purple-500}"
+        },
+        "background-strong-end": {
+          "$value": "{color.ai-gradient.pink-500}"
+        },
+        "background-subtle-start": {
+          "$value": "{color.ai-gradient.blue-100}"
+        },
+        "background-subtle-end": {
+          "$value": "{color.ai-gradient.purple-100}"
+        },
+        "border-subtle-start": {
+          "$value": "{color.ai-gradient.blue-200}"
+        },
+        "border-subtle-end": {
+          "$value": "{color.ai-gradient.purple-200}"
+        }
+      }
+    },
+    "chart": {
+      "$type": "color",
+      "categorical-1": {
+        "$value": "{color.blue.500}",
+        "$description": "Blue."
+      },
+      "categorical-2": {
+        "$value": "{color.green.800}",
+        "$description": "Green."
+      },
+      "categorical-3": {
+        "$value": "{color.rose.600}",
+        "$description": "Rose. Replaces the deprecated maroon palette."
+      },
+      "categorical-4": {
+        "$value": "{color.orange.500}",
+        "$description": "Orange."
+      },
+      "categorical-5": {
+        "$value": "{color.purple.600}",
+        "$description": "Purple."
+      },
+      "categorical-6": {
+        "$value": "{color.skyblue.800}",
+        "$description": "Sky blue."
+      }
+    }
+  },
+  "component": {
+    "color": {
+      "border": {
+        "$type": "color",
+        "control": {
+          "$value": "{color.neutral.500}"
+        },
+        "control-disabled": {
+          "$value": "{color.neutral.300}"
+        },
+        "control-selected": {
+          "$value": "{color.core.500}"
+        },
+        "control-selected-hover": {
+          "$value": "{color.core.600}"
+        },
+        "control-selected-pressed": {
+          "$value": "{color.core.700}"
+        },
+        "control-selected-disabled": {
+          "$value": "{color.core.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.500}",
+              "alpha": 0.3,
+              "resolved": "#0058DB4C"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.3,
+                "space": "srgb"
+              }
+            }
+          }
+        },
+        "divider": {
+          "$value": "{color.neutral.200}"
+        },
+        "divider-inverse": {
+          "$value": "{color.neutral.500}"
+        },
+        "divider-ai": {
+          "$value": "{color.ai.100}"
+        },
+        "stepper-segment-current": {
+          "$value": "{color.core.300}"
+        }
+      },
+      "background": {
+        "$type": "color",
+        "avatar-group-overflow": {
+          "$value": "{color.core.100}"
+        },
+        "separator-dot": {
+          "$value": "{color.neutral.600}"
+        },
+        "navlink-active-on-light": {
+          "$value": "{color.info.100}"
+        },
+        "navlink-active-on-dark": {
+          "$value": "{color.info.200}"
+        },
+        "navlink-hover-on-dark": {
+          "$value": "{color.neutral-tint.700}"
+        },
+        "skeleton-base": {
+          "$value": "{color.neutral.200}"
+        },
+        "skeleton-highlight": {
+          "$value": "{color.neutral.100}"
+        },
+        "toggle-off": {
+          "$value": "{color.neutral.400}"
+        },
+        "toggle-off-hover": {
+          "$value": "{color.neutral.500}"
+        },
+        "toggle-off-pressed": {
+          "$value": "{color.neutral.600}"
+        },
+        "control-selected": {
+          "$value": "{color.core.500}"
+        },
+        "control-selected-hover": {
+          "$value": "{color.core.600}"
+        },
+        "control-selected-pressed": {
+          "$value": "{color.core.700}"
+        },
+        "control-selected-disabled": {
+          "$value": "{color.core.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.500}",
+              "alpha": 0.3,
+              "resolved": "#0058DB4C"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.3,
+                "space": "srgb"
+              }
+            }
+          }
+        },
+        "control-disabled": {
+          "$value": "{color.neutral.300}"
+        },
+        "loading-bubble-ai": {
+          "$value": "{color.ai.400}"
+        },
+        "loading-bubble-neutral": {
+          "$value": "{color.neutral-tint.500}"
+        },
+        "loading-bubble-core": {
+          "$value": "{color.core.500}"
+        },
+        "loading-bubble-danger": {
+          "$value": "{color.danger.600}"
+        },
+        "loading-bubble-on-strong": {
+          "$value": "{color.base.white}"
+        },
+        "progress-bar-track": {
+          "$value": "{color.neutral.200}"
+        },
+        "progress-bar-fill": {
+          "$value": "{color.core.500}"
+        },
+        "stepper-segment-current": {
+          "$value": "{color.core.200}"
+        },
+        "stepper-segment-fill": {
+          "$value": "{color.core.500}"
+        },
+        "stepper-segment-upcoming": {
+          "$value": "{color.neutral.200}"
+        },
+        "step-indicator-current": {
+          "$value": "{color.core.100}"
+        },
+        "step-indicator-upcoming": {
+          "$value": "{color.neutral.100}"
+        },
+        "toast-stack-overlay": {
+          "$value": "{color.background.surface.default}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.background.surface.default}",
+              "alpha": 0.5,
+              "resolved": "#FFFFFF80"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.5,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "Surface at 50%. Dark mode follows surface, as in the original."
+        }
+      },
+      "text": {
+        "$type": "color",
+        "navlink-inactive": {
+          "$value": "{color.neutral.200}"
+        },
+        "navlink-active": {
+          "$value": "{color.neutral-tint.900}"
+        },
+        "navlink-header": {
+          "$value": "{color.info.200}"
+        }
+      }
+    }
+  }
+}

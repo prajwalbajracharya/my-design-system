@@ -1,0 +1,375 @@
+{
+  "$description": "Theme role ramps. The ONLY file an application edits to re-theme: point a role at a different global palette. All alias tokens reference these roles, never palettes directly (except accents, charts and the AI gradient).",
+  "color": {
+    "core": {
+      "$type": "color",
+      "$description": "Main interactive colour: primary buttons, links, selection, focus. Re-theme an app by pointing this at another palette. Default: blue.",
+      "50": {
+        "$value": "{color.blue.50}"
+      },
+      "100": {
+        "$value": "{color.blue.100}"
+      },
+      "200": {
+        "$value": "{color.blue.200}"
+      },
+      "300": {
+        "$value": "{color.blue.300}"
+      },
+      "400": {
+        "$value": "{color.blue.400}"
+      },
+      "500": {
+        "$value": "{color.blue.500}"
+      },
+      "600": {
+        "$value": "{color.blue.600}"
+      },
+      "700": {
+        "$value": "{color.blue.700}"
+      },
+      "800": {
+        "$value": "{color.blue.800}"
+      },
+      "900": {
+        "$value": "{color.blue.900}"
+      },
+      "1000": {
+        "$value": "{color.blue.1000}"
+      }
+    },
+    "neutral": {
+      "$type": "color",
+      "$description": "Text, icons, borders, neutral fills. Default: grey.",
+      "50": {
+        "$value": "{color.grey.50}"
+      },
+      "100": {
+        "$value": "{color.grey.100}"
+      },
+      "200": {
+        "$value": "{color.grey.200}"
+      },
+      "300": {
+        "$value": "{color.grey.300}"
+      },
+      "400": {
+        "$value": "{color.grey.400}"
+      },
+      "500": {
+        "$value": "{color.grey.500}"
+      },
+      "600": {
+        "$value": "{color.grey.600}"
+      },
+      "700": {
+        "$value": "{color.grey.700}"
+      },
+      "800": {
+        "$value": "{color.grey.800}"
+      },
+      "900": {
+        "$value": "{color.grey.900}"
+      },
+      "1000": {
+        "$value": "{color.grey.1000}"
+      }
+    },
+    "neutral-tint": {
+      "$type": "color",
+      "$description": "Secondary neutral: dark-mode surfaces, selected state in dark mode, nav. Default: slate.",
+      "50": {
+        "$value": "{color.slate.50}"
+      },
+      "100": {
+        "$value": "{color.slate.100}"
+      },
+      "200": {
+        "$value": "{color.slate.200}"
+      },
+      "300": {
+        "$value": "{color.slate.300}"
+      },
+      "400": {
+        "$value": "{color.slate.400}"
+      },
+      "500": {
+        "$value": "{color.slate.500}"
+      },
+      "600": {
+        "$value": "{color.slate.600}"
+      },
+      "700": {
+        "$value": "{color.slate.700}"
+      },
+      "800": {
+        "$value": "{color.slate.800}"
+      },
+      "900": {
+        "$value": "{color.slate.900}"
+      },
+      "1000": {
+        "$value": "{color.slate.1000}"
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$description": "Errors and destructive actions. Default: red.",
+      "50": {
+        "$value": "{color.red.50}"
+      },
+      "100": {
+        "$value": "{color.red.100}"
+      },
+      "200": {
+        "$value": "{color.red.200}"
+      },
+      "300": {
+        "$value": "{color.red.300}"
+      },
+      "400": {
+        "$value": "{color.red.400}"
+      },
+      "500": {
+        "$value": "{color.red.500}"
+      },
+      "600": {
+        "$value": "{color.red.600}"
+      },
+      "700": {
+        "$value": "{color.red.700}"
+      },
+      "800": {
+        "$value": "{color.red.800}"
+      },
+      "900": {
+        "$value": "{color.red.900}"
+      },
+      "1000": {
+        "$value": "{color.red.1000}"
+      }
+    },
+    "critical": {
+      "$type": "color",
+      "$description": "Highest-severity alerts that are not errors (e.g. outages, blocking issues). Default: rose.",
+      "50": {
+        "$value": "{color.rose.50}"
+      },
+      "100": {
+        "$value": "{color.rose.100}"
+      },
+      "200": {
+        "$value": "{color.rose.200}"
+      },
+      "300": {
+        "$value": "{color.rose.300}"
+      },
+      "400": {
+        "$value": "{color.rose.400}"
+      },
+      "500": {
+        "$value": "{color.rose.500}"
+      },
+      "600": {
+        "$value": "{color.rose.600}"
+      },
+      "700": {
+        "$value": "{color.rose.700}"
+      },
+      "800": {
+        "$value": "{color.rose.800}"
+      },
+      "900": {
+        "$value": "{color.rose.900}"
+      },
+      "1000": {
+        "$value": "{color.rose.1000}"
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$description": "Success and completion. Default: green.",
+      "50": {
+        "$value": "{color.green.50}"
+      },
+      "100": {
+        "$value": "{color.green.100}"
+      },
+      "200": {
+        "$value": "{color.green.200}"
+      },
+      "300": {
+        "$value": "{color.green.300}"
+      },
+      "400": {
+        "$value": "{color.green.400}"
+      },
+      "500": {
+        "$value": "{color.green.500}"
+      },
+      "600": {
+        "$value": "{color.green.600}"
+      },
+      "700": {
+        "$value": "{color.green.700}"
+      },
+      "800": {
+        "$value": "{color.green.800}"
+      },
+      "900": {
+        "$value": "{color.green.900}"
+      },
+      "1000": {
+        "$value": "{color.green.1000}"
+      }
+    },
+    "pending": {
+      "$type": "color",
+      "$description": "Warnings, waiting, in-progress states. Default: orange.",
+      "50": {
+        "$value": "{color.orange.50}"
+      },
+      "100": {
+        "$value": "{color.orange.100}"
+      },
+      "200": {
+        "$value": "{color.orange.200}"
+      },
+      "300": {
+        "$value": "{color.orange.300}"
+      },
+      "400": {
+        "$value": "{color.orange.400}"
+      },
+      "500": {
+        "$value": "{color.orange.500}"
+      },
+      "600": {
+        "$value": "{color.orange.600}"
+      },
+      "700": {
+        "$value": "{color.orange.700}"
+      },
+      "800": {
+        "$value": "{color.orange.800}"
+      },
+      "900": {
+        "$value": "{color.orange.900}"
+      },
+      "1000": {
+        "$value": "{color.orange.1000}"
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$description": "Informational messages (was 'positive'). Default: skyblue.",
+      "50": {
+        "$value": "{color.skyblue.50}"
+      },
+      "100": {
+        "$value": "{color.skyblue.100}"
+      },
+      "200": {
+        "$value": "{color.skyblue.200}"
+      },
+      "300": {
+        "$value": "{color.skyblue.300}"
+      },
+      "400": {
+        "$value": "{color.skyblue.400}"
+      },
+      "500": {
+        "$value": "{color.skyblue.500}"
+      },
+      "600": {
+        "$value": "{color.skyblue.600}"
+      },
+      "700": {
+        "$value": "{color.skyblue.700}"
+      },
+      "800": {
+        "$value": "{color.skyblue.800}"
+      },
+      "900": {
+        "$value": "{color.skyblue.900}"
+      },
+      "1000": {
+        "$value": "{color.skyblue.1000}"
+      }
+    },
+    "support": {
+      "$type": "color",
+      "$description": "Highlights such as new or beta features. Default: purple.",
+      "50": {
+        "$value": "{color.purple.50}"
+      },
+      "100": {
+        "$value": "{color.purple.100}"
+      },
+      "200": {
+        "$value": "{color.purple.200}"
+      },
+      "300": {
+        "$value": "{color.purple.300}"
+      },
+      "400": {
+        "$value": "{color.purple.400}"
+      },
+      "500": {
+        "$value": "{color.purple.500}"
+      },
+      "600": {
+        "$value": "{color.purple.600}"
+      },
+      "700": {
+        "$value": "{color.purple.700}"
+      },
+      "800": {
+        "$value": "{color.purple.800}"
+      },
+      "900": {
+        "$value": "{color.purple.900}"
+      },
+      "1000": {
+        "$value": "{color.purple.1000}"
+      }
+    },
+    "ai": {
+      "$type": "color",
+      "$description": "AI features: loading bubbles, AI dividers. Default: lavender.",
+      "50": {
+        "$value": "{color.lavender.50}"
+      },
+      "100": {
+        "$value": "{color.lavender.100}"
+      },
+      "200": {
+        "$value": "{color.lavender.200}"
+      },
+      "300": {
+        "$value": "{color.lavender.300}"
+      },
+      "400": {
+        "$value": "{color.lavender.400}"
+      },
+      "500": {
+        "$value": "{color.lavender.500}"
+      },
+      "600": {
+        "$value": "{color.lavender.600}"
+      },
+      "700": {
+        "$value": "{color.lavender.700}"
+      },
+      "800": {
+        "$value": "{color.lavender.800}"
+      },
+      "900": {
+        "$value": "{color.lavender.900}"
+      },
+      "1000": {
+        "$value": "{color.lavender.1000}"
+      }
+    }
+  }
+}

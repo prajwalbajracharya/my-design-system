@@ -1,0 +1,227 @@
+<title>Design Token Reference</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* The design system's own CSS: tokens.css, theme.css, alias.css, semantic.css (generated, embedded verbatim). */
+/*__TOKENS_CSS__*/
+</style>
+<style>
+/* Layout: one reading column of token rows; sticky bar with search and mode toggle.
+   Every colour on this page is a design-system alias token, so the page itself flips with light/dark. */
+:root { --mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace; --font-family-primary: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-background-page); color: var(--color-text-default); font: var(--text-style-text-md-font); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--color-background-surface-default); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--color-background-surface-default); border-bottom: var(--border-width-standard) solid var(--color-border-neutral-subtle); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inline-md); padding-block: var(--space-inset-md); }
+.bar h1 { margin: 0; font: var(--text-style-titling-title-sm-font); flex: 1 1 auto; }
+.search { flex: 1 1 220px; max-width: 320px; font: var(--text-style-text-md-font); color: var(--color-text-default); background: var(--color-background-input-default); border: var(--border-width-standard) solid var(--color-border-input-default); border-radius: var(--corner-radius-200); padding: var(--space-inset-sm) var(--space-inset-md); }
+.search::placeholder { color: var(--color-text-placeholder); }
+.seg { display: inline-flex; border: var(--border-width-standard) solid var(--color-border-neutral-strong); border-radius: var(--corner-radius-200); overflow: hidden; }
+.seg button { font: var(--text-style-label-md-font); border: 0; background: var(--color-background-transparent); color: var(--color-text-default); padding: var(--space-inset-sm) var(--space-inset-lg); cursor: pointer; }
+.seg button:hover { background: var(--color-background-neutral-transparent-hover); }
+.seg button[aria-pressed="true"] { background: var(--color-background-core-strong); color: var(--color-text-on-strong); }
+:focus-visible { outline: var(--border-width-thick) solid var(--color-border-focus); outline-offset: 2px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: var(--space-inline-sm); padding-block: var(--space-stack-md) 0; }
+nav.toc a { font: var(--text-style-label-sm-font); color: var(--color-text-link); text-decoration: none; padding: var(--space-inset-xs) var(--space-inset-sm); border-radius: var(--corner-radius-rounded); background: var(--color-background-core-subtle); }
+nav.toc a:hover { color: var(--color-text-link-hover); }
+.intro { color: var(--color-text-subtle); max-width: 68ch; margin: var(--space-stack-md) 0 0; }
+.intro b { color: var(--color-text-default); font-weight: var(--font-weight-medium); }
+section { padding-block: var(--space-stack-xl) 0; }
+section > h2 { font: var(--text-style-titling-title-lg-font); margin: 0 0 var(--space-stack-xs); }
+section > p.lede { color: var(--color-text-subtle); margin: 0 0 var(--space-stack-md); max-width: 72ch; }
+h3 { font: var(--text-style-titling-eyebrow-font); letter-spacing: var(--text-style-titling-eyebrow-letter-spacing); font-variant-caps: small-caps; color: var(--color-text-subtle); margin: var(--space-stack-lg) 0 var(--space-stack-sm); }
+.list { background: var(--color-background-surface-default); border: var(--border-width-standard) solid var(--color-border-neutral-subtle); border-radius: var(--corner-radius-400); }
+.row { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-inline-lg); align-items: center; padding: var(--space-inset-md) var(--space-inset-lg); border-top: var(--border-width-standard) solid var(--component-color-border-divider); }
+.row:first-child { border-top: 0; }
+.sw { width: 48px; height: 40px; border-radius: var(--corner-radius-200); position: relative; overflow: hidden; border: var(--border-width-standard) solid var(--color-border-neutral-subtle); }
+.sw.alpha { background-image: linear-gradient(45deg, var(--color-neutral-300) 25%, transparent 25%, transparent 75%, var(--color-neutral-300) 75%), linear-gradient(45deg, var(--color-neutral-300) 25%, transparent 25%, transparent 75%, var(--color-neutral-300) 75%); background-size: 10px 10px; background-position: 0 0, 5px 5px; background-color: var(--color-base-white); }
+.sw i { position: absolute; inset: 0; }
+.sw.text, .sw.icon { background: var(--color-background-surface-raised); display: grid; place-items: center; font: var(--text-style-label-lg-strong-font); }
+.sw.icon b { width: 18px; height: 18px; border-radius: var(--corner-radius-rounded); display: block; }
+.sw.border { background: var(--color-background-surface-default); border: 0; }
+.sw.border i { inset: 6px; border-radius: var(--corner-radius-200); border: var(--border-width-thick) solid; }
+.name { min-width: 0; }
+.var { font-family: var(--mono); font-size: var(--font-size-200); line-height: var(--line-height-lead-03); color: var(--color-text-default); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.var:hover { color: var(--color-text-link); }
+.use { font: var(--text-style-text-sm-font); color: var(--color-text-subtle); margin-top: 2px; }
+.ref { min-width: 0; font-family: var(--mono); font-size: var(--font-size-200); line-height: var(--line-height-lead-03); }
+.ref .now { color: var(--color-text-core-strong); font-weight: var(--font-weight-medium); overflow-wrap: anywhere; }
+.ref .now .arrow { color: var(--color-text-subtle); font-weight: var(--font-weight-regular); }
+.ref .other { font-size: var(--font-size-100); color: var(--color-text-subtle); overflow-wrap: anywhere; }
+.ref .raw { color: var(--color-text-default); }
+.hex { font-family: var(--mono); font-size: var(--font-size-100); color: var(--color-text-subtle); white-space: nowrap; text-align: right; }
+.ramp { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--space-inline-lg); align-items: start; padding: var(--space-inset-md) var(--space-inset-lg); border-top: var(--border-width-standard) solid var(--component-color-border-divider); }
+.ramp:first-child { border-top: 0; }
+.ramp .label { font: var(--text-style-label-md-strong-font); }
+.ramp .label small { display: block; font: var(--text-style-text-sm-font); color: var(--color-text-subtle); font-family: var(--mono); }
+.steps { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+.step { border: 0; padding: 0; background: none; cursor: pointer; text-align: left; min-width: 0; color: inherit; }
+.step i { display: block; height: 36px; border-radius: var(--corner-radius-100); border: var(--border-width-standard) solid var(--color-border-neutral-subtle); }
+.step span { display: block; font-family: var(--mono); font-size: 10px; line-height: 14px; color: var(--color-text-subtle); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+.step span.s { color: var(--color-text-default); font-weight: var(--font-weight-medium); }
+.trow { padding: var(--space-inset-lg); border-top: var(--border-width-standard) solid var(--component-color-border-divider); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: var(--space-inline-lg); align-items: center; }
+.trow:first-child { border-top: 0; }
+.trow .sample { min-width: 0; overflow-wrap: anywhere; }
+.bar-viz { height: 12px; background: var(--color-background-core-strong); border-radius: var(--corner-radius-100); }
+.radius-viz { width: 40px; height: 40px; background: var(--color-background-core-subtle); border: var(--border-width-thick) solid var(--color-border-core-strong); }
+.empty { color: var(--color-text-subtle); padding: var(--space-inset-lg); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--color-background-surface-inverse); color: var(--color-text-inverse); font: var(--text-style-label-md-font); padding: var(--space-inset-sm) var(--space-inset-lg); border-radius: var(--corner-radius-300); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.toast.on { opacity: 1; }
+footer { color: var(--color-text-subtle); font: var(--text-style-text-sm-font); padding-block: var(--space-stack-xl); }
+@media (max-width: 720px) {
+  .row { grid-template-columns: 48px minmax(0, 1fr); }
+  .row .ref, .row .hex { grid-column: 2; text-align: left; }
+  .ramp, .trow { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <h1>Design Token Reference</h1>
+    <input id="q" class="search" type="search" placeholder="Filter tokens, e.g. danger or space-inset" aria-label="Filter tokens">
+    <div class="seg" role="group" aria-label="Colour mode">
+      <button id="m-light" type="button" aria-pressed="true">Light</button>
+      <button id="m-dark" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc" aria-label="Sections">
+    <a href="#alias">Colour aliases</a><a href="#component">Component colours</a><a href="#theme">Theme roles</a><a href="#global">Global palettes</a><a href="#type">Typography</a><a href="#space">Spacing</a><a href="#dims">Sizes, radius, borders</a>
+  </nav>
+  <p class="intro">Each token shows <b>the token it points to</b> (→) for the current mode, with the other mode underneath. The hex or pixel value on the right is only the result. Click a name to copy <code>var(--name)</code>. Use aliases in components; theme roles and palettes are for reference.</p>
+  <div id="out"></div>
+  <footer>Generated from the token JSON by scripts/build_reference_page.py. Edit the JSON, never this page.</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = __DATA__;
+const TYPE = __TYPE__;
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let mode = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+let q = "";
+
+function refText(s) {
+  if (!s) return "";
+  if (!s.r) return `<span class="raw">${esc(s.v)}</span>`;
+  return `${esc(s.r)}${s.a !== undefined ? ` @ ${s.a}%` : ""}`;
+}
+function side(t, m) { return m === "dark" ? (t.D || t.L) : t.L; }
+function refCell(t) {
+  const cur = side(t, mode), oth = side(t, mode === "dark" ? "light" : "dark");
+  if (!cur.r) return `<div class="ref"><span class="raw">${esc(cur.v)}</span></div>`;
+  const same = refText(cur) === refText(oth);
+  return `<div class="ref"><div class="now"><span class="arrow">→ </span>${refText(cur)}</div>` +
+    (same ? `<div class="other">same in ${mode === "dark" ? "light" : "dark"}</div>`
+          : `<div class="other">${mode === "dark" ? "light" : "dark"} → ${refText(oth)}</div>`) + `</div>`;
+}
+function swatch(t) {
+  const n = t.n, v = `var(--${n})`, alpha = /^#.{8}$/.test(side(t, mode).v || "");
+  if (/^color-text-|-text-/.test(n)) return `<div class="sw text" style="color:${v}">Aa</div>`;
+  if (/^color-icon-/.test(n)) return `<div class="sw icon"><b style="background:${v}"></b></div>`;
+  if (/^color-border-|-border-/.test(n)) return `<div class="sw border"><i style="border-color:${v}"></i></div>`;
+  return `<div class="sw${alpha ? " alpha" : ""}"><i style="background:${v}"></i></div>`;
+}
+const match = t => !q || (t.n + " " + (t.u || "") + " " + JSON.stringify([t.L, t.D])).toLowerCase().includes(q);
+function rows(list, sw = true) {
+  const r = list.filter(match);
+  if (!r.length) return "";
+  return `<div class="list">${r.map(t => `<div class="row">${sw ? swatch(t) : `<div></div>`}
+    <div class="name"><button class="var" data-copy="${esc(t.n)}">--${esc(t.n)}</button><div class="use">${esc(t.u)}</div></div>
+    ${refCell(t)}<div class="hex">${esc(side(t, mode).v ?? "")}</div></div>`).join("")}</div>`;
+}
+function group(title, list, sw) { const h = rows(list, sw); return h ? `<h3>${esc(title)}</h3>${h}` : ""; }
+function section(id, title, lede, body) {
+  return body ? `<section id="${id}"><h2>${esc(title)}</h2><p class="lede">${lede}</p>${body}</section>` : "";
+}
+function dimRows(list, viz) {
+  const r = list.filter(match);
+  if (!r.length) return "";
+  return `<div class="list">${r.map(t => {
+    const v = side(t, mode).v;
+    return `<div class="row"><div>${viz ? viz(t, v) : ""}</div>
+      <div class="name"><button class="var" data-copy="${esc(t.n)}">--${esc(t.n)}</button><div class="use">${esc(t.u)}</div></div>
+      ${refCell(t)}<div class="hex">${esc(v)}</div></div>`;
+  }).join("")}</div>`;
+}
+const barViz = (t, v) => { const px = Math.min(parseFloat(v) || 0, 144); return `<div class="bar-viz" style="width:${Math.max(px / 3, 2)}px" title="${esc(v)}"></div>`; };
+const radViz = t => `<div class="radius-viz" style="border-radius:var(--${t.n})"></div>`;
+
+function ramps(prefixes, isTheme) {
+  return prefixes.map(([key, label]) => {
+    const steps = DATA.filter(t => t.n.startsWith(`color-${key}-`) && /^\d+$/.test(t.n.slice(`color-${key}-`.length)) && t.l === (isTheme ? "theme" : "global"));
+    if (!steps.length || (q && !steps.some(match) && !label.includes(q))) return "";
+    const pal = isTheme && steps[0].L.r ? steps[0].L.r.replace(/-\d+$/, "").replace(/^color-/, "") : "";
+    return `<div class="ramp"><div class="label">${esc(label)}${isTheme ? `<small>→ ${esc(pal)}</small>` : ""}</div><div class="steps">${steps.map(t => {
+      const step = t.n.split("-").pop();
+      return `<button class="step" data-copy="${esc(t.n)}" title="--${esc(t.n)}${t.L.r ? " → " + esc(t.L.r) : ""} · ${esc(t.L.v)}"><i style="background:var(--${t.n})"></i><span class="s">${step}</span><span>${isTheme ? esc((t.L.r || "").replace(/^color-/, "")) : esc(t.L.v)}</span></button>`;
+    }).join("")}</div></div>`;
+  }).filter(Boolean).join("");
+}
+
+function render() {
+  const A = DATA.filter(t => t.l === "alias");
+  const C = DATA.filter(t => t.l === "component" && t.t === "color");
+  const by = p => A.filter(t => t.n.startsWith(p));
+  let alias = group("Background", by("color-background-")) + group("Border", by("color-border-")) +
+    group("Text", by("color-text-")) + group("Icon", by("color-icon-")) + group("AI gradient", by("color-gradient-")) + group("Chart", by("color-chart-"));
+  let comp = group("Background", C.filter(t => t.n.includes("-background-"))) + group("Border", C.filter(t => t.n.includes("-border-"))) + group("Text", C.filter(t => t.n.includes("-text-")));
+  const roles = ["core", "neutral", "neutral-tint", "danger", "critical", "success", "pending", "info", "support", "ai"].map(r => [r, r]);
+  const pals = ["grey", "slate", "blue", "skyblue", "teal", "green", "yellow", "orange", "brown", "red", "rose", "blush", "purple", "lavender"].map(r => [r, r]);
+  const theme = ramps(roles, true), glob = ramps(pals, false);
+  const extra = rows(DATA.filter(t => t.l === "global" && t.t === "color" && (t.n.startsWith("color-base-") || t.n.startsWith("color-ai-gradient-"))));
+  const types = TYPE.filter(t => !q || (t.n + t.u).toLowerCase().includes(q)).map(t => {
+    const s = t.s, r = t.r;
+    return `<div class="trow"><div class="sample"><div class="${esc(t.n)}">${t.n.includes("display") ? "1,284 projects" : t.n.includes("eyebrow") ? "Workspace" : t.n.includes("title") ? "Project settings" : t.n.includes("label") ? "Save changes" : "Your changes are saved automatically every few seconds."}</div>
+      <div class="use" style="margin-top:6px">${esc(t.u)}</div></div>
+      <div class="ref"><button class="var" data-copy="${esc(t.n)}" data-cls="1">.${esc(t.n)}</button>
+      <div class="other">→ ${esc(r.fontSize)} · ${esc(r.lineHeight)} · ${esc(r.fontWeight)}${r.letterSpacing && r.letterSpacing !== "letter-spacing-none" ? " · " + esc(r.letterSpacing) : ""}</div>
+      <div class="other">${esc(s.fontSize)} / ${esc(s.lineHeight)} · ${esc(s.fontWeight)}</div></div></div>`;
+  }).join("");
+  const S = DATA.filter(t => t.n.startsWith("space-"));
+  const sem = S.filter(t => t.l === "semantic"), gs = S.filter(t => t.l === "global");
+  const pick = p => DATA.filter(t => t.n.startsWith(p));
+  const dims = [["Size (widths and heights)", pick("size-"), barViz], ["Corner radius", pick("corner-radius-"), radViz], ["Border width", pick("border-width-"), null],
+    ["Icon size", pick("icon-size-"), barViz], ["Dot size", pick("dot-size-"), barViz], ["Font size", pick("font-size-"), null], ["Line height", pick("line-height-"), null],
+    ["Font weight", pick("font-weight-"), null], ["Letter spacing", pick("letter-spacing-"), null], ["Component sizes", DATA.filter(t => t.l === "component" && t.t !== "color"), null]]
+    .map(([h, l, v]) => { const b = dimRows(l, v); return b ? `<h3>${esc(h)}</h3>${b}` : ""; }).join("");
+
+  $("#out").innerHTML =
+    section("alias", "Colour aliases", "Use these in every page and component. Each one points to a theme role (or, for accents, charts and the AI gradient, a fixed global hue).", alias) +
+    section("component", "Component colours", "For one component each. They point to theme roles, so they follow re-theming.", comp) +
+    section("theme", "Theme roles", "Role ramps that point to a global palette. Re-theme an app by pointing a role at another palette in theme.tokens.json. Don't use these directly in UI.", theme ? `<div class="list">${theme}</div>` : "") +
+    section("global", "Global palettes", "The only layer that holds raw hex values. Never used directly in UI.", (glob ? `<div class="list">${glob}</div>` : "") + (extra ? `<h3>Base and AI gradient</h3>${extra}` : "")) +
+    section("type", "Typography", "Set text with a class. Each style points to global size, line-height and weight tokens. The family and the values are swappable per app.", types ? `<div class="list">${types}</div>` : "") +
+    section("space", "Spacing", "Semantic spacing points to the global space scale. Use inset for padding, stack for vertical gaps, inline for horizontal gaps.", (sem.some(match) ? `<h3>Semantic</h3>${dimRows(sem, barViz)}` : "") + (gs.some(match) ? `<h3>Global scale</h3>${dimRows(gs, barViz)}` : "")) +
+    section("dims", "Sizes, radius, borders", "Global scales. Size is for widths and heights; never use it for padding or gaps.", dims) ||
+    `<p class="empty">No token matches “${esc(q)}”.</p>`;
+}
+
+function setMode(m) {
+  mode = m; root.dataset.theme = m;
+  $("#m-light").setAttribute("aria-pressed", m === "light"); $("#m-dark").setAttribute("aria-pressed", m === "dark");
+  render();
+}
+$("#m-light").onclick = () => setMode("light");
+$("#m-dark").onclick = () => setMode("dark");
+$("#q").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+let tt;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const txt = b.dataset.cls ? "." + b.dataset.copy : `var(--${b.dataset.copy})`;
+  const done = () => { const t = $("#toast"); t.textContent = "Copied " + txt; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1400); };
+  try { navigator.clipboard.writeText(txt).then(done, () => { $("#toast").textContent = "Copy " + txt + " by hand"; $("#toast").classList.add("on"); }); } catch (_) { done(); }
+});
+setMode(mode);
+</script>

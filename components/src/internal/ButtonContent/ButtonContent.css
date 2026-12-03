@@ -1,0 +1,116 @@
+/* INTERNAL base component. Tokens only: no raw values. */
+
+.ds-button-content {
+  /* Colour comes from --ds-button-content-text/-icon: set by a colour modifier below,
+     or inherited from Button, which sets them per type and state. Falls back to Subtle. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--component-button-gap-standard);
+  color: var(--ds-button-content-text, var(--color-text-default));
+  white-space: nowrap;
+  font: var(--text-style-label-lg-regular-font);
+  letter-spacing: var(--text-style-label-lg-regular-letter-spacing);
+}
+
+/* Content colours */
+.ds-button-content--inverse   { --ds-button-content-text: var(--color-text-on-strong); --ds-button-content-icon: var(--color-icon-on-strong); }
+.ds-button-content--subtle    { --ds-button-content-text: var(--color-text-default);   --ds-button-content-icon: var(--color-icon-default); }
+.ds-button-content--prominent { --ds-button-content-text: var(--color-text-core);      --ds-button-content-icon: var(--color-icon-core); }
+.ds-button-content--disabled  { --ds-button-content-text: var(--color-text-disabled);  --ds-button-content-icon: var(--color-icon-disabled); }
+
+/* Sizes: text style, icon size and gap */
+.ds-button-content--standard {
+  --ds-button-icon-size: var(--component-button-icon-size-standard);
+}
+.ds-button-content--compact {
+  gap: var(--component-button-gap-compact);
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  --ds-button-icon-size: var(--component-button-icon-size-compact);
+}
+.ds-button-content--ultra-compact {
+  gap: var(--component-button-gap-ultra-compact);
+  font: var(--text-style-label-sm-regular-font);
+  letter-spacing: var(--text-style-label-sm-regular-letter-spacing);
+  --ds-button-icon-size: var(--component-button-icon-size-ultra-compact);
+}
+.ds-button-content--standard.ds-button-content--icon-only      { --ds-button-icon-size: var(--component-button-icon-only-icon-size-standard); }
+.ds-button-content--compact.ds-button-content--icon-only       { --ds-button-icon-size: var(--component-button-icon-only-icon-size-compact); }
+.ds-button-content--ultra-compact.ds-button-content--icon-only { --ds-button-icon-size: var(--component-button-icon-only-icon-size-ultra-compact); }
+
+.ds-button-content__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--ds-button-icon-size);
+  height: var(--ds-button-icon-size);
+  color: var(--ds-button-content-icon, var(--color-icon-default));
+}
+.ds-button-content__icon > svg { width: 100%; height: 100%; }
+
+.ds-button-content--hidden { visibility: hidden; }
+
+.ds-visually-hidden {
+  position: absolute;
+  width: var(--border-width-standard);
+  height: var(--border-width-standard);
+  margin: calc(-1 * var(--border-width-standard));
+  padding: var(--space-0);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: var(--border-width-none);
+}
+
+/* Loader: three dots, large to small */
+.ds-button-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--component-button-loader-gap-standard);
+}
+.ds-button-loader__dot {
+  flex: none;
+  border-radius: var(--corner-radius-rounded);
+  background: var(--ds-button-loader-color, var(--component-color-background-loading-bubble-neutral));
+}
+.ds-button-loader--inverse   { --ds-button-loader-color: var(--component-color-background-loading-bubble-on-strong); }
+.ds-button-loader--prominent { --ds-button-loader-color: var(--component-color-background-loading-bubble-core); }
+.ds-button-loader--subtle    { --ds-button-loader-color: var(--component-color-background-loading-bubble-neutral); }
+
+/* Per-size dot sizes: dot 1 large, dot 2 medium, dot 3 small (the resting frame). */
+.ds-button-loader--standard {
+  --ds-dot-l: var(--component-button-loader-dot-1-standard);
+  --ds-dot-m: var(--component-button-loader-dot-2-standard);
+  --ds-dot-s: var(--component-button-loader-dot-3-standard);
+}
+.ds-button-loader--compact {
+  gap: var(--component-button-loader-gap-compact);
+  --ds-dot-l: var(--component-button-loader-dot-1-compact);
+  --ds-dot-m: var(--component-button-loader-dot-2-compact);
+  --ds-dot-s: var(--component-button-loader-dot-3-compact);
+}
+.ds-button-loader--ultra-compact {
+  gap: var(--component-button-loader-gap-ultra-compact);
+  --ds-dot-l: var(--component-button-loader-dot-1-ultra-compact);
+  --ds-dot-m: var(--component-button-loader-dot-2-ultra-compact);
+  --ds-dot-s: var(--component-button-loader-dot-3-ultra-compact);
+}
+.ds-button-loader__dot { width: var(--ds-dot-l); height: var(--ds-dot-l); }
+.ds-button-loader__dot:nth-child(2) { width: var(--ds-dot-m); height: var(--ds-dot-m); }
+.ds-button-loader__dot:nth-child(3) { width: var(--ds-dot-s); height: var(--ds-dot-s); }
+
+/* Animation: the large dot travels through the three positions, one cycle per
+   --component-button-loader-duration. Each dot starts at the phase that matches its resting size,
+   so the first frame equals the static frame. Off under prefers-reduced-motion (static frame stays). */
+@keyframes ds-button-loader-wave {
+  0%, 100% { width: var(--ds-dot-l); height: var(--ds-dot-l); }
+  33.333%  { width: var(--ds-dot-s); height: var(--ds-dot-s); }
+  66.667%  { width: var(--ds-dot-m); height: var(--ds-dot-m); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-button-loader__dot {
+    animation: ds-button-loader-wave var(--component-button-loader-duration) var(--component-button-loader-easing) infinite;
+  }
+  .ds-button-loader__dot:nth-child(2) { animation-delay: calc(var(--component-button-loader-duration) * -2 / 3); }
+  .ds-button-loader__dot:nth-child(3) { animation-delay: calc(var(--component-button-loader-duration) / -3); }
+}

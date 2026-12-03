@@ -1,0 +1,377 @@
+/* Alias (semantic) colour tokens. Generated from alias.light/dark.tokens.json. Do not edit by hand.
+   Load after tokens.css. Light is the default; dark applies with data-theme="dark" on <html>,
+   or automatically from the OS setting unless data-theme="light" is set. */
+
+:root {
+  /* background */
+  --color-background-page: var(--color-grey-100);
+  --color-background-surface: var(--color-base-white);
+  --color-background-base: var(--color-base-white);
+  --color-background-surface-inverse: var(--color-slate-900);
+  --color-background-transparent: #FFFFFF00;
+  --color-background-core-subtle: var(--color-blue-50);
+  --color-background-core-prominent: var(--color-base-core);
+  --color-background-core-prominent-hover: var(--color-blue-700);
+  --color-background-core-prominent-pressed: var(--color-blue-900);
+  --color-background-core-transparent-hover: var(--color-blue-50);
+  --color-background-core-transparent-pressed: var(--color-blue-100);
+  --color-background-danger-subtle: var(--color-red-50);
+  --color-background-danger-prominent: var(--color-red-600);
+  --color-background-danger-prominent-hover: var(--color-red-700);
+  --color-background-danger-prominent-pressed: var(--color-red-800);
+  --color-background-danger-transparent-hover: var(--color-red-50);
+  --color-background-danger-transparent-pressed: var(--color-red-100);
+  --color-background-disabled: var(--color-grey-200);
+  --color-background-input-disabled: var(--color-grey-100);
+  --color-background-neutral-prominent: var(--color-grey-600);
+  --color-background-neutral-default: var(--color-grey-200);
+  --color-background-neutral-subtle: var(--color-grey-100);
+  --color-background-neutral-subtle-hover: var(--color-grey-200);
+  --color-background-neutral-subtle-pressed: var(--color-grey-300);
+  --color-background-neutral-transparent-hover: var(--color-grey-50);
+  --color-background-neutral-transparent-pressed: var(--color-grey-100);
+  --color-background-positive-prominent: var(--color-skyblue-500);
+  --color-background-positive-subtle: var(--color-skyblue-50);
+  --color-background-support-prominent: var(--color-purple-500);
+  --color-background-support-subtle: var(--color-purple-50);
+  --color-background-critical-prominent: var(--color-rose-500);
+  --color-background-critical-subtle: var(--color-rose-50);
+  --color-background-success-prominent: var(--color-green-500);
+  --color-background-success-subtle: var(--color-green-50);
+  --color-background-pending-prominent: var(--color-orange-500);
+  --color-background-pending-vivid: var(--color-orange-400);
+  --color-background-pending-subtle: var(--color-orange-50);
+  --color-background-selected: var(--color-blue-50);
+  --color-background-selected-hover: var(--color-blue-100);
+  --color-background-selected-pressed: var(--color-blue-200);
+  --color-background-accent1: var(--color-lavender-200);
+  --color-background-accent2: var(--color-blush-200);
+  --color-background-accent3: var(--color-teal-200);
+  --color-background-accent4: var(--color-yellow-200);
+  --color-background-accent5: var(--color-brown-200);
+  --color-background-accent6: var(--color-slate-200);
+
+  /* border */
+  --color-border-core-prominent: var(--color-blue-500);
+  --color-border-core-subtle: var(--color-blue-100);
+  --color-border-danger-prominent: var(--color-red-500);
+  --color-border-danger-subtle: var(--color-red-100);
+  --color-border-neutral-prominent: var(--color-grey-500);
+  --color-border-neutral-subtle: var(--color-grey-300);
+  --color-border-neutral-hover: var(--color-grey-600);
+  --color-border-disabled: var(--color-grey-200);
+  --color-border-positive-prominent: var(--color-skyblue-500);
+  --color-border-positive-subtle: var(--color-skyblue-100);
+  --color-border-support-prominent: var(--color-purple-500);
+  --color-border-support-subtle: var(--color-purple-100);
+  --color-border-critical-prominent: var(--color-rose-500);
+  --color-border-critical-subtle: var(--color-rose-100);
+  --color-border-success-prominent: var(--color-green-500);
+  --color-border-success-subtle: var(--color-green-100);
+  --color-border-pending-prominent: var(--color-orange-500);
+  --color-border-pending-subtle: var(--color-orange-100);
+  --color-border-inverse: var(--color-base-white);
+  --color-border-focus-ring: var(--color-blue-500);
+
+  /* text */
+  --color-text-default: var(--color-grey-900);
+  --color-text-subtle: var(--color-grey-600);
+  --color-text-inverse: var(--color-base-white);
+  --color-text-core: var(--color-base-core);
+  --color-text-core-prominent: var(--color-blue-600);
+  --color-text-danger: var(--color-red-600);
+  --color-text-disabled: var(--color-grey-400);
+  --color-text-link: var(--color-blue-500);
+  --color-text-link-hover: var(--color-blue-700);
+  --color-text-positive: var(--color-skyblue-700);
+  --color-text-support: var(--color-purple-600);
+  --color-text-critical: var(--color-rose-600);
+  --color-text-success: var(--color-green-600);
+  --color-text-pending: var(--color-orange-600);
+  --color-text-accent1: var(--color-lavender-800);
+  --color-text-accent2: var(--color-blush-800);
+  --color-text-accent3: var(--color-teal-800);
+  --color-text-accent4: var(--color-yellow-900);
+  --color-text-accent5: var(--color-brown-800);
+  --color-text-accent6: var(--color-slate-800);
+
+  /* icon */
+  --color-icon-default: var(--color-grey-800);
+  --color-icon-neutral-prominent: var(--color-grey-500);
+  --color-icon-neutral-subtle: var(--color-grey-400);
+  --color-icon-inverse: var(--color-base-white);
+  --color-icon-core: var(--color-base-core);
+  --color-icon-core-prominent: var(--color-blue-600);
+  --color-icon-danger: var(--color-red-500);
+  --color-icon-disabled: var(--color-grey-400);
+  --color-icon-positive: var(--color-skyblue-600);
+  --color-icon-support: var(--color-purple-500);
+  --color-icon-critical: var(--color-rose-500);
+  --color-icon-success: var(--color-green-500);
+  --color-icon-pending-prominent: var(--color-orange-500);
+  --color-icon-pending-vivid: var(--color-orange-400);
+
+  /* opacity */
+  --color-opacity-overlay: #0D101999;
+
+  /* gradient-border */
+  --color-gradient-border-ai-subtle-start: #BEDCF7;
+  --color-gradient-border-ai-subtle-end: #E0D2F6;
+
+  /* gradient-background */
+  --color-gradient-background-ai-prominent-start: #0783FF;
+  --color-gradient-background-ai-prominent-mid: #AD6AFF;
+  --color-gradient-background-ai-prominent-end: #FF0091;
+  --color-gradient-background-ai-subtle-start: #DBEEFF;
+  --color-gradient-background-ai-subtle-end: #F7F2FF;
+}
+
+:root[data-theme="dark"] {
+  /* background */
+  --color-background-page: var(--color-slate-1000);
+  --color-background-surface: var(--color-slate-900);
+  --color-background-base: var(--color-slate-900);
+  --color-background-surface-inverse: var(--color-slate-900);
+  --color-background-transparent: #FFFFFF00;
+  --color-background-core-subtle: var(--color-blue-1000);
+  --color-background-core-prominent: var(--color-base-core);
+  --color-background-core-prominent-hover: var(--color-blue-700);
+  --color-background-core-prominent-pressed: var(--color-blue-900);
+  --color-background-core-transparent-hover: var(--color-blue-1000);
+  --color-background-core-transparent-pressed: var(--color-blue-900);
+  --color-background-danger-subtle: var(--color-red-1000);
+  --color-background-danger-prominent: var(--color-red-600);
+  --color-background-danger-prominent-hover: var(--color-red-700);
+  --color-background-danger-prominent-pressed: var(--color-red-800);
+  --color-background-danger-transparent-hover: var(--color-red-1000);
+  --color-background-danger-transparent-pressed: var(--color-red-900);
+  --color-background-disabled: var(--color-grey-700);
+  --color-background-input-disabled: var(--color-grey-900);
+  --color-background-neutral-prominent: var(--color-grey-500);
+  --color-background-neutral-default: var(--color-grey-600);
+  --color-background-neutral-subtle: var(--color-grey-700);
+  --color-background-neutral-subtle-hover: var(--color-grey-800);
+  --color-background-neutral-subtle-pressed: var(--color-grey-600);
+  --color-background-neutral-transparent-hover: var(--color-grey-700);
+  --color-background-neutral-transparent-pressed: var(--color-grey-800);
+  --color-background-positive-prominent: var(--color-skyblue-700);
+  --color-background-positive-subtle: var(--color-skyblue-1000);
+  --color-background-support-prominent: var(--color-purple-600);
+  --color-background-support-subtle: var(--color-purple-1000);
+  --color-background-critical-prominent: var(--color-rose-600);
+  --color-background-critical-subtle: var(--color-rose-1000);
+  --color-background-success-prominent: var(--color-green-600);
+  --color-background-success-subtle: var(--color-green-1000);
+  --color-background-pending-prominent: var(--color-orange-600);
+  --color-background-pending-vivid: var(--color-orange-400);
+  --color-background-pending-subtle: var(--color-orange-1000);
+  --color-background-selected: var(--color-slate-700);
+  --color-background-selected-hover: var(--color-slate-800);
+  --color-background-selected-pressed: var(--color-slate-900);
+  --color-background-accent1: var(--color-lavender-900);
+  --color-background-accent2: var(--color-blush-900);
+  --color-background-accent3: var(--color-teal-900);
+  --color-background-accent4: var(--color-yellow-900);
+  --color-background-accent5: var(--color-brown-900);
+  --color-background-accent6: var(--color-slate-700);
+
+  /* border */
+  --color-border-core-prominent: var(--color-blue-300);
+  --color-border-core-subtle: var(--color-blue-800);
+  --color-border-danger-prominent: var(--color-red-300);
+  --color-border-danger-subtle: var(--color-red-800);
+  --color-border-neutral-prominent: var(--color-grey-500);
+  --color-border-neutral-subtle: var(--color-grey-700);
+  --color-border-neutral-hover: var(--color-grey-400);
+  --color-border-disabled: var(--color-grey-800);
+  --color-border-positive-prominent: var(--color-skyblue-300);
+  --color-border-positive-subtle: var(--color-skyblue-800);
+  --color-border-support-prominent: var(--color-purple-300);
+  --color-border-support-subtle: var(--color-purple-800);
+  --color-border-critical-prominent: var(--color-rose-300);
+  --color-border-critical-subtle: var(--color-rose-800);
+  --color-border-success-prominent: var(--color-green-300);
+  --color-border-success-subtle: var(--color-green-800);
+  --color-border-pending-prominent: var(--color-orange-300);
+  --color-border-pending-subtle: var(--color-orange-800);
+  --color-border-inverse: var(--color-slate-900);
+  --color-border-focus-ring: var(--color-blue-300);
+
+  /* text */
+  --color-text-default: var(--color-grey-100);
+  --color-text-subtle: var(--color-grey-400);
+  --color-text-inverse: var(--color-base-white);
+  --color-text-core: var(--color-blue-300);
+  --color-text-core-prominent: var(--color-blue-400);
+  --color-text-danger: var(--color-red-300);
+  --color-text-disabled: var(--color-grey-500);
+  --color-text-link: var(--color-blue-300);
+  --color-text-link-hover: var(--color-blue-200);
+  --color-text-positive: var(--color-skyblue-300);
+  --color-text-support: var(--color-purple-300);
+  --color-text-critical: var(--color-rose-300);
+  --color-text-success: var(--color-green-300);
+  --color-text-pending: var(--color-orange-300);
+  --color-text-accent1: var(--color-lavender-200);
+  --color-text-accent2: var(--color-blush-200);
+  --color-text-accent3: var(--color-teal-200);
+  --color-text-accent4: var(--color-yellow-200);
+  --color-text-accent5: var(--color-brown-200);
+  --color-text-accent6: var(--color-slate-200);
+
+  /* icon */
+  --color-icon-default: var(--color-grey-200);
+  --color-icon-neutral-prominent: var(--color-grey-400);
+  --color-icon-neutral-subtle: var(--color-grey-400);
+  --color-icon-inverse: var(--color-base-white);
+  --color-icon-core: var(--color-blue-300);
+  --color-icon-core-prominent: var(--color-blue-400);
+  --color-icon-danger: var(--color-red-300);
+  --color-icon-disabled: var(--color-grey-500);
+  --color-icon-positive: var(--color-skyblue-300);
+  --color-icon-support: var(--color-purple-300);
+  --color-icon-critical: var(--color-rose-300);
+  --color-icon-success: var(--color-green-300);
+  --color-icon-pending-prominent: var(--color-orange-300);
+  --color-icon-pending-vivid: var(--color-orange-400);
+
+  /* opacity */
+  --color-opacity-overlay: #0D101999;
+
+  /* gradient-border */
+  --color-gradient-border-ai-subtle-start: #2E5375;
+  --color-gradient-border-ai-subtle-end: #461B8B;
+
+  /* gradient-background */
+  --color-gradient-background-ai-prominent-start: #0783FF;
+  --color-gradient-background-ai-prominent-mid: #AD6AFF;
+  --color-gradient-background-ai-prominent-end: #FF0091;
+  --color-gradient-background-ai-subtle-start: #DBEEFF;
+  --color-gradient-background-ai-subtle-end: #F7F2FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* background */
+    --color-background-page: var(--color-slate-1000);
+    --color-background-surface: var(--color-slate-900);
+    --color-background-base: var(--color-slate-900);
+    --color-background-surface-inverse: var(--color-slate-900);
+    --color-background-transparent: #FFFFFF00;
+    --color-background-core-subtle: var(--color-blue-1000);
+    --color-background-core-prominent: var(--color-base-core);
+    --color-background-core-prominent-hover: var(--color-blue-700);
+    --color-background-core-prominent-pressed: var(--color-blue-900);
+    --color-background-core-transparent-hover: var(--color-blue-1000);
+    --color-background-core-transparent-pressed: var(--color-blue-900);
+    --color-background-danger-subtle: var(--color-red-1000);
+    --color-background-danger-prominent: var(--color-red-600);
+    --color-background-danger-prominent-hover: var(--color-red-700);
+    --color-background-danger-prominent-pressed: var(--color-red-800);
+    --color-background-danger-transparent-hover: var(--color-red-1000);
+    --color-background-danger-transparent-pressed: var(--color-red-900);
+    --color-background-disabled: var(--color-grey-700);
+    --color-background-input-disabled: var(--color-grey-900);
+    --color-background-neutral-prominent: var(--color-grey-500);
+    --color-background-neutral-default: var(--color-grey-600);
+    --color-background-neutral-subtle: var(--color-grey-700);
+    --color-background-neutral-subtle-hover: var(--color-grey-800);
+    --color-background-neutral-subtle-pressed: var(--color-grey-600);
+    --color-background-neutral-transparent-hover: var(--color-grey-700);
+    --color-background-neutral-transparent-pressed: var(--color-grey-800);
+    --color-background-positive-prominent: var(--color-skyblue-700);
+    --color-background-positive-subtle: var(--color-skyblue-1000);
+    --color-background-support-prominent: var(--color-purple-600);
+    --color-background-support-subtle: var(--color-purple-1000);
+    --color-background-critical-prominent: var(--color-rose-600);
+    --color-background-critical-subtle: var(--color-rose-1000);
+    --color-background-success-prominent: var(--color-green-600);
+    --color-background-success-subtle: var(--color-green-1000);
+    --color-background-pending-prominent: var(--color-orange-600);
+    --color-background-pending-vivid: var(--color-orange-400);
+    --color-background-pending-subtle: var(--color-orange-1000);
+    --color-background-selected: var(--color-slate-700);
+    --color-background-selected-hover: var(--color-slate-800);
+    --color-background-selected-pressed: var(--color-slate-900);
+    --color-background-accent1: var(--color-lavender-900);
+    --color-background-accent2: var(--color-blush-900);
+    --color-background-accent3: var(--color-teal-900);
+    --color-background-accent4: var(--color-yellow-900);
+    --color-background-accent5: var(--color-brown-900);
+    --color-background-accent6: var(--color-slate-700);
+
+    /* border */
+    --color-border-core-prominent: var(--color-blue-300);
+    --color-border-core-subtle: var(--color-blue-800);
+    --color-border-danger-prominent: var(--color-red-300);
+    --color-border-danger-subtle: var(--color-red-800);
+    --color-border-neutral-prominent: var(--color-grey-500);
+    --color-border-neutral-subtle: var(--color-grey-700);
+    --color-border-neutral-hover: var(--color-grey-400);
+    --color-border-disabled: var(--color-grey-800);
+    --color-border-positive-prominent: var(--color-skyblue-300);
+    --color-border-positive-subtle: var(--color-skyblue-800);
+    --color-border-support-prominent: var(--color-purple-300);
+    --color-border-support-subtle: var(--color-purple-800);
+    --color-border-critical-prominent: var(--color-rose-300);
+    --color-border-critical-subtle: var(--color-rose-800);
+    --color-border-success-prominent: var(--color-green-300);
+    --color-border-success-subtle: var(--color-green-800);
+    --color-border-pending-prominent: var(--color-orange-300);
+    --color-border-pending-subtle: var(--color-orange-800);
+    --color-border-inverse: var(--color-slate-900);
+    --color-border-focus-ring: var(--color-blue-300);
+
+    /* text */
+    --color-text-default: var(--color-grey-100);
+    --color-text-subtle: var(--color-grey-400);
+    --color-text-inverse: var(--color-base-white);
+    --color-text-core: var(--color-blue-300);
+    --color-text-core-prominent: var(--color-blue-400);
+    --color-text-danger: var(--color-red-300);
+    --color-text-disabled: var(--color-grey-500);
+    --color-text-link: var(--color-blue-300);
+    --color-text-link-hover: var(--color-blue-200);
+    --color-text-positive: var(--color-skyblue-300);
+    --color-text-support: var(--color-purple-300);
+    --color-text-critical: var(--color-rose-300);
+    --color-text-success: var(--color-green-300);
+    --color-text-pending: var(--color-orange-300);
+    --color-text-accent1: var(--color-lavender-200);
+    --color-text-accent2: var(--color-blush-200);
+    --color-text-accent3: var(--color-teal-200);
+    --color-text-accent4: var(--color-yellow-200);
+    --color-text-accent5: var(--color-brown-200);
+    --color-text-accent6: var(--color-slate-200);
+
+    /* icon */
+    --color-icon-default: var(--color-grey-200);
+    --color-icon-neutral-prominent: var(--color-grey-400);
+    --color-icon-neutral-subtle: var(--color-grey-400);
+    --color-icon-inverse: var(--color-base-white);
+    --color-icon-core: var(--color-blue-300);
+    --color-icon-core-prominent: var(--color-blue-400);
+    --color-icon-danger: var(--color-red-300);
+    --color-icon-disabled: var(--color-grey-500);
+    --color-icon-positive: var(--color-skyblue-300);
+    --color-icon-support: var(--color-purple-300);
+    --color-icon-critical: var(--color-rose-300);
+    --color-icon-success: var(--color-green-300);
+    --color-icon-pending-prominent: var(--color-orange-300);
+    --color-icon-pending-vivid: var(--color-orange-400);
+
+    /* opacity */
+    --color-opacity-overlay: #0D101999;
+
+    /* gradient-border */
+    --color-gradient-border-ai-subtle-start: #2E5375;
+    --color-gradient-border-ai-subtle-end: #461B8B;
+
+    /* gradient-background */
+    --color-gradient-background-ai-prominent-start: #0783FF;
+    --color-gradient-background-ai-prominent-mid: #AD6AFF;
+    --color-gradient-background-ai-prominent-end: #FF0091;
+    --color-gradient-background-ai-subtle-start: #DBEEFF;
+    --color-gradient-background-ai-subtle-end: #F7F2FF;
+  }
+}

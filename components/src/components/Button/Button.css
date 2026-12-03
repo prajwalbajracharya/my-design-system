@@ -1,0 +1,161 @@
+/* Button. Tokens only: no raw values. Colours come from alias tokens, sizes from component.button.* tokens.
+   Each type sets five hooks; states override them.
+   data-force-state="hover|pressed|focused" exists only so docs can show states statically. */
+
+.ds-button {
+  --ds-button-bg: var(--color-background-transparent);
+  --ds-button-border: var(--color-background-transparent);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--component-button-height-standard);
+  min-width: var(--component-button-height-standard);
+  margin: var(--space-0);
+  padding-block: var(--space-0);
+  padding-inline: var(--component-button-padding-inline-standard);
+  border: var(--border-width-standard) solid var(--ds-button-border);
+  border-radius: var(--corner-radius-200);
+  background: var(--ds-button-bg);
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: var(--color-background-transparent);
+  outline: none;
+  vertical-align: middle;
+}
+
+/* Sizes */
+.ds-button--compact {
+  height: var(--component-button-height-compact);
+  min-width: var(--component-button-height-compact);
+  padding-inline: var(--component-button-padding-inline-compact);
+}
+.ds-button--ultra-compact {
+  height: var(--component-button-height-ultra-compact);
+  min-width: var(--component-button-height-ultra-compact);
+  padding-inline: var(--component-button-padding-inline-ultra-compact);
+}
+.ds-button--icon-only { padding-inline: var(--space-0); }
+.ds-button--standard.ds-button--icon-only      { width: var(--component-button-height-standard); }
+.ds-button--compact.ds-button--icon-only       { width: var(--component-button-height-compact); }
+.ds-button--ultra-compact.ds-button--icon-only { width: var(--component-button-height-ultra-compact); }
+
+/* ---------- Types (Enabled) ---------- */
+.ds-button--primary {
+  --ds-button-bg: var(--color-background-core-strong);
+  --ds-button-border: var(--color-background-core-strong);
+  --ds-button-content-text: var(--color-text-on-strong);
+  --ds-button-content-icon: var(--color-icon-on-strong);
+}
+.ds-button--secondary-prominent {
+  --ds-button-border: var(--color-border-core-strong);
+  --ds-button-content-text: var(--color-text-core);
+  --ds-button-content-icon: var(--color-icon-core);
+}
+.ds-button--secondary-subtle {
+  --ds-button-border: var(--color-border-neutral-subtle);
+  --ds-button-content-text: var(--color-text-default);
+  --ds-button-content-icon: var(--color-icon-default);
+}
+.ds-button--tertiary-prominent {
+  --ds-button-content-text: var(--color-text-core);
+  --ds-button-content-icon: var(--color-icon-core);
+}
+.ds-button--tertiary-subtle {
+  --ds-button-content-text: var(--color-text-default);
+  --ds-button-content-icon: var(--color-icon-default);
+}
+
+/* ---------- Hover ---------- */
+.ds-button--primary.ds-button--interactive:hover,
+.ds-button--primary[data-force-state='hover'] {
+  --ds-button-bg: var(--color-background-core-strong-hover);
+  --ds-button-border: var(--color-background-core-strong-hover);
+}
+.ds-button--secondary-prominent.ds-button--interactive:hover,
+.ds-button--secondary-prominent[data-force-state='hover'] {
+  --ds-button-bg: var(--color-background-core-strong);
+  --ds-button-border: var(--color-background-core-strong);
+  --ds-button-content-text: var(--color-text-on-strong);
+  --ds-button-content-icon: var(--color-icon-on-strong);
+}
+.ds-button--secondary-subtle.ds-button--interactive:hover,
+.ds-button--secondary-subtle[data-force-state='hover'],
+.ds-button--tertiary-subtle.ds-button--interactive:hover,
+.ds-button--tertiary-subtle[data-force-state='hover'] {
+  --ds-button-bg: var(--color-background-neutral-transparent-hover);
+}
+.ds-button--tertiary-subtle.ds-button--interactive:hover,
+.ds-button--tertiary-subtle[data-force-state='hover'] {
+  --ds-button-border: var(--color-background-neutral-transparent-hover);
+}
+.ds-button--tertiary-prominent.ds-button--interactive:hover,
+.ds-button--tertiary-prominent[data-force-state='hover'] {
+  --ds-button-bg: var(--color-background-core-transparent-hover);
+  --ds-button-border: var(--color-background-core-transparent-hover);
+}
+
+/* ---------- Pressed ---------- */
+.ds-button--primary.ds-button--interactive:active,
+.ds-button--primary[data-force-state='pressed'],
+.ds-button--secondary-prominent.ds-button--interactive:active,
+.ds-button--secondary-prominent[data-force-state='pressed'] {
+  --ds-button-bg: var(--color-background-core-strong-pressed);
+  --ds-button-border: var(--color-background-core-strong-pressed);
+  --ds-button-content-text: var(--color-text-on-strong);
+  --ds-button-content-icon: var(--color-icon-on-strong);
+}
+.ds-button--secondary-subtle.ds-button--interactive:active,
+.ds-button--secondary-subtle[data-force-state='pressed'] {
+  --ds-button-bg: var(--color-background-neutral-transparent-pressed);
+}
+.ds-button--tertiary-subtle.ds-button--interactive:active,
+.ds-button--tertiary-subtle[data-force-state='pressed'] {
+  --ds-button-bg: var(--color-background-neutral-transparent-pressed);
+  --ds-button-border: var(--color-background-neutral-transparent-pressed);
+}
+.ds-button--tertiary-prominent.ds-button--interactive:active,
+.ds-button--tertiary-prominent[data-force-state='pressed'] {
+  --ds-button-bg: var(--color-background-core-transparent-pressed);
+  --ds-button-border: var(--color-background-core-transparent-pressed);
+}
+
+/* ---------- Focused (keyboard) ---------- */
+.ds-button:focus-visible,
+.ds-button[data-force-state='focused'] {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: var(--component-button-focus-ring-offset);
+}
+
+/* ---------- Disabled ---------- */
+.ds-button--disabled {
+  cursor: not-allowed;
+  --ds-button-content-text: var(--color-text-disabled);
+  --ds-button-content-icon: var(--color-icon-disabled);
+}
+.ds-button--primary.ds-button--disabled {
+  --ds-button-bg: var(--color-background-disabled);
+  --ds-button-border: var(--color-background-disabled);
+}
+.ds-button--secondary-prominent.ds-button--disabled,
+.ds-button--secondary-subtle.ds-button--disabled {
+  --ds-button-border: var(--color-border-disabled);
+}
+
+/* ---------- Loading ---------- */
+.ds-button--loading { cursor: progress; }
+.ds-button__loader {
+  position: absolute;
+  inset: var(--space-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (forced-colors: active) {
+  .ds-button { border-color: ButtonText; }
+  .ds-button--disabled { border-color: GrayText; color: GrayText; }
+}

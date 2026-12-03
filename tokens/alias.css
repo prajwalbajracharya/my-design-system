@@ -1,0 +1,546 @@
+/* Alias tokens. Generated from alias.light/dark.tokens.json. Do not edit by hand.
+   Load order: tokens.css, theme.css, alias.css. Light is the default. Dark applies with data-theme="dark" on <html>,
+   or from the OS setting unless data-theme="light" is set. The same attribute on any element scopes a subtree
+   (e.g. a dark preview panel inside a light page). */
+
+:root, [data-theme="light"] {
+  /* color.background */
+  --color-background-page: var(--color-neutral-100);
+  --color-background-surface-default: var(--color-base-white);
+  --color-background-surface-raised: var(--color-base-white);
+  --color-background-surface-overlay: var(--color-base-white);
+  --color-background-surface-inverse: var(--color-neutral-tint-900);
+  --color-background-transparent: color-mix(in srgb, var(--color-base-white) 0%, transparent);
+  --color-background-overlay: color-mix(in srgb, var(--color-base-black) 60%, transparent);
+  --color-background-input-default: var(--color-base-white);
+  --color-background-input-disabled: var(--color-neutral-100);
+  --color-background-disabled: var(--color-neutral-200);
+  --color-background-neutral-strong: var(--color-neutral-600);
+  --color-background-neutral-default: var(--color-neutral-200);
+  --color-background-neutral-subtle: var(--color-neutral-100);
+  --color-background-neutral-subtle-hover: var(--color-neutral-200);
+  --color-background-neutral-subtle-pressed: var(--color-neutral-300);
+  --color-background-neutral-transparent-hover: color-mix(in srgb, var(--color-neutral-1000) 6%, transparent);
+  --color-background-neutral-transparent-pressed: color-mix(in srgb, var(--color-neutral-1000) 12%, transparent);
+  --color-background-core-subtle: var(--color-core-50);
+  --color-background-core-strong: var(--color-core-500);
+  --color-background-core-strong-hover: var(--color-core-700);
+  --color-background-core-strong-pressed: var(--color-core-800);
+  --color-background-core-transparent-hover: color-mix(in srgb, var(--color-core-500) 8%, transparent);
+  --color-background-core-transparent-pressed: color-mix(in srgb, var(--color-core-500) 16%, transparent);
+  --color-background-danger-subtle: var(--color-danger-50);
+  --color-background-danger-strong: var(--color-danger-600);
+  --color-background-danger-strong-hover: var(--color-danger-700);
+  --color-background-danger-strong-pressed: var(--color-danger-800);
+  --color-background-danger-transparent-hover: color-mix(in srgb, var(--color-danger-500) 8%, transparent);
+  --color-background-danger-transparent-pressed: color-mix(in srgb, var(--color-danger-500) 16%, transparent);
+  --color-background-info-subtle: var(--color-info-50);
+  --color-background-info-strong: var(--color-info-700);
+  --color-background-support-subtle: var(--color-support-50);
+  --color-background-support-strong: var(--color-support-600);
+  --color-background-critical-subtle: var(--color-critical-50);
+  --color-background-critical-strong: var(--color-critical-600);
+  --color-background-success-subtle: var(--color-success-50);
+  --color-background-success-strong: var(--color-success-600);
+  --color-background-pending-subtle: var(--color-pending-50);
+  --color-background-pending-default: var(--color-pending-400);
+  --color-background-pending-strong: var(--color-pending-600);
+  --color-background-selected-default: var(--color-core-50);
+  --color-background-selected-hover: var(--color-core-100);
+  --color-background-selected-pressed: var(--color-core-200);
+  --color-background-accent-1: var(--color-lavender-200);
+  --color-background-accent-2: var(--color-blush-200);
+  --color-background-accent-3: var(--color-teal-200);
+  --color-background-accent-4: var(--color-yellow-200);
+  --color-background-accent-5: var(--color-brown-200);
+  --color-background-accent-6: var(--color-slate-200);
+
+  /* color.border */
+  --color-border-neutral-strong: var(--color-neutral-500);
+  --color-border-neutral-strong-hover: var(--color-neutral-600);
+  --color-border-neutral-subtle: var(--color-neutral-300);
+  --color-border-input-default: var(--color-neutral-500);
+  --color-border-input-hover: var(--color-neutral-600);
+  --color-border-disabled: var(--color-neutral-200);
+  --color-border-focus: var(--color-core-500);
+  --color-border-surface: var(--color-base-white);
+  --color-border-core-strong: var(--color-core-500);
+  --color-border-core-subtle: var(--color-core-100);
+  --color-border-danger-strong: var(--color-danger-500);
+  --color-border-danger-subtle: var(--color-danger-100);
+  --color-border-info-strong: var(--color-info-500);
+  --color-border-info-subtle: var(--color-info-100);
+  --color-border-support-strong: var(--color-support-500);
+  --color-border-support-subtle: var(--color-support-100);
+  --color-border-critical-strong: var(--color-critical-500);
+  --color-border-critical-subtle: var(--color-critical-100);
+  --color-border-success-strong: var(--color-success-500);
+  --color-border-success-subtle: var(--color-success-100);
+  --color-border-pending-strong: var(--color-pending-500);
+  --color-border-pending-subtle: var(--color-pending-100);
+
+  /* color.text */
+  --color-text-default: var(--color-neutral-900);
+  --color-text-subtle: var(--color-neutral-600);
+  --color-text-placeholder: var(--color-neutral-600);
+  --color-text-disabled: var(--color-neutral-400);
+  --color-text-inverse: var(--color-base-white);
+  --color-text-on-strong: var(--color-base-white);
+  --color-text-core: var(--color-core-500);
+  --color-text-core-strong: var(--color-core-600);
+  --color-text-link: var(--color-core-500);
+  --color-text-link-hover: var(--color-core-700);
+  --color-text-danger: var(--color-danger-600);
+  --color-text-info: var(--color-info-700);
+  --color-text-support: var(--color-support-600);
+  --color-text-critical: var(--color-critical-600);
+  --color-text-success: var(--color-success-600);
+  --color-text-pending: var(--color-pending-600);
+  --color-text-accent1: var(--color-lavender-800);
+  --color-text-accent2: var(--color-blush-800);
+  --color-text-accent3: var(--color-teal-800);
+  --color-text-accent4: var(--color-yellow-900);
+  --color-text-accent5: var(--color-brown-800);
+  --color-text-accent6: var(--color-slate-800);
+
+  /* color.icon */
+  --color-icon-default: var(--color-neutral-800);
+  --color-icon-subtle: var(--color-neutral-500);
+  --color-icon-disabled: var(--color-neutral-400);
+  --color-icon-inverse: var(--color-base-white);
+  --color-icon-on-strong: var(--color-base-white);
+  --color-icon-core: var(--color-core-500);
+  --color-icon-core-strong: var(--color-core-600);
+  --color-icon-danger: var(--color-danger-500);
+  --color-icon-info: var(--color-info-600);
+  --color-icon-support: var(--color-support-500);
+  --color-icon-critical: var(--color-critical-500);
+  --color-icon-success: var(--color-success-500);
+  --color-icon-pending: var(--color-pending-500);
+
+  /* color.gradient */
+  --color-gradient-ai-background-strong-start: var(--color-ai-gradient-blue-500);
+  --color-gradient-ai-background-strong-mid: var(--color-ai-gradient-purple-500);
+  --color-gradient-ai-background-strong-end: var(--color-ai-gradient-pink-500);
+  --color-gradient-ai-background-subtle-start: var(--color-ai-gradient-blue-100);
+  --color-gradient-ai-background-subtle-end: var(--color-ai-gradient-purple-100);
+  --color-gradient-ai-border-subtle-start: var(--color-ai-gradient-blue-200);
+  --color-gradient-ai-border-subtle-end: var(--color-ai-gradient-purple-200);
+
+  /* color.chart */
+  --color-chart-categorical-1: var(--color-blue-500);
+  --color-chart-categorical-2: var(--color-green-800);
+  --color-chart-categorical-3: var(--color-rose-600);
+  --color-chart-categorical-4: var(--color-orange-500);
+  --color-chart-categorical-5: var(--color-purple-600);
+  --color-chart-categorical-6: var(--color-skyblue-800);
+
+  /* component.color.border */
+  --component-color-border-control: var(--color-neutral-500);
+  --component-color-border-control-disabled: var(--color-neutral-300);
+  --component-color-border-control-selected: var(--color-core-500);
+  --component-color-border-control-selected-hover: var(--color-core-600);
+  --component-color-border-control-selected-pressed: var(--color-core-700);
+  --component-color-border-control-selected-disabled: color-mix(in srgb, var(--color-core-500) 30%, transparent);
+  --component-color-border-divider: var(--color-neutral-200);
+  --component-color-border-divider-inverse: var(--color-neutral-500);
+  --component-color-border-divider-ai: var(--color-ai-100);
+  --component-color-border-stepper-segment-current: var(--color-core-300);
+
+  /* component.color.background */
+  --component-color-background-avatar-group-overflow: var(--color-core-100);
+  --component-color-background-separator-dot: var(--color-neutral-600);
+  --component-color-background-navlink-active-on-light: var(--color-info-100);
+  --component-color-background-navlink-active-on-dark: var(--color-info-200);
+  --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
+  --component-color-background-skeleton-base: var(--color-neutral-200);
+  --component-color-background-skeleton-highlight: var(--color-neutral-100);
+  --component-color-background-toggle-off: var(--color-neutral-400);
+  --component-color-background-toggle-off-hover: var(--color-neutral-500);
+  --component-color-background-toggle-off-pressed: var(--color-neutral-600);
+  --component-color-background-control-selected: var(--color-core-500);
+  --component-color-background-control-selected-hover: var(--color-core-600);
+  --component-color-background-control-selected-pressed: var(--color-core-700);
+  --component-color-background-control-selected-disabled: color-mix(in srgb, var(--color-core-500) 30%, transparent);
+  --component-color-background-control-disabled: var(--color-neutral-300);
+  --component-color-background-loading-bubble-ai: var(--color-ai-400);
+  --component-color-background-loading-bubble-neutral: var(--color-neutral-tint-500);
+  --component-color-background-loading-bubble-core: var(--color-core-500);
+  --component-color-background-loading-bubble-danger: var(--color-danger-600);
+  --component-color-background-loading-bubble-on-strong: var(--color-base-white);
+  --component-color-background-progress-bar-track: var(--color-neutral-200);
+  --component-color-background-progress-bar-fill: var(--color-core-500);
+  --component-color-background-stepper-segment-current: var(--color-core-200);
+  --component-color-background-stepper-segment-fill: var(--color-core-500);
+  --component-color-background-stepper-segment-upcoming: var(--color-neutral-200);
+  --component-color-background-step-indicator-current: var(--color-core-100);
+  --component-color-background-step-indicator-upcoming: var(--color-neutral-100);
+  --component-color-background-toast-stack-overlay: color-mix(in srgb, var(--color-background-surface-default) 50%, transparent);
+
+  /* component.color.text */
+  --component-color-text-navlink-inactive: var(--color-neutral-200);
+  --component-color-text-navlink-active: var(--color-neutral-tint-900);
+  --component-color-text-navlink-header: var(--color-info-200);
+}
+
+:root[data-theme="dark"], [data-theme="dark"] {
+  /* color.background */
+  --color-background-page: var(--color-neutral-tint-1000);
+  --color-background-surface-default: var(--color-neutral-tint-900);
+  --color-background-surface-raised: var(--color-neutral-tint-800);
+  --color-background-surface-overlay: var(--color-neutral-tint-700);
+  --color-background-surface-inverse: var(--color-neutral-100);
+  --color-background-transparent: color-mix(in srgb, var(--color-base-white) 0%, transparent);
+  --color-background-overlay: color-mix(in srgb, var(--color-base-black) 60%, transparent);
+  --color-background-input-default: var(--color-neutral-tint-900);
+  --color-background-input-disabled: var(--color-neutral-900);
+  --color-background-disabled: var(--color-neutral-700);
+  --color-background-neutral-strong: var(--color-neutral-600);
+  --color-background-neutral-default: var(--color-neutral-600);
+  --color-background-neutral-subtle: var(--color-neutral-700);
+  --color-background-neutral-subtle-hover: var(--color-neutral-800);
+  --color-background-neutral-subtle-pressed: var(--color-neutral-600);
+  --color-background-neutral-transparent-hover: color-mix(in srgb, var(--color-neutral-50) 8%, transparent);
+  --color-background-neutral-transparent-pressed: color-mix(in srgb, var(--color-neutral-50) 16%, transparent);
+  --color-background-core-subtle: var(--color-core-1000);
+  --color-background-core-strong: var(--color-core-500);
+  --color-background-core-strong-hover: var(--color-core-700);
+  --color-background-core-strong-pressed: var(--color-core-800);
+  --color-background-core-transparent-hover: color-mix(in srgb, var(--color-core-300) 12%, transparent);
+  --color-background-core-transparent-pressed: color-mix(in srgb, var(--color-core-300) 20%, transparent);
+  --color-background-danger-subtle: var(--color-danger-1000);
+  --color-background-danger-strong: var(--color-danger-600);
+  --color-background-danger-strong-hover: var(--color-danger-700);
+  --color-background-danger-strong-pressed: var(--color-danger-800);
+  --color-background-danger-transparent-hover: color-mix(in srgb, var(--color-danger-300) 12%, transparent);
+  --color-background-danger-transparent-pressed: color-mix(in srgb, var(--color-danger-300) 20%, transparent);
+  --color-background-info-subtle: var(--color-info-1000);
+  --color-background-info-strong: var(--color-info-700);
+  --color-background-support-subtle: var(--color-support-1000);
+  --color-background-support-strong: var(--color-support-600);
+  --color-background-critical-subtle: var(--color-critical-1000);
+  --color-background-critical-strong: var(--color-critical-600);
+  --color-background-success-subtle: var(--color-success-1000);
+  --color-background-success-strong: var(--color-success-600);
+  --color-background-pending-subtle: var(--color-pending-1000);
+  --color-background-pending-default: var(--color-pending-400);
+  --color-background-pending-strong: var(--color-pending-600);
+  --color-background-selected-default: var(--color-neutral-tint-700);
+  --color-background-selected-hover: var(--color-neutral-tint-800);
+  --color-background-selected-pressed: var(--color-neutral-tint-900);
+  --color-background-accent-1: var(--color-lavender-900);
+  --color-background-accent-2: var(--color-blush-900);
+  --color-background-accent-3: var(--color-teal-900);
+  --color-background-accent-4: var(--color-yellow-900);
+  --color-background-accent-5: var(--color-brown-900);
+  --color-background-accent-6: var(--color-slate-700);
+
+  /* color.border */
+  --color-border-neutral-strong: var(--color-neutral-500);
+  --color-border-neutral-strong-hover: var(--color-neutral-400);
+  --color-border-neutral-subtle: var(--color-neutral-700);
+  --color-border-input-default: var(--color-neutral-500);
+  --color-border-input-hover: var(--color-neutral-400);
+  --color-border-disabled: var(--color-neutral-800);
+  --color-border-focus: var(--color-core-300);
+  --color-border-surface: var(--color-neutral-tint-900);
+  --color-border-core-strong: var(--color-core-300);
+  --color-border-core-subtle: var(--color-core-800);
+  --color-border-danger-strong: var(--color-danger-300);
+  --color-border-danger-subtle: var(--color-danger-800);
+  --color-border-info-strong: var(--color-info-300);
+  --color-border-info-subtle: var(--color-info-800);
+  --color-border-support-strong: var(--color-support-300);
+  --color-border-support-subtle: var(--color-support-800);
+  --color-border-critical-strong: var(--color-critical-300);
+  --color-border-critical-subtle: var(--color-critical-800);
+  --color-border-success-strong: var(--color-success-300);
+  --color-border-success-subtle: var(--color-success-800);
+  --color-border-pending-strong: var(--color-pending-300);
+  --color-border-pending-subtle: var(--color-pending-800);
+
+  /* color.text */
+  --color-text-default: var(--color-neutral-100);
+  --color-text-subtle: var(--color-neutral-400);
+  --color-text-placeholder: var(--color-neutral-400);
+  --color-text-disabled: var(--color-neutral-500);
+  --color-text-inverse: var(--color-neutral-900);
+  --color-text-on-strong: var(--color-base-white);
+  --color-text-core: var(--color-core-300);
+  --color-text-core-strong: var(--color-core-200);
+  --color-text-link: var(--color-core-300);
+  --color-text-link-hover: var(--color-core-200);
+  --color-text-danger: var(--color-danger-300);
+  --color-text-info: var(--color-info-300);
+  --color-text-support: var(--color-support-300);
+  --color-text-critical: var(--color-critical-300);
+  --color-text-success: var(--color-success-300);
+  --color-text-pending: var(--color-pending-300);
+  --color-text-accent1: var(--color-lavender-200);
+  --color-text-accent2: var(--color-blush-200);
+  --color-text-accent3: var(--color-teal-200);
+  --color-text-accent4: var(--color-yellow-200);
+  --color-text-accent5: var(--color-brown-200);
+  --color-text-accent6: var(--color-slate-200);
+
+  /* color.icon */
+  --color-icon-default: var(--color-neutral-200);
+  --color-icon-subtle: var(--color-neutral-400);
+  --color-icon-disabled: var(--color-neutral-500);
+  --color-icon-inverse: var(--color-neutral-900);
+  --color-icon-on-strong: var(--color-base-white);
+  --color-icon-core: var(--color-core-300);
+  --color-icon-core-strong: var(--color-core-200);
+  --color-icon-danger: var(--color-danger-300);
+  --color-icon-info: var(--color-info-300);
+  --color-icon-support: var(--color-support-300);
+  --color-icon-critical: var(--color-critical-300);
+  --color-icon-success: var(--color-success-300);
+  --color-icon-pending: var(--color-pending-300);
+
+  /* color.gradient */
+  --color-gradient-ai-background-strong-start: var(--color-ai-gradient-blue-500);
+  --color-gradient-ai-background-strong-mid: var(--color-ai-gradient-purple-500);
+  --color-gradient-ai-background-strong-end: var(--color-ai-gradient-pink-500);
+  --color-gradient-ai-background-subtle-start: var(--color-blue-1000);
+  --color-gradient-ai-background-subtle-end: var(--color-purple-1000);
+  --color-gradient-ai-border-subtle-start: var(--color-ai-gradient-blue-800);
+  --color-gradient-ai-border-subtle-end: var(--color-ai-gradient-purple-800);
+
+  /* color.chart */
+  --color-chart-categorical-1: var(--color-blue-300);
+  --color-chart-categorical-2: var(--color-green-300);
+  --color-chart-categorical-3: var(--color-rose-300);
+  --color-chart-categorical-4: var(--color-orange-300);
+  --color-chart-categorical-5: var(--color-purple-300);
+  --color-chart-categorical-6: var(--color-skyblue-400);
+
+  /* component.color.border */
+  --component-color-border-control: var(--color-neutral-400);
+  --component-color-border-control-disabled: var(--color-neutral-700);
+  --component-color-border-control-selected: var(--color-core-500);
+  --component-color-border-control-selected-hover: var(--color-core-600);
+  --component-color-border-control-selected-pressed: var(--color-core-700);
+  --component-color-border-control-selected-disabled: color-mix(in srgb, var(--color-core-500) 30%, transparent);
+  --component-color-border-divider: var(--color-neutral-700);
+  --component-color-border-divider-inverse: var(--color-neutral-500);
+  --component-color-border-divider-ai: var(--color-ai-600);
+  --component-color-border-stepper-segment-current: var(--color-core-300);
+
+  /* component.color.background */
+  --component-color-background-avatar-group-overflow: var(--color-core-900);
+  --component-color-background-separator-dot: var(--color-neutral-400);
+  --component-color-background-navlink-active-on-light: var(--color-info-1000);
+  --component-color-background-navlink-active-on-dark: var(--color-info-200);
+  --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
+  --component-color-background-skeleton-base: var(--color-neutral-800);
+  --component-color-background-skeleton-highlight: var(--color-neutral-700);
+  --component-color-background-toggle-off: var(--color-neutral-500);
+  --component-color-background-toggle-off-hover: var(--color-neutral-400);
+  --component-color-background-toggle-off-pressed: var(--color-neutral-300);
+  --component-color-background-control-selected: var(--color-core-500);
+  --component-color-background-control-selected-hover: var(--color-core-600);
+  --component-color-background-control-selected-pressed: var(--color-core-700);
+  --component-color-background-control-selected-disabled: color-mix(in srgb, var(--color-core-500) 30%, transparent);
+  --component-color-background-control-disabled: var(--color-neutral-800);
+  --component-color-background-loading-bubble-ai: var(--color-ai-400);
+  --component-color-background-loading-bubble-neutral: var(--color-neutral-tint-300);
+  --component-color-background-loading-bubble-core: var(--color-core-300);
+  --component-color-background-loading-bubble-danger: var(--color-danger-300);
+  --component-color-background-loading-bubble-on-strong: var(--color-base-white);
+  --component-color-background-progress-bar-track: var(--color-neutral-200);
+  --component-color-background-progress-bar-fill: var(--color-core-500);
+  --component-color-background-stepper-segment-current: var(--color-core-200);
+  --component-color-background-stepper-segment-fill: var(--color-core-500);
+  --component-color-background-stepper-segment-upcoming: var(--color-neutral-200);
+  --component-color-background-step-indicator-current: var(--color-core-100);
+  --component-color-background-step-indicator-upcoming: var(--color-neutral-100);
+  --component-color-background-toast-stack-overlay: color-mix(in srgb, var(--color-background-surface-default) 50%, transparent);
+
+  /* component.color.text */
+  --component-color-text-navlink-inactive: var(--color-neutral-200);
+  --component-color-text-navlink-active: var(--color-neutral-tint-900);
+  --component-color-text-navlink-header: var(--color-info-200);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* color.background */
+    --color-background-page: var(--color-neutral-tint-1000);
+    --color-background-surface-default: var(--color-neutral-tint-900);
+    --color-background-surface-raised: var(--color-neutral-tint-800);
+    --color-background-surface-overlay: var(--color-neutral-tint-700);
+    --color-background-surface-inverse: var(--color-neutral-100);
+    --color-background-transparent: color-mix(in srgb, var(--color-base-white) 0%, transparent);
+    --color-background-overlay: color-mix(in srgb, var(--color-base-black) 60%, transparent);
+    --color-background-input-default: var(--color-neutral-tint-900);
+    --color-background-input-disabled: var(--color-neutral-900);
+    --color-background-disabled: var(--color-neutral-700);
+    --color-background-neutral-strong: var(--color-neutral-600);
+    --color-background-neutral-default: var(--color-neutral-600);
+    --color-background-neutral-subtle: var(--color-neutral-700);
+    --color-background-neutral-subtle-hover: var(--color-neutral-800);
+    --color-background-neutral-subtle-pressed: var(--color-neutral-600);
+    --color-background-neutral-transparent-hover: color-mix(in srgb, var(--color-neutral-50) 8%, transparent);
+    --color-background-neutral-transparent-pressed: color-mix(in srgb, var(--color-neutral-50) 16%, transparent);
+    --color-background-core-subtle: var(--color-core-1000);
+    --color-background-core-strong: var(--color-core-500);
+    --color-background-core-strong-hover: var(--color-core-700);
+    --color-background-core-strong-pressed: var(--color-core-800);
+    --color-background-core-transparent-hover: color-mix(in srgb, var(--color-core-300) 12%, transparent);
+    --color-background-core-transparent-pressed: color-mix(in srgb, var(--color-core-300) 20%, transparent);
+    --color-background-danger-subtle: var(--color-danger-1000);
+    --color-background-danger-strong: var(--color-danger-600);
+    --color-background-danger-strong-hover: var(--color-danger-700);
+    --color-background-danger-strong-pressed: var(--color-danger-800);
+    --color-background-danger-transparent-hover: color-mix(in srgb, var(--color-danger-300) 12%, transparent);
+    --color-background-danger-transparent-pressed: color-mix(in srgb, var(--color-danger-300) 20%, transparent);
+    --color-background-info-subtle: var(--color-info-1000);
+    --color-background-info-strong: var(--color-info-700);
+    --color-background-support-subtle: var(--color-support-1000);
+    --color-background-support-strong: var(--color-support-600);
+    --color-background-critical-subtle: var(--color-critical-1000);
+    --color-background-critical-strong: var(--color-critical-600);
+    --color-background-success-subtle: var(--color-success-1000);
+    --color-background-success-strong: var(--color-success-600);
+    --color-background-pending-subtle: var(--color-pending-1000);
+    --color-background-pending-default: var(--color-pending-400);
+    --color-background-pending-strong: var(--color-pending-600);
+    --color-background-selected-default: var(--color-neutral-tint-700);
+    --color-background-selected-hover: var(--color-neutral-tint-800);
+    --color-background-selected-pressed: var(--color-neutral-tint-900);
+    --color-background-accent-1: var(--color-lavender-900);
+    --color-background-accent-2: var(--color-blush-900);
+    --color-background-accent-3: var(--color-teal-900);
+    --color-background-accent-4: var(--color-yellow-900);
+    --color-background-accent-5: var(--color-brown-900);
+    --color-background-accent-6: var(--color-slate-700);
+
+    /* color.border */
+    --color-border-neutral-strong: var(--color-neutral-500);
+    --color-border-neutral-strong-hover: var(--color-neutral-400);
+    --color-border-neutral-subtle: var(--color-neutral-700);
+    --color-border-input-default: var(--color-neutral-500);
+    --color-border-input-hover: var(--color-neutral-400);
+    --color-border-disabled: var(--color-neutral-800);
+    --color-border-focus: var(--color-core-300);
+    --color-border-surface: var(--color-neutral-tint-900);
+    --color-border-core-strong: var(--color-core-300);
+    --color-border-core-subtle: var(--color-core-800);
+    --color-border-danger-strong: var(--color-danger-300);
+    --color-border-danger-subtle: var(--color-danger-800);
+    --color-border-info-strong: var(--color-info-300);
+    --color-border-info-subtle: var(--color-info-800);
+    --color-border-support-strong: var(--color-support-300);
+    --color-border-support-subtle: var(--color-support-800);
+    --color-border-critical-strong: var(--color-critical-300);
+    --color-border-critical-subtle: var(--color-critical-800);
+    --color-border-success-strong: var(--color-success-300);
+    --color-border-success-subtle: var(--color-success-800);
+    --color-border-pending-strong: var(--color-pending-300);
+    --color-border-pending-subtle: var(--color-pending-800);
+
+    /* color.text */
+    --color-text-default: var(--color-neutral-100);
+    --color-text-subtle: var(--color-neutral-400);
+    --color-text-placeholder: var(--color-neutral-400);
+    --color-text-disabled: var(--color-neutral-500);
+    --color-text-inverse: var(--color-neutral-900);
+    --color-text-on-strong: var(--color-base-white);
+    --color-text-core: var(--color-core-300);
+    --color-text-core-strong: var(--color-core-200);
+    --color-text-link: var(--color-core-300);
+    --color-text-link-hover: var(--color-core-200);
+    --color-text-danger: var(--color-danger-300);
+    --color-text-info: var(--color-info-300);
+    --color-text-support: var(--color-support-300);
+    --color-text-critical: var(--color-critical-300);
+    --color-text-success: var(--color-success-300);
+    --color-text-pending: var(--color-pending-300);
+    --color-text-accent1: var(--color-lavender-200);
+    --color-text-accent2: var(--color-blush-200);
+    --color-text-accent3: var(--color-teal-200);
+    --color-text-accent4: var(--color-yellow-200);
+    --color-text-accent5: var(--color-brown-200);
+    --color-text-accent6: var(--color-slate-200);
+
+    /* color.icon */
+    --color-icon-default: var(--color-neutral-200);
+    --color-icon-subtle: var(--color-neutral-400);
+    --color-icon-disabled: var(--color-neutral-500);
+    --color-icon-inverse: var(--color-neutral-900);
+    --color-icon-on-strong: var(--color-base-white);
+    --color-icon-core: var(--color-core-300);
+    --color-icon-core-strong: var(--color-core-200);
+    --color-icon-danger: var(--color-danger-300);
+    --color-icon-info: var(--color-info-300);
+    --color-icon-support: var(--color-support-300);
+    --color-icon-critical: var(--color-critical-300);
+    --color-icon-success: var(--color-success-300);
+    --color-icon-pending: var(--color-pending-300);
+
+    /* color.gradient */
+    --color-gradient-ai-background-strong-start: var(--color-ai-gradient-blue-500);
+    --color-gradient-ai-background-strong-mid: var(--color-ai-gradient-purple-500);
+    --color-gradient-ai-background-strong-end: var(--color-ai-gradient-pink-500);
+    --color-gradient-ai-background-subtle-start: var(--color-blue-1000);
+    --color-gradient-ai-background-subtle-end: var(--color-purple-1000);
+    --color-gradient-ai-border-subtle-start: var(--color-ai-gradient-blue-800);
+    --color-gradient-ai-border-subtle-end: var(--color-ai-gradient-purple-800);
+
+    /* color.chart */
+    --color-chart-categorical-1: var(--color-blue-300);
+    --color-chart-categorical-2: var(--color-green-300);
+    --color-chart-categorical-3: var(--color-rose-300);
+    --color-chart-categorical-4: var(--color-orange-300);
+    --color-chart-categorical-5: var(--color-purple-300);
+    --color-chart-categorical-6: var(--color-skyblue-400);
+
+    /* component.color.border */
+    --component-color-border-control: var(--color-neutral-400);
+    --component-color-border-control-disabled: var(--color-neutral-700);
+    --component-color-border-control-selected: var(--color-core-500);
+    --component-color-border-control-selected-hover: var(--color-core-600);
+    --component-color-border-control-selected-pressed: var(--color-core-700);
+    --component-color-border-control-selected-disabled: color-mix(in srgb, var(--color-core-500) 30%, transparent);
+    --component-color-border-divider: var(--color-neutral-700);
+    --component-color-border-divider-inverse: var(--color-neutral-500);
+    --component-color-border-divider-ai: var(--color-ai-600);
+    --component-color-border-stepper-segment-current: var(--color-core-300);
+
+    /* component.color.background */
+    --component-color-background-avatar-group-overflow: var(--color-core-900);
+    --component-color-background-separator-dot: var(--color-neutral-400);
+    --component-color-background-navlink-active-on-light: var(--color-info-1000);
+    --component-color-background-navlink-active-on-dark: var(--color-info-200);
+    --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
+    --component-color-background-skeleton-base: var(--color-neutral-800);
+    --component-color-background-skeleton-highlight: var(--color-neutral-700);
+    --component-color-background-toggle-off: var(--color-neutral-500);
+    --component-color-background-toggle-off-hover: var(--color-neutral-400);
+    --component-color-background-toggle-off-pressed: var(--color-neutral-300);
+    --component-color-background-control-selected: var(--color-core-500);
+    --component-color-background-control-selected-hover: var(--color-core-600);
+    --component-color-background-control-selected-pressed: var(--color-core-700);
+    --component-color-background-control-selected-disabled: color-mix(in srgb, var(--color-core-500) 30%, transparent);
+    --component-color-background-control-disabled: var(--color-neutral-800);
+    --component-color-background-loading-bubble-ai: var(--color-ai-400);
+    --component-color-background-loading-bubble-neutral: var(--color-neutral-tint-300);
+    --component-color-background-loading-bubble-core: var(--color-core-300);
+    --component-color-background-loading-bubble-danger: var(--color-danger-300);
+    --component-color-background-loading-bubble-on-strong: var(--color-base-white);
+    --component-color-background-progress-bar-track: var(--color-neutral-200);
+    --component-color-background-progress-bar-fill: var(--color-core-500);
+    --component-color-background-stepper-segment-current: var(--color-core-200);
+    --component-color-background-stepper-segment-fill: var(--color-core-500);
+    --component-color-background-stepper-segment-upcoming: var(--color-neutral-200);
+    --component-color-background-step-indicator-current: var(--color-core-100);
+    --component-color-background-step-indicator-upcoming: var(--color-neutral-100);
+    --component-color-background-toast-stack-overlay: color-mix(in srgb, var(--color-background-surface-default) 50%, transparent);
+
+    /* component.color.text */
+    --component-color-text-navlink-inactive: var(--color-neutral-200);
+    --component-color-text-navlink-active: var(--color-neutral-tint-900);
+    --component-color-text-navlink-header: var(--color-info-200);
+  }
+}

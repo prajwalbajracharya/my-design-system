@@ -1,0 +1,354 @@
+{
+  "$description": "Alias (semantic) colour tokens, dark mode. Same paths in both mode files; values reference global.tokens.json.",
+  "color": {
+    "background": {
+      "$type": "color",
+      "page": {
+        "$value": "{color.slate.1000}"
+      },
+      "surface": {
+        "$value": "{color.slate.900}"
+      },
+      "base": {
+        "$value": "{color.slate.900}"
+      },
+      "surface-inverse": {
+        "$value": "{color.slate.900}"
+      },
+      "transparent": {
+        "$value": "#FFFFFF00",
+        "$description": "Figma: #FFFFFF at 0% opacity."
+      },
+      "core-subtle": {
+        "$value": "{color.blue.1000}"
+      },
+      "core-prominent": {
+        "$value": "{color.base.core}"
+      },
+      "core-prominent-hover": {
+        "$value": "{color.blue.700}"
+      },
+      "core-prominent-pressed": {
+        "$value": "{color.blue.900}"
+      },
+      "core-transparent-hover": {
+        "$value": "{color.blue.1000}"
+      },
+      "core-transparent-pressed": {
+        "$value": "{color.blue.900}"
+      },
+      "danger-subtle": {
+        "$value": "{color.red.1000}"
+      },
+      "danger-prominent": {
+        "$value": "{color.red.600}"
+      },
+      "danger-prominent-hover": {
+        "$value": "{color.red.700}"
+      },
+      "danger-prominent-pressed": {
+        "$value": "{color.red.800}"
+      },
+      "danger-transparent-hover": {
+        "$value": "{color.red.1000}"
+      },
+      "danger-transparent-pressed": {
+        "$value": "{color.red.900}"
+      },
+      "disabled": {
+        "$value": "{color.grey.700}"
+      },
+      "input-disabled": {
+        "$value": "{color.grey.900}"
+      },
+      "neutral-prominent": {
+        "$value": "{color.grey.500}"
+      },
+      "neutral-default": {
+        "$value": "{color.grey.600}"
+      },
+      "neutral-subtle": {
+        "$value": "{color.grey.700}"
+      },
+      "neutral-subtle-hover": {
+        "$value": "{color.grey.800}"
+      },
+      "neutral-subtle-pressed": {
+        "$value": "{color.grey.600}"
+      },
+      "neutral-transparent-hover": {
+        "$value": "{color.grey.700}"
+      },
+      "neutral-transparent-pressed": {
+        "$value": "{color.grey.800}"
+      },
+      "positive-prominent": {
+        "$value": "{color.skyblue.700}"
+      },
+      "positive-subtle": {
+        "$value": "{color.skyblue.1000}"
+      },
+      "support-prominent": {
+        "$value": "{color.purple.600}"
+      },
+      "support-subtle": {
+        "$value": "{color.purple.1000}"
+      },
+      "critical-prominent": {
+        "$value": "{color.rose.600}"
+      },
+      "critical-subtle": {
+        "$value": "{color.rose.1000}"
+      },
+      "success-prominent": {
+        "$value": "{color.green.600}"
+      },
+      "success-subtle": {
+        "$value": "{color.green.1000}"
+      },
+      "pending-prominent": {
+        "$value": "{color.orange.600}"
+      },
+      "pending-vivid": {
+        "$value": "{color.orange.400}"
+      },
+      "pending-subtle": {
+        "$value": "{color.orange.1000}"
+      },
+      "selected": {
+        "$value": "{color.slate.700}"
+      },
+      "selected-hover": {
+        "$value": "{color.slate.800}"
+      },
+      "selected-pressed": {
+        "$value": "{color.slate.900}"
+      },
+      "accent1": {
+        "$value": "{color.lavender.900}"
+      },
+      "accent2": {
+        "$value": "{color.blush.900}"
+      },
+      "accent3": {
+        "$value": "{color.teal.900}"
+      },
+      "accent4": {
+        "$value": "{color.yellow.900}"
+      },
+      "accent5": {
+        "$value": "{color.brown.900}"
+      },
+      "accent6": {
+        "$value": "{color.slate.700}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "core-prominent": {
+        "$value": "{color.blue.300}"
+      },
+      "core-subtle": {
+        "$value": "{color.blue.800}"
+      },
+      "danger-prominent": {
+        "$value": "{color.red.300}"
+      },
+      "danger-subtle": {
+        "$value": "{color.red.800}"
+      },
+      "neutral-prominent": {
+        "$value": "{color.grey.500}"
+      },
+      "neutral-subtle": {
+        "$value": "{color.grey.700}"
+      },
+      "neutral-hover": {
+        "$value": "{color.grey.400}"
+      },
+      "disabled": {
+        "$value": "{color.grey.800}"
+      },
+      "positive-prominent": {
+        "$value": "{color.skyblue.300}"
+      },
+      "positive-subtle": {
+        "$value": "{color.skyblue.800}"
+      },
+      "support-prominent": {
+        "$value": "{color.purple.300}"
+      },
+      "support-subtle": {
+        "$value": "{color.purple.800}"
+      },
+      "critical-prominent": {
+        "$value": "{color.rose.300}"
+      },
+      "critical-subtle": {
+        "$value": "{color.rose.800}"
+      },
+      "success-prominent": {
+        "$value": "{color.green.300}"
+      },
+      "success-subtle": {
+        "$value": "{color.green.800}"
+      },
+      "pending-prominent": {
+        "$value": "{color.orange.300}"
+      },
+      "pending-subtle": {
+        "$value": "{color.orange.800}"
+      },
+      "inverse": {
+        "$value": "{color.slate.900}"
+      },
+      "focus-ring": {
+        "$value": "{color.blue.300}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.grey.100}"
+      },
+      "subtle": {
+        "$value": "{color.grey.400}"
+      },
+      "inverse": {
+        "$value": "{color.base.white}"
+      },
+      "core": {
+        "$value": "{color.blue.300}"
+      },
+      "core-prominent": {
+        "$value": "{color.blue.400}"
+      },
+      "danger": {
+        "$value": "{color.red.300}"
+      },
+      "disabled": {
+        "$value": "{color.grey.500}"
+      },
+      "link": {
+        "$value": "{color.blue.300}"
+      },
+      "link-hover": {
+        "$value": "{color.blue.200}"
+      },
+      "positive": {
+        "$value": "{color.skyblue.300}"
+      },
+      "support": {
+        "$value": "{color.purple.300}"
+      },
+      "critical": {
+        "$value": "{color.rose.300}"
+      },
+      "success": {
+        "$value": "{color.green.300}"
+      },
+      "pending": {
+        "$value": "{color.orange.300}"
+      },
+      "accent1": {
+        "$value": "{color.lavender.200}"
+      },
+      "accent2": {
+        "$value": "{color.blush.200}"
+      },
+      "accent3": {
+        "$value": "{color.teal.200}"
+      },
+      "accent4": {
+        "$value": "{color.yellow.200}"
+      },
+      "accent5": {
+        "$value": "{color.brown.200}"
+      },
+      "accent6": {
+        "$value": "{color.slate.200}"
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.grey.200}"
+      },
+      "neutral-prominent": {
+        "$value": "{color.grey.400}"
+      },
+      "neutral-subtle": {
+        "$value": "{color.grey.400}"
+      },
+      "inverse": {
+        "$value": "{color.base.white}"
+      },
+      "core": {
+        "$value": "{color.blue.300}"
+      },
+      "core-prominent": {
+        "$value": "{color.blue.400}"
+      },
+      "danger": {
+        "$value": "{color.red.300}"
+      },
+      "disabled": {
+        "$value": "{color.grey.500}"
+      },
+      "positive": {
+        "$value": "{color.skyblue.300}"
+      },
+      "support": {
+        "$value": "{color.purple.300}"
+      },
+      "critical": {
+        "$value": "{color.rose.300}"
+      },
+      "success": {
+        "$value": "{color.green.300}"
+      },
+      "pending-prominent": {
+        "$value": "{color.orange.300}"
+      },
+      "pending-vivid": {
+        "$value": "{color.orange.400}"
+      }
+    },
+    "opacity": {
+      "$type": "color",
+      "overlay": {
+        "$value": "#0D101999",
+        "$description": "Figma: #0D1019 at 60% opacity. Raw value, not from a global palette."
+      }
+    },
+    "gradient": {
+      "border": {
+        "$type": "color",
+        "ai-subtle-start": {
+          "$value": "#2E5375"
+        },
+        "ai-subtle-end": {
+          "$value": "#461B8B"
+        }
+      },
+      "background": {
+        "$type": "color",
+        "ai-prominent-start": {
+          "$value": "#0783FF"
+        },
+        "ai-prominent-mid": {
+          "$value": "#AD6AFF"
+        },
+        "ai-prominent-end": {
+          "$value": "#FF0091"
+        },
+        "ai-subtle-start": {
+          "$value": "#DBEEFF"
+        },
+        "ai-subtle-end": {
+          "$value": "#F7F2FF"
+        }
+      }
+    }
+  }
+}

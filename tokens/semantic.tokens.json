@@ -1,0 +1,349 @@
+{
+  "$description": "Semantic typography styles and spacing. Mode-independent. References global tokens only.",
+  "text-style": {
+    "$type": "typography",
+    "$description": "Use these instead of raw font-size, line-height and weight tokens.",
+    "label": {
+      "lg": {
+        "$description": "Large buttons, tabs, form labels. Figma: 16/20.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.300}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.lead-03}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "lg-strong": {
+        "$description": "Emphasised large labels. Figma: 16/20.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.300}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-03}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "md": {
+        "$description": "Buttons, inputs, form labels (default label). Figma: 14/18.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.200}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.lead-02}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "md-strong": {
+        "$description": "Emphasised labels. Figma: 14/18.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.200}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-02}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "sm": {
+        "$description": "Badges, tags, small buttons. Figma: 12/16.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.100}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.lead-01}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "sm-strong": {
+        "$description": "Emphasised small labels. Figma: 12/16.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.100}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-01}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "lg-regular": {
+        "$description": "Button labels, standard size (PJ 2026-12-01: buttons use Regular). Figma: 16/20.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.300}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.lead-03}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "md-regular": {
+        "$description": "Button labels, compact size. Figma: 14/18.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.200}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.lead-02}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "sm-regular": {
+        "$description": "Button labels, ultra compact size. Figma: 12/16.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.100}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.lead-01}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      }
+    },
+    "text": {
+      "lg": {
+        "$description": "Long-form reading text. Figma: 16/24.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.300}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.lead-05}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "lg-strong": {
+        "$description": "Emphasis inside long-form text. Figma: 16/24.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.300}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-05}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "md": {
+        "$description": "Default body text. Figma: 14/22.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.200}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.lead-04}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "md-strong": {
+        "$description": "Emphasis inside body text. Figma: 14/22.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.200}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-04}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "sm": {
+        "$description": "Secondary text, helper text, captions. Figma: 12/18.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.100}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.lead-02}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "sm-strong": {
+        "$description": "Emphasis inside small text. Figma: 12/18.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.100}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-02}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      }
+    },
+    "titling": {
+      "title-lg": {
+        "$description": "Page and section titles. Line height 28 changed to 32. Figma: 26/28.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.550}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-07}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "title-sm": {
+        "$description": "Card and dialog titles. Line height 22 changed to 24. Figma: 20/22.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.400}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-05}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "eyebrow": {
+        "$description": "Small-caps label above a title. Line height 14 changed to 16. Figma: 14/14.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.200}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.lead-01}",
+          "letterSpacing": "{letter-spacing.loosened}"
+        },
+        "$extensions": {
+          "fontVariantCaps": "small-caps"
+        }
+      }
+    },
+    "display": {
+      "sm-strong": {
+        "$description": "Large numbers and hero text. Line height 28 changed to 32. Figma: 28/28.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.600}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-07}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "sm-subtle": {
+        "$description": "Light variant. Line height 28 changed to 32. Figma: 28/28.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.600}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.lead-07}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "lg-strong": {
+        "$description": "Hero headlines and key metrics. Line height 42 changed to 48. Figma: 42/42.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.1000}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.lead-09}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      },
+      "lg-subtle": {
+        "$description": "Light variant. Line height 42 changed to 48. Figma: 42/42.",
+        "$value": {
+          "fontFamily": "{font-family.primary}",
+          "fontSize": "{font-size.1000}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.lead-09}",
+          "letterSpacing": "{letter-spacing.none}"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "$description": "Padding inside a component (all sides).",
+      "2xs": {
+        "$value": "{space.0-125}",
+        "$description": "Tiny badges"
+      },
+      "xs": {
+        "$value": "{space.0-25}",
+        "$description": "Tags, chips"
+      },
+      "sm": {
+        "$value": "{space.0-5}",
+        "$description": "Compact controls, list items"
+      },
+      "md": {
+        "$value": "{space.0-75}",
+        "$description": "Buttons, inputs"
+      },
+      "lg": {
+        "$value": "{space.1}",
+        "$description": "Cards, menus"
+      },
+      "xl": {
+        "$value": "{space.1-5}",
+        "$description": "Dialogs, panels"
+      },
+      "2xl": {
+        "$value": "{space.2}",
+        "$description": "Large containers"
+      }
+    },
+    "stack": {
+      "$description": "Vertical gap between stacked elements.",
+      "2xs": {
+        "$value": "{space.0-125}",
+        "$description": "Label to helper text"
+      },
+      "xs": {
+        "$value": "{space.0-25}",
+        "$description": "Tightly related lines"
+      },
+      "sm": {
+        "$value": "{space.0-5}",
+        "$description": "Items in a list or form group"
+      },
+      "md": {
+        "$value": "{space.1}",
+        "$description": "Form fields, paragraphs"
+      },
+      "lg": {
+        "$value": "{space.1-5}",
+        "$description": "Groups within a section"
+      },
+      "xl": {
+        "$value": "{space.2}",
+        "$description": "Sub-sections"
+      },
+      "2xl": {
+        "$value": "{space.3}",
+        "$description": "Major sections"
+      }
+    },
+    "inline": {
+      "$description": "Horizontal gap between elements in a row.",
+      "2xs": {
+        "$value": "{space.0-125}",
+        "$description": "Icon to tiny text"
+      },
+      "xs": {
+        "$value": "{space.0-25}",
+        "$description": "Icon to label"
+      },
+      "sm": {
+        "$value": "{space.0-5}",
+        "$description": "Buttons in a group, chips"
+      },
+      "md": {
+        "$value": "{space.0-75}",
+        "$description": "Form controls side by side"
+      },
+      "lg": {
+        "$value": "{space.1}",
+        "$description": "Toolbar groups"
+      },
+      "xl": {
+        "$value": "{space.1-5}",
+        "$description": "Columns of content"
+      }
+    },
+    "layout": {
+      "$description": "Page-level spacing.",
+      "gutter-compact": {
+        "$value": "{space.1}",
+        "$description": "Page side padding on small screens"
+      },
+      "gutter": {
+        "$value": "{space.1-5}",
+        "$description": "Page side padding on large screens"
+      },
+      "section": {
+        "$value": "{space.3}",
+        "$description": "Space between page sections"
+      },
+      "section-lg": {
+        "$value": "{space.4}",
+        "$description": "Space between major page regions"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* Storybook canvas only. Token-based, like everything else. */
+body { margin: 0; }
+.sb-theme-panel {
+  background: var(--color-background-page);
+  color: var(--color-text-default);
+  padding: var(--space-layout-gutter);
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.sb-theme-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }

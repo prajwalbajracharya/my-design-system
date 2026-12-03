@@ -1,0 +1,39 @@
+{
+  "name": "@my-ds/components",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Brand-agnostic React components built only on the design tokens in ../tokens.",
+  "main": "src/index.ts",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "typecheck": "tsc --noEmit",
+    "build-docs": "esbuild scripts/build-docs.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --packages=external --outfile=scripts/.build-docs.cjs --log-level=warning && node scripts/.build-docs.cjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-a11y": "^10.6.10",
+    "@storybook/addon-docs": "^10.6.10",
+    "@storybook/addon-mcp": "^10.6.10",
+    "@storybook/addon-vitest": "^10.6.10",
+    "@storybook/react-vite": "^10.6.9",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "marked": "^15.0.12",
+    "playwright": "latest",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^10.6.9",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "latest"
+  }
+}
