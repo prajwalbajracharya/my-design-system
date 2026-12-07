@@ -4,3 +4,4 @@ components/scripts/.build-docs.cjs
 *storybook.log
 __pycache__/
 .DS_Store
+components/scripts/.build-docs-link.cjs
