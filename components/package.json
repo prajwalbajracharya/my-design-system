@@ -1,6 +1,6 @@
 {
   "name": "@my-ds/components",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Brand-agnostic React components built only on the design tokens in ../tokens.",

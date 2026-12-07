@@ -5,9 +5,9 @@ A Button starts an action in the current view, such as saving, submitting or ope
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (sizes approved by PJ 2026-12-01; remaining items below) |
-| **Version** | 0.2.0 |
-| **Last updated** | 2026-12-01 |
+| **Status** | Draft (sizes approved by PJ 2026-12-01; Destructive added 2026-12-07; remaining items below) |
+| **Version** | 0.3.0 |
+| **Last updated** | 2026-12-07 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Button (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Button/Button.tsx` · import `{ Button }` from the package |
@@ -22,6 +22,7 @@ Use a Button when a person needs to **do** something: submit a form, confirm a d
 - The main action of a page, card or dialog (Primary).
 - Alternative or supporting actions next to it (Secondary).
 - Low-emphasis actions, toolbars and dense areas (Tertiary).
+- Actions that delete data or can't be undone: Delete, Remove, Revoke (Destructive, `destructive` prop).
 
 **When not to use**
 - To go to another page or URL: use a Link. A Button never changes the URL by itself.
@@ -45,6 +46,7 @@ Parts 2 to 4 are the internal **Button content** base component (not published).
 | Figma property | React prop | Values | Default |
 |---|---|---|---|
 | Type | `variant` | `primary`, `secondary-prominent`, `secondary-subtle`, `tertiary-prominent`, `tertiary-subtle` | `primary` |
+| Destructive (Destructive button set) | `destructive` | boolean. With it, `variant` picks the destructive type: `primary` → Primary, `secondary-*` → Secondary, `tertiary-*` → Tertiary | `false` |
 | Size | `size` | `standard`, `compact`, `ultra-compact` | `standard` |
 | Icon layout | `iconLayout` (+ `icon`) | `none`, `start`, `end`, `only` | `start` if `icon` is set, else `none` |
 | State: Disabled | `disabled` | boolean | `false` |
@@ -61,7 +63,11 @@ import { Button } from '@my-ds/components';
 <Button variant="secondary-subtle" size="compact" icon={<DownloadIcon />}>Export</Button>
 <Button variant="tertiary-subtle" icon={<CloseIcon />} iconLayout="only">Close</Button>
 <Button loading>Saving</Button>
+<Button destructive onClick={remove}>Delete project</Button>
+<Button destructive variant="tertiary-prominent" size="compact" icon={<TrashIcon />}>Remove</Button>
 ```
+
+**Why a `destructive` boolean and not more `variant` values or an `intent` prop.** The destructive set has the same sizes, states, icon layouts, loader and focus ring as the regular set; only colour changes. A boolean keeps one `variant` list (no `destructive-secondary-subtle` combinations that don't exist in the design), reads naturally (`<Button destructive>`), and matches how the Figma set is a sibling set rather than a new Type value. If more colour intents appear later (e.g. success), this can grow into `intent="default" | "destructive" | …` without breaking `variant`. Prominent and Subtle have no destructive counterpart, so they collapse to the one destructive Secondary / Tertiary.
 
 Icons are passed as elements (usually an SVG with `stroke`/`fill="currentColor"`); the Button sets their size and colour.
 
@@ -79,6 +85,8 @@ Icons are passed as elements (usually an SVG with `stroke`/`fill="currentColor"`
 **Loader motion.** The large dot travels across the three positions (each dot cycles large → small → medium), one cycle every `component-button-loader-duration` (`motion-duration-loop`, 1200ms) with `component-button-loader-easing` (`motion-easing-in-out`). The first frame matches the static large-to-small frame. Under `prefers-reduced-motion: reduce` the animation is off and the static frame shows.
 
 **Secondary Prominent** switches its content to the inverse colour on Hover and Pressed, because it fills with the core colour.
+
+**Destructive** follows the same pattern in the danger colour: Primary darkens on Hover and Pressed, Secondary fills solid (content turns inverse), Tertiary shows a translucent danger tint. Focused uses the same `color-border-focus` ring as every Button (not red), Disabled is the same grey as the regular set, and the loader uses `loading-bubble-on-strong` (Primary) or `loading-bubble-danger` (Secondary, Tertiary).
 
 ## 05 Sizing & tokens
 
@@ -120,8 +128,17 @@ Button labels are Regular (400), per PJ. They use the `label-*-regular` text sty
 | | Text / icon | `color-text-core` / `color-icon-core` | same | same | disabled |
 | Tertiary Subtle | Background | transparent | `color-background-neutral-transparent-hover` | `…-neutral-transparent-pressed` | transparent |
 | | Text / icon | `color-text-default` / `color-icon-default` | same | same | disabled |
+| Destructive Primary | Background + border | `color-background-danger-strong` | `…-danger-strong-hover` | `…-danger-strong-pressed` | `color-background-disabled` |
+| | Text / icon | `color-text-on-strong` / `color-icon-on-strong` | same | same | disabled |
+| Destructive Secondary | Background | transparent | `color-background-danger-strong` | `…-danger-strong-pressed` | transparent |
+| | Border | `color-border-danger-strong` | = background | = background | `color-border-disabled` |
+| | Text / icon | `color-text-danger` / `color-icon-danger` | `color-text-on-strong` / `color-icon-on-strong` | same as Hover | disabled |
+| Destructive Tertiary | Background | transparent | `color-background-danger-transparent-hover` | `…-danger-transparent-pressed` | transparent |
+| | Text / icon | `color-text-danger` / `color-icon-danger` | same | same | disabled |
 | All | Focus ring | — | — | — | `color-border-focus` (Focused) |
-| Loader dots | Primary · Prominent · Subtle | `component-color-background-loading-bubble-on-strong` · `-core` · `-neutral` | | | |
+| Loader dots | Primary · Prominent · Subtle · Destructive Secondary/Tertiary | `component-color-background-loading-bubble-on-strong` · `-core` · `-neutral` · `-danger` | | | |
+
+*Guess (no Figma values, read from the screenshot):* Destructive Secondary's border uses `color-border-danger-strong` (light: `danger-500`), one step lighter than the Primary fill (`danger-600`); in the screenshot they look like the same red. Tertiary hover/pressed tints use the translucent `danger-transparent-*` tokens, which look like the screenshot's pale pinks on white and stay correct on other surfaces. [needs input: confirm, or say if the border should match the Primary fill.]
 
 "Transparent" is `color-background-transparent`. Secondary and Tertiary rest on whatever surface they sit on, so they work on page, surface and raised backgrounds alike.
 
@@ -150,7 +167,9 @@ Button labels are Regular (400), per PJ. They use the `label-*-regular` text sty
 **Don't**
 - Don't put two Primary buttons side by side.
 - Don't use a Button to navigate to another page; use a Link.
-- Don't use Prominent types for destructive actions. [needs input: a Danger type is not in the set yet.]
+- Don't use Prominent types for destructive actions; use `destructive`.
+- Don't use Destructive for anything that isn't destructive (e.g. to draw attention). Danger means danger.
+- Don't put Destructive Primary next to a regular Primary; a confirm step gets one Destructive Primary plus Cancel.
 - Don't change button colours per app; re-theme with `theme.tokens.json`.
 - Don't truncate labels; shorten the text instead.
 
@@ -159,10 +178,11 @@ Button labels are Regular (400), per PJ. They use the `label-*-regular` text sty
 2. One Primary per view; Secondary for alternatives; Tertiary for low emphasis.
 3. Sizes don't mix inside one button group.
 4. Icon only always passes a text label as `children`.
+5. Irreversible actions ask for confirmation first; the confirm button is Destructive Primary and repeats the verb ("Delete project", not "OK").
 
 ## Variants
 
-The full set is **5 types × 3 sizes × 6 states × 4 icon layouts = 360 instances**. The live grid and variants table are on the review page (`components/docs/button.html`) and in Storybook (Components / Button / Component set). Supporting component **.Button content**: 3 sizes × 4 content colours × 4 icon layouts = 48 instances, plus the loader.
+The full set is **5 types × 3 sizes × 6 states × 4 icon layouts = 360 instances**. The live grid and variants table are on the review page (`components/docs/button.html`) and in Storybook (Components / Button / Component set). Supporting component **.Button content**: 3 sizes × 5 content colours × 4 icon layouts = 60 instances, plus the loader.
 
 | Type | Content colour (base) | Use |
 |---|---|---|
@@ -171,6 +191,18 @@ The full set is **5 types × 3 sizes × 6 states × 4 icon layouts = 360 instanc
 | Secondary Subtle | Subtle | Neutral alternative actions, e.g. "Save draft". |
 | Tertiary Prominent | Prominent | Low-emphasis action that still needs the core colour. |
 | Tertiary Subtle | Subtle | Cancel, toolbar actions, dense UI. |
+
+### Destructive button
+
+**3 types × 3 sizes × 6 states × 4 icon layouts = 216 instances**, shown in its own table on the review page and in Storybook (Components / Button / Destructive · Component set).
+
+| Type | Code | Content colour (base) | Use |
+|---|---|---|---|
+| Primary | `destructive` | Inverse | The confirm action of a destructive flow. |
+| Secondary | `destructive variant="secondary-prominent"` | Danger (Inverse on hover/pressed) | A destructive action next to other actions, e.g. "Remove member" in a settings row. |
+| Tertiary | `destructive variant="tertiary-prominent"` | Danger | Low-emphasis destructive action in lists, tables and menus. |
+
+The base component gains a fifth content colour, **Danger** (`color-text-danger` / `color-icon-danger`), and a `danger` loader colour.
 
 The base content colour **Inverse** maps to the `on-strong` tokens (white on a strong fill in both modes), not to the `inverse` tokens, which flip with the mode.
 
@@ -181,6 +213,7 @@ The base content colour **Inverse** maps to the `on-strong` tokens (white on a s
 - **Name**: the label text. For Icon only, the label is rendered visually hidden, so screen readers read it.
 - **Disabled**: native `disabled` (skipped by Tab). If people need to discover why it's unavailable, keep it enabled and explain on click instead.
 - **Loading**: `aria-busy="true"` and `aria-disabled="true"`, stays focusable, the label stays in the accessible name. [needs input: announce completion through a live region in the app, e.g. "Saved".]
+- **Destructive**: colour is not the only signal. The label must say what is destroyed ("Delete file"), and irreversible actions confirm first.
 - **Contrast**: every text/background pair comes from the pairs the token guide lists as passing (4.5:1 text, 3:1 icons). Secondary Subtle's border (`color-border-neutral-subtle`) is decorative and below 3:1; the label identifies the control, which satisfies WCAG 1.4.11.
 - **Forced colours** (Windows High Contrast): borders switch to system colours so every type keeps a visible outline.
 - Icons are `aria-hidden`.
@@ -203,6 +236,7 @@ The base content colour **Inverse** maps to the `on-strong` tokens (white on a s
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.0 | 2026-12-07 | Added the Destructive button (`destructive` prop): Primary, Secondary, Tertiary in the danger role, all sizes, states and icon layouts. Base content gains a Danger colour and a danger loader. |
 | 0.2.0 | 2026-12-01 | Labels switched to Regular (new `label-*-regular` styles). Loader animated with new `motion-*` tokens. Sizes approved as built. |
 | 0.1.0 | 2026-12-01 | First build in React from screenshots. Component tokens added. Alias CSS now also scopes `data-theme` to any element (for side-by-side previews). |
 
@@ -215,4 +249,5 @@ The base content colour **Inverse** maps to the `on-strong` tokens (white on a s
 - [ ] Owner, Figma link and hosted Storybook link filled in.
 - [ ] Checked in light and dark, on page, surface and raised backgrounds.
 - [ ] Keyboard and screen reader pass (VoiceOver, NVDA).
-- [ ] Danger type decided (in or out of the set).
+- [x] Danger type decided: in, as the Destructive button (2026-12-07).
+- [ ] Destructive Secondary border token confirmed (guessed from the screenshot).

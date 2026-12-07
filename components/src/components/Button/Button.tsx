@@ -26,6 +26,12 @@ export interface ButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'chil
   icon?: ReactNode;
   /** Where the icon sits. Defaults to "start" when an icon is given, otherwise "none". */
   iconLayout?: IconLayout;
+  /**
+   * Destructive set (Figma: Destructive button). Uses the `danger` colour role.
+   * Only Primary, Secondary and Tertiary exist in it: Prominent and Subtle collapse to the same
+   * destructive Secondary / Tertiary look.
+   */
+  destructive?: boolean;
   /** Shows the three-dot loader, keeps the width, blocks clicks and sets aria-busy. */
   loading?: boolean;
   disabled?: boolean;
@@ -39,12 +45,18 @@ const loaderColor = {
   'tertiary-subtle': 'subtle',
 } as const;
 
+/** Destructive has three types only; Prominent and Subtle map to the same one. */
+type DestructiveType = 'primary' | 'secondary' | 'tertiary';
+const destructiveType = (variant: ButtonVariant): DestructiveType =>
+  variant === 'primary' ? 'primary' : variant.startsWith('secondary') ? 'secondary' : 'tertiary';
+
 export function Button({
   children,
   variant = 'primary',
   size = 'standard',
   icon,
   iconLayout,
+  destructive = false,
   loading = false,
   disabled = false,
   type = 'button',
@@ -73,7 +85,7 @@ export function Button({
       onClick={handleClick}
       className={[
         'ds-button',
-        `ds-button--${variant}`,
+        destructive ? `ds-button--destructive-${destructiveType(variant)}` : `ds-button--${variant}`,
         `ds-button--${size}`,
         layout === 'only' && 'ds-button--icon-only',
         !inactive && 'ds-button--interactive',
@@ -88,7 +100,7 @@ export function Button({
       {loading && (
         <>
           <span className="ds-button__loader">
-            <ButtonLoader size={size} color={loaderColor[variant]} />
+            <ButtonLoader size={size} color={destructive ? (variant === 'primary' ? 'inverse' : 'danger') : loaderColor[variant]} />
           </span>
           <span className="ds-visually-hidden">{children}</span>
         </>

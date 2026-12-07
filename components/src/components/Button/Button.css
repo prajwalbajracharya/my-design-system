@@ -123,6 +123,57 @@
   --ds-button-border: var(--color-background-core-transparent-pressed);
 }
 
+/* ---------- Destructive (danger role) ----------
+   Separate classes, not a modifier, so the regular type rules never leak in.
+   Matches the screenshot: Primary darkens, Secondary fills solid on hover/pressed,
+   Tertiary gets a translucent danger tint. Focus ring and Disabled are shared with the regular set. */
+.ds-button--destructive-primary {
+  --ds-button-bg: var(--color-background-danger-strong);
+  --ds-button-border: var(--color-background-danger-strong);
+  --ds-button-content-text: var(--color-text-on-strong);
+  --ds-button-content-icon: var(--color-icon-on-strong);
+}
+.ds-button--destructive-secondary {
+  --ds-button-border: var(--color-border-danger-strong);
+  --ds-button-content-text: var(--color-text-danger);
+  --ds-button-content-icon: var(--color-icon-danger);
+}
+.ds-button--destructive-tertiary {
+  --ds-button-content-text: var(--color-text-danger);
+  --ds-button-content-icon: var(--color-icon-danger);
+}
+.ds-button--destructive-primary.ds-button--interactive:hover,
+.ds-button--destructive-primary[data-force-state='hover'] {
+  --ds-button-bg: var(--color-background-danger-strong-hover);
+  --ds-button-border: var(--color-background-danger-strong-hover);
+}
+.ds-button--destructive-secondary.ds-button--interactive:hover,
+.ds-button--destructive-secondary[data-force-state='hover'] {
+  --ds-button-bg: var(--color-background-danger-strong);
+  --ds-button-border: var(--color-background-danger-strong);
+  --ds-button-content-text: var(--color-text-on-strong);
+  --ds-button-content-icon: var(--color-icon-on-strong);
+}
+.ds-button--destructive-primary.ds-button--interactive:active,
+.ds-button--destructive-primary[data-force-state='pressed'],
+.ds-button--destructive-secondary.ds-button--interactive:active,
+.ds-button--destructive-secondary[data-force-state='pressed'] {
+  --ds-button-bg: var(--color-background-danger-strong-pressed);
+  --ds-button-border: var(--color-background-danger-strong-pressed);
+  --ds-button-content-text: var(--color-text-on-strong);
+  --ds-button-content-icon: var(--color-icon-on-strong);
+}
+.ds-button--destructive-tertiary.ds-button--interactive:hover,
+.ds-button--destructive-tertiary[data-force-state='hover'] {
+  --ds-button-bg: var(--color-background-danger-transparent-hover);
+  --ds-button-border: var(--color-background-danger-transparent-hover);
+}
+.ds-button--destructive-tertiary.ds-button--interactive:active,
+.ds-button--destructive-tertiary[data-force-state='pressed'] {
+  --ds-button-bg: var(--color-background-danger-transparent-pressed);
+  --ds-button-border: var(--color-background-danger-transparent-pressed);
+}
+
 /* ---------- Focused (keyboard) ---------- */
 .ds-button:focus-visible,
 .ds-button[data-force-state='focused'] {
@@ -136,12 +187,14 @@
   --ds-button-content-text: var(--color-text-disabled);
   --ds-button-content-icon: var(--color-icon-disabled);
 }
-.ds-button--primary.ds-button--disabled {
+.ds-button--primary.ds-button--disabled,
+.ds-button--destructive-primary.ds-button--disabled {
   --ds-button-bg: var(--color-background-disabled);
   --ds-button-border: var(--color-background-disabled);
 }
 .ds-button--secondary-prominent.ds-button--disabled,
-.ds-button--secondary-subtle.ds-button--disabled {
+.ds-button--secondary-subtle.ds-button--disabled,
+.ds-button--destructive-secondary.ds-button--disabled {
   --ds-button-border: var(--color-border-disabled);
 }
 

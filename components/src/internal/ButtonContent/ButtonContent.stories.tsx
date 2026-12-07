@@ -13,7 +13,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const COLORS: ContentColor[] = ['inverse', 'subtle', 'prominent', 'disabled'];
+const COLORS: ContentColor[] = ['inverse', 'subtle', 'prominent', 'danger', 'disabled'];
 const SIZES: ButtonSize[] = ['standard', 'compact', 'ultra-compact'];
 
 const cell = (color: ContentColor): CSSProperties => ({
