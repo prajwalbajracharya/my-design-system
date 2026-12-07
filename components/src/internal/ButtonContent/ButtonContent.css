@@ -17,6 +17,7 @@
 .ds-button-content--inverse   { --ds-button-content-text: var(--color-text-on-strong); --ds-button-content-icon: var(--color-icon-on-strong); }
 .ds-button-content--subtle    { --ds-button-content-text: var(--color-text-default);   --ds-button-content-icon: var(--color-icon-default); }
 .ds-button-content--prominent { --ds-button-content-text: var(--color-text-core);      --ds-button-content-icon: var(--color-icon-core); }
+.ds-button-content--danger    { --ds-button-content-text: var(--color-text-danger);    --ds-button-content-icon: var(--color-icon-danger); }
 .ds-button-content--disabled  { --ds-button-content-text: var(--color-text-disabled);  --ds-button-content-icon: var(--color-icon-disabled); }
 
 /* Sizes: text style, icon size and gap */
@@ -75,6 +76,7 @@
 }
 .ds-button-loader--inverse   { --ds-button-loader-color: var(--component-color-background-loading-bubble-on-strong); }
 .ds-button-loader--prominent { --ds-button-loader-color: var(--component-color-background-loading-bubble-core); }
+.ds-button-loader--danger    { --ds-button-loader-color: var(--component-color-background-loading-bubble-danger); }
 .ds-button-loader--subtle    { --ds-button-loader-color: var(--component-color-background-loading-bubble-neutral); }
 
 /* Per-size dot sizes: dot 1 large, dot 2 medium, dot 3 small (the resting frame). */

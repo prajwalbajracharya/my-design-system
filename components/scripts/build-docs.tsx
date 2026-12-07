@@ -23,6 +23,11 @@ const VARIANTS: [ButtonVariant, string][] = [
   ['tertiary-prominent', 'Tertiary Prominent'],
   ['tertiary-subtle', 'Tertiary Subtle'],
 ];
+const DESTRUCTIVE_VARIANTS: [ButtonVariant, string][] = [
+  ['primary', 'Primary'],
+  ['secondary-prominent', 'Secondary'],
+  ['tertiary-prominent', 'Tertiary'],
+];
 const SIZES: [ButtonSize, string][] = [
   ['standard', 'Standard'],
   ['compact', 'Compact'],
@@ -40,6 +45,7 @@ const COLORS: [ContentColor, string][] = [
   ['inverse', 'Inverse'],
   ['subtle', 'Subtle'],
   ['prominent', 'Prominent'],
+  ['danger', 'Danger'],
   ['disabled', 'Disabled'],
 ];
 
@@ -54,8 +60,8 @@ function stateProps(state: State): Record<string, unknown> {
   }
 }
 
-const btn = (v: ButtonVariant, s: ButtonSize, st: State, l: IconLayout = 'none') => (
-  <Button variant={v} size={s} iconLayout={l} icon={l !== 'none' ? <StarIcon /> : undefined} tabIndex={-1} {...stateProps(st)}>
+const btn = (v: ButtonVariant, s: ButtonSize, st: State, l: IconLayout = 'none', d = false) => (
+  <Button variant={v} destructive={d} size={s} iconLayout={l} icon={l !== 'none' ? <StarIcon /> : undefined} tabIndex={-1} {...stateProps(st)}>
     Label
   </Button>
 );
@@ -83,18 +89,18 @@ function BasePanel() {
   );
 }
 
-function SetPanel() {
+function SetPanel({ destructive = false }: { destructive?: boolean }) {
   return (
     <div className="set set--public">
       <span />
       {STATES.map((s) => <span key={s} className="set__col">{s}</span>)}
-      {VARIANTS.map(([v, vl]) => (
+      {(destructive ? DESTRUCTIVE_VARIANTS : VARIANTS).map(([v, vl]) => (
         <Fragment key={v}>
           <span className="set__type">{vl}</span>
           {SIZES.map(([s, sl]) => (
             <Fragment key={s}>
               <span className="set__row">{sl}</span>
-              {STATES.map((st) => <span key={st} className="set__cell">{btn(v, s, st)}</span>)}
+              {STATES.map((st) => <span key={st} className="set__cell">{btn(v, s, st, 'none', destructive)}</span>)}
             </Fragment>
           ))}
         </Fragment>
@@ -126,6 +132,24 @@ function Canvas({ mode }: { mode: 'light' | 'dark' }) {
           <footer className="panel__foot">Published • Main component and component sets</footer>
         </section>
       </div>
+      <div className="canvas__row">
+        <div className="canvas__meta">
+          <h3>Destructive button</h3>
+          <p>For actions that delete or can't be undone. Same Button with <code>destructive</code>: 3 types, 3 sizes, 6 states, 4 icon layouts, danger colour role.</p>
+          <a href="#doc">Documentation</a>
+        </div>
+        <section className="panel">
+          <header className="panel__head"><h4>Base/hidden components</h4><span className="pill">INTERNAL</span></header>
+          <p className="panel__sub">Reuses .Button content (Danger and Inverse colours) and the loader shown above.</p>
+          <footer className="panel__foot">Not published • Base and hidden components</footer>
+        </section>
+        <section className="panel">
+          <header className="panel__head"><h4>Components</h4><span className="pill pill--public">PUBLIC</span></header>
+          <p className="panel__sub">Destructive button: states as columns, type × size as rows. Icon layout None shown.</p>
+          <div className="dashed"><SetPanel destructive /></div>
+          <footer className="panel__foot">Published • Main component and component sets</footer>
+        </section>
+      </div>
     </div>
   );
 }
@@ -138,15 +162,15 @@ const both = (node: ReactNode) => (
   </div>
 );
 
-function ButtonTable() {
+function ButtonTable({ destructive = false }: { destructive?: boolean }) {
   const rows: ReactNode[] = [];
   for (const [s, sl] of SIZES)
-    for (const [v, vl] of VARIANTS)
+    for (const [v, vl] of destructive ? DESTRUCTIVE_VARIANTS : VARIANTS)
       for (const st of STATES)
         for (const [l, ll] of LAYOUTS)
           rows.push(
             <tr key={`${s}${v}${st}${l}`} data-size={s}>
-              <td>{both(btn(v, s, st, l))}</td>
+              <td>{both(btn(v, s, st, l, destructive))}</td>
               <td>{vl}</td><td>{sl}</td><td>{st}</td><td>{ll}</td>
               <td>{l === 'only' ? 'Label (hidden, accessible name)' : 'Label'}</td>
             </tr>,
@@ -187,7 +211,7 @@ const body = renderToStaticMarkup(
     <header className="top">
       <p className="eyebrow">Buttons &amp; Actions</p>
       <h1>Button</h1>
-      <p className="lede">A Button starts an action in the current view. Built in React from the screenshots, using design tokens only. Sizes approved as built; the loading dots animate (static under reduced motion).</p>
+      <p className="lede">A Button starts an action in the current view. Built in React from the screenshots, using design tokens only. Sizes approved as built; the loading dots animate (static under reduced motion). v0.3.0 adds the Destructive button.</p>
       <nav className="tabs" aria-label="Sections">
         <a href="#canvas">Canvas</a><a href="#variants">Variants</a><a href="#doc">Documentation</a>
       </nav>
@@ -208,8 +232,12 @@ const body = renderToStaticMarkup(
         <button type="button" data-f="ultra-compact" aria-pressed="false">Ultra Compact</button>
       </div>
       <div className="scroll"><ButtonTable /></div>
+      <h3>Destructive button</h3>
+      <p className="summary">216 instances · 3 types × 3 sizes × 6 states × 4 icon layouts · Button with <code>destructive</code> · defaults: Primary, Standard, Enabled, None</p>
+      <p className="note">Same row order and size filter as above. Type here is the destructive type; in code Secondary is <code>variant="secondary-*"</code> and Tertiary is <code>variant="tertiary-*"</code> with <code>destructive</code>.</p>
+      <div className="scroll"><ButtonTable destructive /></div>
       <h3>Supporting component · .Button content</h3>
-      <p className="summary">48 instances · 3 sizes × 4 content colours × 4 icon layouts · internal building block, not published</p>
+      <p className="summary">60 instances · 3 sizes × 5 content colours × 4 icon layouts · internal building block, not published</p>
       <p className="note">Inverse is shown on a strong neutral fill, as it always sits on a strong background.</p>
       <div className="scroll"><ContentTable /></div>
     </section>

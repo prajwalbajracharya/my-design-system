@@ -9,8 +9,8 @@ import './ButtonContent.css';
 
 export type ButtonSize = 'standard' | 'compact' | 'ultra-compact';
 export type IconLayout = 'none' | 'start' | 'end' | 'only';
-/** Inverse = on a strong fill. Subtle = neutral text. Prominent = core colour. Disabled = disabled text. */
-export type ContentColor = 'inverse' | 'subtle' | 'prominent' | 'disabled';
+/** Inverse = on a strong fill. Subtle = neutral text. Prominent = core colour. Danger = danger colour (destructive). Disabled = disabled text. */
+export type ContentColor = 'inverse' | 'subtle' | 'prominent' | 'danger' | 'disabled';
 
 export interface ButtonContentProps {
   label: ReactNode;

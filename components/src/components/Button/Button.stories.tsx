@@ -14,6 +14,7 @@ const meta = {
     variant: 'primary',
     size: 'standard',
     iconLayout: 'none',
+    destructive: false,
     loading: false,
     disabled: false,
   },
@@ -63,6 +64,12 @@ const SIZES: [ButtonSize, string][] = [
   ['compact', 'Compact'],
   ['ultra-compact', 'Ultra Compact'],
 ];
+/** The destructive set has three types; Prominent and Subtle collapse, so one of each is enough. */
+const DESTRUCTIVE_VARIANTS: [ButtonVariant, string][] = [
+  ['primary', 'Primary'],
+  ['secondary-prominent', 'Secondary'],
+  ['tertiary-prominent', 'Tertiary'],
+];
 const STATES = ['Enabled', 'Hover', 'Pressed', 'Focused', 'Disabled', 'Loading'] as const;
 type State = (typeof STATES)[number];
 
@@ -97,13 +104,15 @@ const grid: CSSProperties = {
 export const ComponentSet: Story = {
   parameters: { controls: { disable: true } },
   args: { iconLayout: 'none' },
-  render: (args) => (
+  render: (args) => {
+    const variants = args.destructive ? DESTRUCTIVE_VARIANTS : VARIANTS;
+    return (
     <div style={grid}>
       <span />
       {STATES.map((s) => (
         <span key={s}>{s}</span>
       ))}
-      {VARIANTS.map(([v, vLabel]) =>
+      {variants.map(([v, vLabel]) =>
         SIZES.map(([sz, szLabel]) => (
           <Fragment key={`${v}-${sz}`}>
             <span key={`${v}-${sz}-l`} style={{ color: 'var(--color-text-default)' }}>
@@ -115,6 +124,7 @@ export const ComponentSet: Story = {
               <span key={`${v}-${sz}-${st}`}>
                 <Button
                   variant={v}
+                  destructive={args.destructive}
                   size={sz}
                   iconLayout={args.iconLayout}
                   icon={args.iconLayout !== 'none' ? <StarIcon /> : undefined}
@@ -128,12 +138,48 @@ export const ComponentSet: Story = {
         )),
       )}
     </div>
-  ),
+    );
+  },
 };
 
 export const ComponentSetIconStart: Story = { ...ComponentSet, name: 'Component set · Icon start', args: { iconLayout: 'start' } };
 export const ComponentSetIconEnd: Story = { ...ComponentSet, name: 'Component set · Icon end', args: { iconLayout: 'end' } };
 export const ComponentSetIconOnly: Story = { ...ComponentSet, name: 'Component set · Icon only', args: { iconLayout: 'only' } };
+
+/** Destructive set: Primary, Secondary, Tertiary × 3 sizes × 6 states, in the danger colour role. */
+export const DestructiveComponentSet: Story = {
+  ...ComponentSet,
+  name: 'Destructive · Component set',
+  args: { iconLayout: 'none', destructive: true },
+};
+export const DestructiveComponentSetIconStart: Story = {
+  ...ComponentSet,
+  name: 'Destructive · Component set · Icon start',
+  args: { iconLayout: 'start', destructive: true },
+};
+
+/** Proves Destructive Primary uses color-background-danger-strong and Secondary uses the danger text colour. */
+export const DestructiveCssCheck: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--space-inline-md)' }}>
+      <Button destructive>Delete</Button>
+      <Button destructive variant="secondary-prominent">Remove</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const primary = canvas.getByRole('button', { name: 'Delete' });
+    const secondary = canvas.getByRole('button', { name: 'Remove' });
+    const probe = document.createElement('div');
+    probe.style.backgroundColor = 'var(--color-background-danger-strong)';
+    probe.style.color = 'var(--color-text-danger)';
+    primary.parentElement!.appendChild(probe);
+    const expected = getComputedStyle(probe);
+    await expect(getComputedStyle(primary).backgroundColor).toBe(expected.backgroundColor);
+    await expect(getComputedStyle(secondary.firstElementChild as Element).color).toBe(expected.color);
+    probe.remove();
+  },
+};
 
 const row: CSSProperties = { display: 'flex', gap: 'var(--space-inline-md)', alignItems: 'center', flexWrap: 'wrap' };
 
@@ -181,6 +227,17 @@ export const ActionGroup: Story = {
       <Button variant="tertiary-subtle">Cancel</Button>
       <Button variant="secondary-subtle">Save draft</Button>
       <Button variant="primary">Publish</Button>
+    </div>
+  ),
+};
+
+/** A confirm-delete dialog footer: Cancel stays neutral, the destructive action is Destructive Primary. */
+export const DestructiveActionGroup: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={row}>
+      <Button variant="tertiary-subtle">Cancel</Button>
+      <Button destructive>Delete project</Button>
     </div>
   ),
 };
