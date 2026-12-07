@@ -146,7 +146,9 @@ const tokenCss = ['tokens.css', 'theme.css', 'alias.css', 'semantic.css'].map((f
 const compCss = read('src/components/Link/Link.css');
 const pageCss = read('scripts/docs-page.css');
 
-const html = `<title>Link Component</title>
+const html = `<!DOCTYPE html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Component</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
