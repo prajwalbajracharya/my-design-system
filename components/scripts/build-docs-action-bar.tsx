@@ -183,7 +183,10 @@ const extraCss = `
 .ab-row { display: grid; gap: var(--space-stack-xs); justify-items: start; }
 `;
 
-const html = `<title>Action Bar Component</title>
+const html = `<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action Bar Component</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
