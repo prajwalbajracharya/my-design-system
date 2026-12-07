@@ -1,0 +1,100 @@
+/* Action Bar. Tokens only: no raw values.
+   It sits on the inverse surface (dark in light mode, light in dark mode), like a snackbar.
+   The icon actions are the public Button (Tertiary Subtle, Compact, Icon only) re-coloured through
+   Button's own hooks (--ds-button-bg, --ds-button-border, --ds-button-content-icon).
+
+   The --ds-action-bar-* properties below are CANDIDATE component tokens. They live here for now so this
+   component does not touch the generated token files; promote them to component.tokens.json /
+   alias.*.tokens.json once PJ approves the values. [guess: all values are inferred from one screenshot] */
+
+.ds-action-bar {
+  /* sizes */
+  --ds-action-bar-height: var(--size-700);                    /* 40px */
+  --ds-action-bar-padding-start: var(--space-inset-md);       /* 12px before the count */
+  --ds-action-bar-padding-end: var(--space-inset-xs);         /* 4px after the close button */
+  --ds-action-bar-gap: var(--space-inline-xl);                /* 24px min between count and actions */
+  --ds-action-bar-item-gap: var(--space-inline-xs);           /* 4px between actions */
+  --ds-action-bar-divider-height: var(--size-400);            /* 24px */
+  --ds-action-bar-radius: var(--corner-radius-200);           /* 4px */
+  /* colours */
+  --ds-action-bar-bg: var(--color-background-surface-inverse);
+  --ds-action-bar-text: var(--color-text-inverse);
+  --ds-action-bar-icon: var(--color-icon-inverse);
+  --ds-action-bar-divider: var(--component-color-border-divider-inverse);
+  --ds-action-bar-item-hover: color-mix(in srgb, var(--color-icon-inverse) 12%, transparent);
+  --ds-action-bar-item-pressed: color-mix(in srgb, var(--color-icon-inverse) 20%, transparent);
+  --ds-action-bar-item-disabled: color-mix(in srgb, var(--color-icon-inverse) 40%, transparent);
+  --ds-action-bar-focus: var(--color-text-inverse);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-action-bar-gap);
+  height: var(--ds-action-bar-height);
+  padding-inline: var(--ds-action-bar-padding-start) var(--ds-action-bar-padding-end);
+  border-radius: var(--ds-action-bar-radius);
+  background: var(--ds-action-bar-bg);
+  color: var(--ds-action-bar-text);
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+}
+
+.ds-action-bar__count {
+  flex: 1 1 auto;
+  min-width: var(--space-0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-action-bar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-action-bar-item-gap);
+  margin-inline-start: auto;
+}
+
+.ds-action-bar__divider {
+  flex: none;
+  width: var(--border-width-standard);
+  height: var(--ds-action-bar-divider-height);
+  /* The bar's gap is wide; pull the divider and close button closer, as in the screenshot. */
+  margin-inline: calc(var(--ds-action-bar-item-gap) - var(--ds-action-bar-gap));
+  background: var(--ds-action-bar-divider);
+}
+
+/* ---------- Items: re-colour Button for the inverse surface ---------- */
+.ds-action-bar .ds-action-bar__item {
+  --ds-button-bg: var(--color-background-transparent);
+  --ds-button-border: var(--color-background-transparent);
+  --ds-button-content-icon: var(--ds-action-bar-icon);
+  --ds-button-content-text: var(--ds-action-bar-text);
+  flex: none;
+}
+.ds-action-bar .ds-action-bar__item.ds-button--interactive:hover,
+.ds-action-bar .ds-action-bar__item[data-force-state='hover'] {
+  --ds-button-bg: var(--ds-action-bar-item-hover);
+  --ds-button-border: var(--ds-action-bar-item-hover);
+}
+.ds-action-bar .ds-action-bar__item.ds-button--interactive:active,
+.ds-action-bar .ds-action-bar__item[data-force-state='pressed'] {
+  --ds-button-bg: var(--ds-action-bar-item-pressed);
+  --ds-button-border: var(--ds-action-bar-item-pressed);
+}
+.ds-action-bar .ds-action-bar__item:focus-visible,
+.ds-action-bar .ds-action-bar__item[data-force-state='focused'] {
+  /* The default focus colour (core) is too low-contrast on the inverse surface; draw the ring inside the item
+     in the inverse text colour instead. [needs input: confirm focus treatment on inverse surfaces] */
+  outline-color: var(--ds-action-bar-focus);
+  outline-offset: calc(var(--border-width-thick) * -1);
+}
+.ds-action-bar .ds-action-bar__item.ds-button--disabled {
+  --ds-button-bg: var(--color-background-transparent);
+  --ds-button-border: var(--color-background-transparent);
+  --ds-button-content-icon: var(--ds-action-bar-item-disabled);
+}
+
+@media (forced-colors: active) {
+  .ds-action-bar { border: var(--border-width-standard) solid CanvasText; }
+  .ds-action-bar__divider { background: CanvasText; }
+}
