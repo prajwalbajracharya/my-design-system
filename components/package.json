@@ -12,7 +12,8 @@
     "build-docs": "esbuild scripts/build-docs.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --packages=external --outfile=scripts/.build-docs.cjs --log-level=warning && node scripts/.build-docs.cjs",
     "build-docs:link": "esbuild scripts/build-docs-link.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --packages=external --outfile=scripts/.build-docs-link.cjs --log-level=warning && node scripts/.build-docs-link.cjs",
     "build-docs:action-bar": "esbuild scripts/build-docs-action-bar.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --packages=external --outfile=scripts/.build-docs-action-bar.cjs --log-level=warning && node scripts/.build-docs-action-bar.cjs",
-    "build-docs:badge": "esbuild scripts/build-docs-badge.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --packages=external --outfile=scripts/.build-docs-badge.cjs --log-level=warning && node scripts/.build-docs-badge.cjs"
+    "build-docs:badge": "esbuild scripts/build-docs-badge.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --packages=external --outfile=scripts/.build-docs-badge.cjs --log-level=warning && node scripts/.build-docs-badge.cjs",
+    "build-docs:tags": "esbuild scripts/build-docs-tags.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --packages=external --outfile=scripts/.build-docs-tags.cjs --log-level=warning && node scripts/.build-docs-tags.cjs"
   },
   "peerDependencies": {
     "react": ">=18",

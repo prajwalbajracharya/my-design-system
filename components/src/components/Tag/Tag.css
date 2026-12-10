@@ -1,0 +1,81 @@
+/* Tag ("Standard tag"). Tokens only. Measured from one 2x screenshot (no Figma file).
+   24px tall, 4px corners, 1px border. The remove button is stretched over the whole tag (::after), so hover, press
+   and the focus ring apply to the tag as in Figma while only one element is focusable.
+   data-force-state="hover|pressed|focused" exists only so docs can show states statically.
+   Candidate component tokens live here as --ds-tag-* until PJ confirms them. */
+
+.ds-tag {
+  --ds-tag-height: var(--size-400);              /* 24px (measured) */
+  --ds-tag-padding-inline: var(--space-inset-sm); /* 8px inside the 1px border (measured) */
+  --ds-tag-gap: var(--space-inline-sm);          /* 8px label to X (measured) */
+  --ds-tag-icon-size: var(--size-200);           /* 16px; the X glyph inside is 8px (measured) */
+  --ds-tag-radius: var(--corner-radius-200);     /* 4px (guess, measured 4-5) */
+  --ds-tag-bg: var(--color-background-surface-default);
+  --ds-tag-bg-hover: var(--component-color-background-tag-hover);     /* new token: neutral.50 #FAFAFA light (matches) | neutral-tint.800 dark (guess) */
+  --ds-tag-bg-pressed: var(--component-color-background-tag-pressed); /* new token: neutral.100 #F4F4F4 light (matches) | neutral-tint.700 dark (guess) */
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-tag-gap);
+  box-sizing: border-box;
+  height: var(--ds-tag-height);
+  max-width: 100%;
+  padding-inline: var(--ds-tag-padding-inline);
+  border: var(--border-width-standard) solid var(--color-border-neutral-subtle);
+  border-radius: var(--ds-tag-radius);
+  background: var(--ds-tag-bg);
+  color: var(--color-text-default);
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ds-tag__label { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.ds-tag__remove {
+  display: inline-flex;
+  flex: none;
+  padding: var(--space-0);
+  margin: var(--space-0);
+  border: var(--border-width-none);
+  background: var(--color-background-transparent);
+  color: var(--color-icon-default);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Stretch the button over the whole tag, and at least 24px tall for touch (WCAG 2.5.8). */
+.ds-tag__remove::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--border-width-standard));
+  min-height: var(--size-400);
+  border-radius: var(--ds-tag-radius);
+}
+.ds-tag__icon { display: inline-flex; width: var(--ds-tag-icon-size); height: var(--ds-tag-icon-size); }
+.ds-tag__icon > svg { width: 100%; height: 100%; }
+
+.ds-tag--removable:not(.ds-tag--disabled):hover,
+.ds-tag[data-force-state='hover'] { background: var(--ds-tag-bg-hover); }
+
+.ds-tag--removable:not(.ds-tag--disabled):active,
+.ds-tag[data-force-state='pressed'] { background: var(--ds-tag-bg-pressed); }
+
+.ds-tag__remove:focus { outline: none; }
+.ds-tag:has(.ds-tag__remove:focus-visible),
+.ds-tag[data-force-state='focused'] {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: var(--border-width-standard); /* 1px white gap between ring and border (measured) */
+}
+
+.ds-tag--disabled {
+  border-color: var(--color-border-disabled);
+  color: var(--color-text-disabled);
+}
+.ds-tag--disabled .ds-tag__remove { color: var(--color-icon-disabled); cursor: not-allowed; }
+
+@media (forced-colors: active) {
+  .ds-tag:has(.ds-tag__remove:focus-visible) { outline-color: Highlight; }
+  .ds-tag--disabled { border-color: GrayText; color: GrayText; }
+}

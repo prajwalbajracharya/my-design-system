@@ -1931,6 +1931,34 @@
    "usage": "Component token: background skeleton highlight. Use only inside that component."
   },
   {
+   "var": "--component-color-background-tag-hover",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.neutral.50}",
+    "value": "#FAFAFA"
+   },
+   "dark": {
+    "ref": "{color.neutral-tint.800}",
+    "value": "#233A45"
+   },
+   "usage": "Component token: background tag hover. Use only inside that component."
+  },
+  {
+   "var": "--component-color-background-tag-pressed",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.neutral.100}",
+    "value": "#F4F4F4"
+   },
+   "dark": {
+    "ref": "{color.neutral-tint.700}",
+    "value": "#324D5A"
+   },
+   "usage": "Component token: background tag pressed. Use only inside that component."
+  },
+  {
    "var": "--component-color-background-toggle-off",
    "layer": "component",
    "type": "color",

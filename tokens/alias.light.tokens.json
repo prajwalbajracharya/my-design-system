@@ -621,6 +621,12 @@
         "skeleton-highlight": {
           "$value": "{color.neutral.100}"
         },
+        "tag-hover": {
+          "$value": "{color.neutral.50}"
+        },
+        "tag-pressed": {
+          "$value": "{color.neutral.100}"
+        },
         "toggle-off": {
           "$value": "{color.neutral.400}"
         },

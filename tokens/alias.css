@@ -155,6 +155,8 @@
   --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
   --component-color-background-skeleton-base: var(--color-neutral-200);
   --component-color-background-skeleton-highlight: var(--color-neutral-100);
+  --component-color-background-tag-hover: var(--color-neutral-50);
+  --component-color-background-tag-pressed: var(--color-neutral-100);
   --component-color-background-toggle-off: var(--color-neutral-400);
   --component-color-background-toggle-off-hover: var(--color-neutral-500);
   --component-color-background-toggle-off-pressed: var(--color-neutral-600);
@@ -335,6 +337,8 @@
   --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
   --component-color-background-skeleton-base: var(--color-neutral-800);
   --component-color-background-skeleton-highlight: var(--color-neutral-700);
+  --component-color-background-tag-hover: var(--color-neutral-tint-800);
+  --component-color-background-tag-pressed: var(--color-neutral-tint-700);
   --component-color-background-toggle-off: var(--color-neutral-500);
   --component-color-background-toggle-off-hover: var(--color-neutral-400);
   --component-color-background-toggle-off-pressed: var(--color-neutral-300);
@@ -516,6 +520,8 @@
     --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
     --component-color-background-skeleton-base: var(--color-neutral-800);
     --component-color-background-skeleton-highlight: var(--color-neutral-700);
+    --component-color-background-tag-hover: var(--color-neutral-tint-800);
+    --component-color-background-tag-pressed: var(--color-neutral-tint-700);
     --component-color-background-toggle-off: var(--color-neutral-500);
     --component-color-background-toggle-off-hover: var(--color-neutral-400);
     --component-color-background-toggle-off-pressed: var(--color-neutral-300);

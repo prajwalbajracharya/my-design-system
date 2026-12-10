@@ -1,0 +1,33 @@
+/* Priority Indicator. Tokens only. Measured from one 2x screenshot (no Figma file).
+   16px chevron icon (glyph ~9px wide), 4px gap, 14/18 label.
+   Candidate component tokens live here as --ds-priority-* until PJ confirms them. */
+
+.ds-priority {
+  --ds-priority-gap: var(--space-inline-xs);  /* 4px (measured) */
+  --ds-priority-icon-size: var(--size-200);   /* 16px (guess, glyph measured 9px wide) */
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-priority-gap);
+  color: var(--color-text-default);
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.ds-priority--high   { --ds-priority-color: var(--color-icon-critical); }               /* #D8356A (matches) */
+.ds-priority--medium { --ds-priority-color: var(--color-background-pending-default); }  /* #E17017 (matches; same note as Status Warning) */
+.ds-priority--low    { --ds-priority-color: var(--color-icon-core); }                   /* #0058DB (matches) */
+
+.ds-priority__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--ds-priority-icon-size);
+  height: var(--ds-priority-icon-size);
+  color: var(--ds-priority-color);
+}
+.ds-priority__icon > svg { width: 100%; height: 100%; }
+
+@media (forced-colors: active) {
+  .ds-priority__icon { color: CanvasText; }
+}

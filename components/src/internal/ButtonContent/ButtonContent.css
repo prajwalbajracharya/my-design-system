@@ -78,6 +78,7 @@
 .ds-button-loader--prominent { --ds-button-loader-color: var(--component-color-background-loading-bubble-core); }
 .ds-button-loader--danger    { --ds-button-loader-color: var(--component-color-background-loading-bubble-danger); }
 .ds-button-loader--subtle    { --ds-button-loader-color: var(--component-color-background-loading-bubble-neutral); }
+.ds-button-loader--ai        { --ds-button-loader-color: var(--component-color-background-loading-bubble-ai); }
 
 /* Per-size dot sizes: dot 1 large, dot 2 medium, dot 3 small (the resting frame). */
 .ds-button-loader--standard {
