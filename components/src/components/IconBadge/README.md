@@ -48,7 +48,7 @@ import { IconBadge } from '@my-ds/components';
 <IconBadge semantic="warning" icon={<ClockIcon />} />  {/* decorative: text nearby says "Pending" */}
 ```
 
-Semantics, their token roles (Positive → `info`, Warning → `pending`) and meanings are the same as Badge.
+Semantics, their token roles (Positive → `info`, Warning → `pending`) and meanings are the same as Badge: Positive = information, Support or Core = anything that doesn't fall under another semantic (Core is the primary colour).
 
 ## 04 Behavior & states
 

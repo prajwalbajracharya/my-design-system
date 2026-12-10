@@ -6,7 +6,7 @@ A Badge is a small, non-interactive label that shows the status or category of s
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
+| **Version** | 0.1.1 |
 | **Last updated** | 2026-12-10 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Badge (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
@@ -55,20 +55,20 @@ import { Badge } from '@my-ds/components';
 <Badge semantic="ai">AI generated</Badge>  {/* sparkle added automatically */}
 ```
 
-**Semantic names vs token roles.** The API keeps the Figma names. Two map to renamed token roles: **Positive → `info`** and **Warning → `pending`** (see `tokens/ALIAS-CHANGELOG.md`). [needs input: keep Figma names in code, or rename the props to `info`/`pending` to match the tokens?]
+**Semantic names vs token roles.** The API keeps the Figma names. Two map to renamed token roles: **Positive → `info`** and **Warning → `pending`** (see `tokens/ALIAS-CHANGELOG.md`). Decided (PJ, 2026-12-10): props keep the Figma names.
 
-| Semantic | Meaning (suggested) |
+| Semantic | Meaning |
 |---|---|
-| Positive | Informational, neutral-good ("New", "Updated") |
+| Positive | Information ("New", "Updated", "Info") |
 | Critical | Error or failure ("Failed", "Blocked") |
-| Support | Secondary category, highlight ("Beta", "Pro") |
-| Core | Primary/brand-accent category ("Default", "Selected") |
+| Support | Anything that doesn't fall under another semantic ("Beta", "Pro", a custom category) |
+| Core | The primary colour ("Default", "Selected"). Can also be used for anything that doesn't fall under another semantic |
 | Success | Done, healthy ("Paid", "Active") |
 | Warning | Needs attention soon, pending ("Overdue", "Expiring") |
 | Neutral | No status, plain category ("Draft", "Archived") |
 | AI | Made or suggested by AI |
 
-[needs input: confirm the intended meaning of Positive vs Core vs Support]
+Meanings confirmed by PJ (2026-12-10). For "anything else", either Support or Core works: use Core when it should read as the app's primary colour, Support otherwise.
 
 ## 04 Behavior & states
 
@@ -176,12 +176,13 @@ Columns: Instance · Semantic · Size · Has Icon · AI sparkle · Label. Rows o
 
 | Version | Date | Change |
 |---|---|---|
+| 0.1.1 | 2026-12-10 | Semantic meanings and Figma prop names confirmed by PJ. |
 | 0.1.0 | 2026-12-10 | First build in React from one screenshot. New internal `.badge-tone` and shared `AiSparkleIcon`. No new tokens. |
 
 ## Before publishing checklist
 
 - [ ] Padding, gap and icon sizes confirmed (guesses).
-- [ ] Semantic meanings and prop names (Positive/Warning vs info/pending) confirmed.
+- [x] Semantic meanings and prop names confirmed (Figma names, 2026-12-10).
 - [ ] Dark mode checked against Figma.
 - [ ] Decide whether badges dim inside disabled rows.
 - [ ] Owner and Figma link filled in.

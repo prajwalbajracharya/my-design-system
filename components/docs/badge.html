@@ -1368,7 +1368,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.1.0</td>
+<td>0.1.1</td>
 </tr>
 <tr>
 <td><strong>Last updated</strong></td>
@@ -1454,17 +1454,17 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 &lt;Badge semantic=&quot;warning&quot; size=&quot;compact&quot; icon={&lt;ClockIcon /&gt;}&gt;Overdue&lt;/Badge&gt;
 &lt;Badge semantic=&quot;ai&quot;&gt;AI generated&lt;/Badge&gt;  {/* sparkle added automatically */}
 </code></pre>
-<p><strong>Semantic names vs token roles.</strong> The API keeps the Figma names. Two map to renamed token roles: <strong>Positive → <code>info</code></strong> and <strong>Warning → <code>pending</code></strong> (see <code>tokens/ALIAS-CHANGELOG.md</code>). [needs input: keep Figma names in code, or rename the props to <code>info</code>/<code>pending</code> to match the tokens?]</p>
+<p><strong>Semantic names vs token roles.</strong> The API keeps the Figma names. Two map to renamed token roles: <strong>Positive → <code>info</code></strong> and <strong>Warning → <code>pending</code></strong> (see <code>tokens/ALIAS-CHANGELOG.md</code>). Decided (PJ, 2026-12-10): props keep the Figma names.</p>
 <table>
 <thead>
 <tr>
 <th>Semantic</th>
-<th>Meaning (suggested)</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Positive</td>
-<td>Informational, neutral-good (&quot;New&quot;, &quot;Updated&quot;)</td>
+<td>Information (&quot;New&quot;, &quot;Updated&quot;, &quot;Info&quot;)</td>
 </tr>
 <tr>
 <td>Critical</td>
@@ -1472,11 +1472,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td>Support</td>
-<td>Secondary category, highlight (&quot;Beta&quot;, &quot;Pro&quot;)</td>
+<td>Anything that doesn&#39;t fall under another semantic (&quot;Beta&quot;, &quot;Pro&quot;, a custom category)</td>
 </tr>
 <tr>
 <td>Core</td>
-<td>Primary/brand-accent category (&quot;Default&quot;, &quot;Selected&quot;)</td>
+<td>The primary colour (&quot;Default&quot;, &quot;Selected&quot;). Can also be used for anything that doesn&#39;t fall under another semantic</td>
 </tr>
 <tr>
 <td>Success</td>
@@ -1495,7 +1495,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <td>Made or suggested by AI</td>
 </tr>
 </tbody></table>
-<p>[needs input: confirm the intended meaning of Positive vs Core vs Support]</p>
+<p>Meanings confirmed by PJ (2026-12-10). For &quot;anything else&quot;, either Support or Core works: use Core when it should read as the app&#39;s primary colour, Support otherwise.</p>
 <h2>04 Behavior &amp; states</h2>
 <p>A Badge is static: no hover, pressed, focus or disabled states (none appear in the Figma set). It never takes focus and does nothing when clicked.</p>
 <ul>
@@ -1691,6 +1691,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </thead>
 <tbody><tr>
+<td>0.1.1</td>
+<td>2026-12-10</td>
+<td>Semantic meanings and Figma prop names confirmed by PJ.</td>
+</tr>
+<tr>
 <td>0.1.0</td>
 <td>2026-12-10</td>
 <td>First build in React from one screenshot. New internal <code>.badge-tone</code> and shared <code>AiSparkleIcon</code>. No new tokens.</td>
@@ -1699,7 +1704,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <h2>Before publishing checklist</h2>
 <ul>
 <li><input disabled="" type="checkbox"> Padding, gap and icon sizes confirmed (guesses).</li>
-<li><input disabled="" type="checkbox"> Semantic meanings and prop names (Positive/Warning vs info/pending) confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> Semantic meanings and prop names confirmed (Figma names, 2026-12-10).</li>
 <li><input disabled="" type="checkbox"> Dark mode checked against Figma.</li>
 <li><input disabled="" type="checkbox"> Decide whether badges dim inside disabled rows.</li>
 <li><input disabled="" type="checkbox"> Owner and Figma link filled in.</li>
@@ -1806,7 +1811,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 &lt;IconBadge semantic=&quot;ai&quot; size=&quot;ultra-compact&quot; label=&quot;AI generated&quot; /&gt;
 &lt;IconBadge semantic=&quot;warning&quot; icon={&lt;ClockIcon /&gt;} /&gt;  {/* decorative: text nearby says &quot;Pending&quot; */}
 </code></pre>
-<p>Semantics, their token roles (Positive → <code>info</code>, Warning → <code>pending</code>) and meanings are the same as Badge.</p>
+<p>Semantics, their token roles (Positive → <code>info</code>, Warning → <code>pending</code>) and meanings are the same as Badge: Positive = information, Support or Core = anything that doesn&#39;t fall under another semantic (Core is the primary colour).</p>
 <h2>04 Behavior &amp; states</h2>
 <p>Static: no hover, pressed, focus or disabled states. Never focusable. If it needs a tooltip, put the tooltip on the item it sits on, not on the badge. [needs input: should Icon Badge support a tooltip?]</p>
 <h2>05 Sizing &amp; tokens</h2>
