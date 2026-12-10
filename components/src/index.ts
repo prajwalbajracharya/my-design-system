@@ -5,3 +5,7 @@ export { Link } from './components/Link/Link';
 export type { LinkProps, LinkVariant, LinkSize } from './components/Link/Link';
 export { ActionBar } from './components/ActionBar/ActionBar';
 export type { ActionBarProps, ActionBarAction } from './components/ActionBar/ActionBar';
+export { Badge } from './components/Badge/Badge';
+export type { BadgeProps, BadgeSemantic, BadgeSize } from './components/Badge/Badge';
+export { IconBadge } from './components/IconBadge/IconBadge';
+export type { IconBadgeProps, IconBadgeSize } from './components/IconBadge/IconBadge';
