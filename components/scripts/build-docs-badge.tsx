@@ -227,6 +227,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Badge and Icon Badge</title>
+<meta name="claude:search" content="Design system review page for the Badge and Icon Badge components. Shows the component sets in light and dark mode, a variants table with live rendered instances for every semantic and size, and the full component documentation. A UI component spec sheet, like a Figma component page or Storybook docs.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
