@@ -6,13 +6,13 @@ An Icon Badge is a round, non-interactive badge that holds one icon. It marks an
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
-| **Last updated** | 2026-12-10 |
+| **Version** | 0.2.0 |
+| **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Icon Badge (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
 | **Code** | `components/src/components/IconBadge/IconBadge.tsx` · import `{ IconBadge }` from the package |
 
-> **Where the sizes came from.** One 2x screenshot (8 semantics × Standard/Compact/Ultra Compact). Circle sizes 36/32/24px were measured and map to `size-600/550/400`. Icon sizes are guesses from the glyph size, marked *(guess)*. Colours are the same `.badge-tone` as Badge. No new tokens.
+> **Where the sizes came from.** One 2x screenshot (8 semantics × Standard/Compact/Ultra Compact). Circle sizes 36/32/24px were measured and map to `size-600/550/400`. Icon sizes were estimated from the glyph size; PJ confirmed them as final on 2026-12-11. Colours are the same `.badge-tone` as Badge. No new tokens.
 
 ## 01 Purpose / when to use
 
@@ -59,7 +59,7 @@ Static: no hover, pressed, focus or disabled states. Never focusable. If it need
 | | Standard | Compact | Ultra Compact |
 |---|---|---|---|
 | Diameter | 36px `size-600` | 32px `size-550` | 24px `size-400` |
-| Icon *(guess)* | 20px `size-300` | 20px `size-300` | 16px `size-200` |
+| Icon | 20px `size-300` | 20px `size-300` | 16px `size-200` |
 | Corners | `corner-radius-rounded` | same | same |
 | Border | 1px `border-width-standard`, inside | same | same |
 
@@ -122,11 +122,12 @@ Supporting component: shares **.badge-tone** with Badge (see Badge).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | Icon sizes and semantic meanings confirmed by PJ. |
 | 0.1.0 | 2026-12-10 | First build in React from one screenshot. Shares `.badge-tone` and `AiSparkleIcon` with Badge. No new tokens. |
 
 ## Before publishing checklist
 
-- [ ] Icon sizes confirmed (guesses).
+- [x] Icon sizes confirmed (PJ, 2026-12-11).
 - [ ] Tooltip decision.
 - [ ] Dark mode checked against Figma.
 - [ ] Owner and Figma link filled in.

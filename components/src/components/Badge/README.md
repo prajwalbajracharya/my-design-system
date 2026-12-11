@@ -6,13 +6,13 @@ A Badge is a small, non-interactive label that shows the status or category of s
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.1 |
-| **Last updated** | 2026-12-10 |
+| **Version** | 0.2.0 |
+| **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Badge (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
 | **Code** | `components/src/components/Badge/Badge.tsx` · import `{ Badge }` from the package |
 
-> **Where the sizes came from.** There was no Figma file, only one 2x screenshot of the set (8 semantics × Standard/Compact). Heights (26px and 20px) and colours were measured from it; every fill and border colour matched an existing alias token exactly. Padding, gap and icon size are guesses mapped to the nearest token, marked *(guess)*. No new tokens were added: candidate component tokens sit in `Badge.css` as `--ds-badge-*` until confirmed.
+> **Where the sizes came from.** There was no Figma file, only one 2x screenshot of the set (8 semantics × Standard/Compact). Heights (26px and 20px) and colours were measured from it; every fill and border colour matched an existing alias token exactly. Padding, gap and icon size were estimated and mapped to the nearest token; PJ confirmed them as final on 2026-12-11. No new tokens were added: candidate component tokens sit in `Badge.css` as `--ds-badge-*` (sizes now confirmed; they can move to `component.tokens.json`).
 
 ## 01 Purpose / when to use
 
@@ -84,9 +84,9 @@ A Badge is static: no hover, pressed, focus or disabled states (none appear in t
 | Height | 26px (4 + 18 line + 4) | 20px (2 + 16 line + 2) |
 | Text style | `label-md-regular` (14/18, 400) | `label-sm-regular` (12/16, 400) |
 | Padding block | 4px `space-0-25` | 2px `space-0-125` |
-| Padding inline *(guess)* | 8px `space-inset-sm` | 4px `space-inset-xs` |
-| Icon size *(guess)* | 16px `size-200` | 12px `icon-size-100` |
-| Icon–label gap *(guess)* | 4px `space-inline-xs` | 4px `space-inline-xs` |
+| Padding inline | 8px `space-inset-sm` | 4px `space-inset-xs` |
+| Icon size | 16px `size-200` | 12px `icon-size-100` |
+| Icon–label gap | 4px `space-inline-xs` | 4px `space-inline-xs` |
 | Corners | 4px `corner-radius-200` | 4px `corner-radius-200` |
 | Border | 1px `border-width-standard`, inside the box | same |
 
@@ -176,12 +176,13 @@ Columns: Instance · Semantic · Size · Has Icon · AI sparkle · Label. Rows o
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | Padding, gap and icon sizes confirmed as final by PJ. |
 | 0.1.1 | 2026-12-10 | Semantic meanings and Figma prop names confirmed by PJ. |
 | 0.1.0 | 2026-12-10 | First build in React from one screenshot. New internal `.badge-tone` and shared `AiSparkleIcon`. No new tokens. |
 
 ## Before publishing checklist
 
-- [ ] Padding, gap and icon sizes confirmed (guesses).
+- [x] Padding, gap and icon sizes confirmed (PJ, 2026-12-11).
 - [x] Semantic meanings and prop names confirmed (Figma names, 2026-12-10).
 - [ ] Dark mode checked against Figma.
 - [ ] Decide whether badges dim inside disabled rows.
