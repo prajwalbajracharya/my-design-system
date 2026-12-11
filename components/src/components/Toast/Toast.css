@@ -1,0 +1,72 @@
+/* Toast. Tokens only, except the candidate width and shadow below (no width or shadow tokens exist yet).
+   Colours come from the shared feedback tone (src/internal/FeedbackTone).
+   Measured from one 2x screenshot (no Figma file): 480px wide, 64px tall with one line (16 + 32 button + 16),
+   4px accent bar on the start edge, no border, 24px filled icon, text 14/22, close = Button compact icon-only.
+   Candidate component tokens live here as --ds-toast-* until PJ confirms them. */
+
+.ds-toast {
+  --ds-toast-width: 480px;                                  /* measured. [needs input] no size token is this wide */
+  --ds-toast-padding-block: var(--space-inset-lg);          /* 16px (measured) */
+  --ds-toast-padding-start: var(--space-inset-md);          /* 12px after the bar (measured 12-13) */
+  --ds-toast-padding-end: var(--space-inset-md);            /* 12px (measured) */
+  --ds-toast-bar: var(--space-0-25);                        /* 4px accent bar (measured) */
+  --ds-toast-gap: var(--space-inline-sm);                   /* 8px icon–text (measured) */
+  --ds-toast-actions-gap: var(--space-inline-md);           /* 12px text–actions and action–close (guess, measured 12) */
+  --ds-toast-icon-size: var(--icon-size-300);               /* 24px box, 20px glyph (measured) */
+  --ds-toast-radius: var(--corner-radius-200);              /* 4px (guess) */
+  --ds-toast-line: var(--line-height-lead-04);              /* 22px */
+  --ds-toast-row: var(--component-button-height-compact);   /* 32px: text and icon centre on the button row */
+  /* [needs input] no shadow tokens yet (tokens/ALIAS-FEEDBACK.md proposes shadow.sm/md/lg). Measured: a soft shadow
+     about 8px around the toast, slightly lower than higher. Colour = the scrim token (black in both modes),
+     offsets from space tokens. */
+  --ds-toast-shadow:
+    0 var(--space-0-25) var(--space-1) color-mix(in srgb, var(--color-background-overlay) 20%, transparent),
+    0 0 var(--space-0-125) color-mix(in srgb, var(--color-background-overlay) 12%, transparent);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-toast-gap);
+  box-sizing: border-box;
+  width: var(--ds-toast-width);
+  max-width: 100%;
+  padding-block: var(--ds-toast-padding-block);
+  padding-inline: var(--ds-toast-padding-start) var(--ds-toast-padding-end);
+  border-inline-start: var(--ds-toast-bar) solid var(--ds-feedback-accent);
+  border-radius: var(--ds-toast-radius);
+  box-shadow: var(--ds-toast-shadow);
+}
+
+.ds-toast__icon {
+  /* The filled icon's inner mark is cut out in the toast's own fill: white-ish in light (as in Figma), dark in dark
+     mode, where the icon colours are light and a white mark would disappear. */
+  --ds-status-mark: var(--ds-feedback-bg);
+  width: var(--ds-toast-icon-size);
+  height: var(--ds-toast-icon-size);
+  margin-block-start: calc((var(--ds-toast-row) - var(--ds-toast-icon-size)) / 2);
+}
+
+.ds-toast__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: var(--space-0);
+  padding-block: calc((var(--ds-toast-row) - var(--ds-toast-line)) / 2);
+  font: var(--text-style-text-md-font);
+  letter-spacing: var(--text-style-text-md-letter-spacing);
+  color: var(--ds-feedback-text);
+  overflow-wrap: anywhere;
+}
+
+.ds-toast__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ds-toast-actions-gap);
+  margin-inline-start: calc(var(--ds-toast-actions-gap) - var(--ds-toast-gap));
+}
+.ds-toast__action { display: flex; gap: var(--space-inline-sm); }
+
+/* Close: Button tertiary-subtle, icon in the default icon colour on any semantic. */
+
+@media (forced-colors: active) {
+  .ds-toast { border: var(--border-width-standard) solid CanvasText; border-inline-start-width: var(--ds-toast-bar); }
+}

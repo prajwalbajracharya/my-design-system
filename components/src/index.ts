@@ -19,3 +19,7 @@ export { StatusIndicator } from './components/StatusIndicator/StatusIndicator';
 export type { StatusIndicatorProps, StatusSemantic, StatusType, StatusSize } from './components/StatusIndicator/StatusIndicator';
 export { PriorityIndicator } from './components/PriorityIndicator/PriorityIndicator';
 export type { PriorityIndicatorProps, PriorityLevel } from './components/PriorityIndicator/PriorityIndicator';
+export { InlineAlert } from './components/InlineAlert/InlineAlert';
+export type { InlineAlertProps, InlineAlertSemantic, InlineAlertStacked } from './components/InlineAlert/InlineAlert';
+export { Toast } from './components/Toast/Toast';
+export type { ToastProps, ToastSemantic } from './components/Toast/Toast';
