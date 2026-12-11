@@ -4,7 +4,7 @@ import { AiSparkleIcon } from '../../icons/AiSparkleIcon';
 import { CheckCircleIcon } from '../../icons/CheckCircleIcon';
 import { CloseCircleIcon } from '../../icons/CloseCircleIcon';
 import { IconAction } from '../../internal/IconAction/IconAction';
-import { ButtonLoader } from '../../internal/ButtonContent/ButtonContent';
+import { LoadingBubbles } from '../LoadingBubbles/LoadingBubbles';
 import './AiTag.css';
 
 /** Figma property "Type". [needs input: confirm Figma names] */
@@ -78,7 +78,7 @@ export function AiTag({
         {content}
         <span className="ds-ai-tag__divider" aria-hidden="true" />
         <span className="ds-ai-tag__loader">
-          <ButtonLoader size="ultra-compact" color="ai" />
+          <LoadingBubbles decorative size="ultra-compact" color="ai" />
         </span>
         <span className="ds-visually-hidden" role="status">{loadingLabel}</span>
       </span>

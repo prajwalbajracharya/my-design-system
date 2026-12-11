@@ -6,8 +6,8 @@ A Button starts an action in the current view, such as saving, submitting or ope
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (sizes approved by PJ 2026-12-01; Destructive added 2026-12-07; remaining items below) |
-| **Version** | 0.3.0 |
-| **Last updated** | 2026-12-07 |
+| **Version** | 0.4.0 |
+| **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Button (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Button/Button.tsx` · import `{ Button }` from the package |
@@ -36,10 +36,10 @@ Use a Button when a person needs to **do** something: submit a form, confirm a d
 2. **Leading icon** (optional): Icon layout = Start.
 3. **Label**: the action text. Always present; hidden visually in Icon only, where it becomes the accessible name.
 4. **Trailing icon** (optional): Icon layout = End.
-5. **Loader** (Loading state only): three dots, large to small, centred over the hidden content. The large dot travels across the three positions.
+5. **Loader** (Loading state only): the shared **Loading Bubbles** component, centred over the hidden content.
 6. **Focus ring** (Focused state only): 2px ring outside the container with a 2px gap.
 
-Parts 2 to 4 are the internal **Button content** base component (not published). Part 5 is the internal **Button loader**.
+Parts 2 to 4 are the internal **Button content** base component (not published). Part 5 is the public **Loading Bubbles** component (see its own documentation).
 
 ## 03 Properties
 
@@ -82,7 +82,7 @@ Icons are passed as elements (usually an SVG with `stroke`/`fill="currentColor"`
 | Disabled | Disabled colours, `not-allowed` cursor, native `disabled`: not focusable, no events. | Prefer explaining why an action is unavailable over disabling silently. |
 | Loading | Content is hidden but keeps its width; the animated three-dot loader shows; clicks are ignored; `aria-busy="true"` and `aria-disabled="true"`. Stays focusable. | Width is kept so the layout doesn't jump. |
 
-**Loader motion.** The large dot travels across the three positions (each dot cycles large → small → medium), one cycle every `component-button-loader-duration` (`motion-duration-loop`, 1200ms) with `component-button-loader-easing` (`motion-easing-in-out`). The first frame matches the static large-to-small frame. Under `prefers-reduced-motion: reduce` the animation is off and the static frame shows.
+**Loader motion.** The large dot travels across the three positions (each dot cycles large → small → medium), one cycle every `component-loading-bubbles-duration` (`motion-duration-loop`, 1200ms) with `component-loading-bubbles-easing` (`motion-easing-in-out`). The first frame is Phase 1 (large to small). See **Loading Bubbles**. Under `prefers-reduced-motion: reduce` the animation is off and the static frame shows.
 
 **Secondary Prominent** switches its content to the inverse colour on Hover and Pressed, because it fills with the core colour.
 
@@ -101,8 +101,8 @@ Icons are passed as elements (usually an SVG with `stroke`/`fill="currentColor"`
 | Icon (Icon only) | 24px `icon-size-300` | 18px `icon-size-200` | 12px `icon-size-100` |
 | Icon–label gap | 8px `space-inline-sm` | 8px `space-inline-sm` | 4px `space-inline-xs` |
 | Icon only width | 40px (square) | 32px (square) | 28px (square) |
-| Loader dots | 8 / 6 / 4px `dot-size-300/200/100` | 8 / 6 / 4px | 6 / 4 / 4px `dot-size-200/100/100` |
-| Loader gap | 8px `space-inline-sm` | 4px `space-inline-xs` | 4px `space-inline-xs` |
+| Loader (Loading Bubbles size) | Standard: 12 / 8 / 4px, 44px wide | Compact: 9 / 6 / 3px, 33px wide | Ultra Compact: 6 / 4 / 2px, 22px wide |
+| Loader, Icon only *(guess)* | Compact (fits the 40px square) | Ultra Compact | Ultra Compact |
 
 Shared: corner radius `corner-radius-200` (4px), border `border-width-standard` (1px, transparent where the type has no border so all types are the same size), focus ring `border-width-thick` (2px) offset by `component-button-focus-ring-offset` (2px, `space-0-125`).
 
@@ -110,7 +110,7 @@ Button labels are Regular (400), per PJ. They use the `label-*-regular` text sty
 
 ### Component tokens (`component.tokens.json`, all reference existing tokens)
 
-`--component-button-height-{standard|compact|ultra-compact}`, `-padding-inline-*`, `-gap-*`, `-icon-size-*`, `-icon-only-icon-size-*`, `-loader-dot-{1|2|3}-*`, `-loader-gap-*`, `-loader-duration`, `-loader-easing`, `-focus-ring-offset`.
+`--component-button-height-{standard|compact|ultra-compact}`, `-padding-inline-*`, `-gap-*`, `-icon-size-*`, `-icon-only-icon-size-*`, `-focus-ring-offset`. The loader's sizes and motion are `--component-loading-bubbles-*` (Loading Bubbles); the old `-loader-*` button tokens were removed in 0.4.0.
 
 ### Colour tokens (from `Button.css`)
 
@@ -236,6 +236,7 @@ The base content colour **Inverse** maps to the `on-strong` tokens (white on a s
 
 | Version | Date | Change |
 |---|---|---|
+| 0.4.0 | 2026-12-11 | Loader is now the shared **Loading Bubbles** component, at the sizes from its screenshot: dots grow from 8/6/4 to 12/8/4 (Standard), 8/6/4 to 9/6/3 (Compact), 6/4/4 to 6/4/2 (Ultra Compact); dots sit in fixed slots. Icon-only buttons use one size down *(guess)*. `component-button-loader-*` tokens removed. No API change. |
 | 0.3.0 | 2026-12-07 | Added the Destructive button (`destructive` prop): Primary, Secondary, Tertiary in the danger role, all sizes, states and icon layouts. Base content gains a Danger colour and a danger loader. |
 | 0.2.0 | 2026-12-01 | Labels switched to Regular (new `label-*-regular` styles). Loader animated with new `motion-*` tokens. Sizes approved as built. |
 | 0.1.0 | 2026-12-01 | First build in React from screenshots. Component tokens added. Alias CSS now also scopes `data-theme` to any element (for side-by-side previews). |

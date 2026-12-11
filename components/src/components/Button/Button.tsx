@@ -1,10 +1,10 @@
 import type { ComponentPropsWithRef, MouseEvent, ReactNode } from 'react';
 import {
   ButtonContent,
-  ButtonLoader,
   type ButtonSize,
   type IconLayout,
 } from '../../internal/ButtonContent/ButtonContent';
+import { LoadingBubbles } from '../LoadingBubbles/LoadingBubbles';
 import './Button.css';
 
 export type ButtonVariant =
@@ -39,11 +39,18 @@ export interface ButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'chil
 
 const loaderColor = {
   primary: 'inverse',
-  'secondary-prominent': 'prominent',
-  'secondary-subtle': 'subtle',
-  'tertiary-prominent': 'prominent',
-  'tertiary-subtle': 'subtle',
+  'secondary-prominent': 'core',
+  'secondary-subtle': 'neutral',
+  'tertiary-prominent': 'core',
+  'tertiary-subtle': 'neutral',
 } as const;
+
+/**
+ * Loader size: the Loading Bubbles size of the same name. Icon-only buttons are square, so they step one
+ * size down to fit (Standard bubbles are 44px wide, wider than a 40px square). [needs input: confirm]
+ */
+const loaderSize = (size: ButtonSize, layout: IconLayout): ButtonSize =>
+  layout !== 'only' ? size : size === 'standard' ? 'compact' : 'ultra-compact';
 
 /** Destructive has three types only; Prominent and Subtle map to the same one. */
 type DestructiveType = 'primary' | 'secondary' | 'tertiary';
@@ -100,7 +107,7 @@ export function Button({
       {loading && (
         <>
           <span className="ds-button__loader">
-            <ButtonLoader size={size} color={destructive ? (variant === 'primary' ? 'inverse' : 'danger') : loaderColor[variant]} />
+            <LoadingBubbles decorative size={loaderSize(size, layout)} color={destructive ? (variant === 'primary' ? 'inverse' : 'danger') : loaderColor[variant]} />
           </span>
           <span className="ds-visually-hidden">{children}</span>
         </>
