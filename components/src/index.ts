@@ -11,3 +11,12 @@ export { Radio } from './components/Radio/Radio';
 export type { RadioProps } from './components/Radio/Radio';
 export { Toggle } from './components/Toggle/Toggle';
 export type { ToggleProps, ToggleLabelPosition } from './components/Toggle/Toggle';
+export { Dropdown } from './components/Dropdown/Dropdown';
+export type {
+  DropdownProps, DropdownSingleProps, DropdownMultipleProps, DropdownOption, DropdownType, DropdownDensity,
+  DropdownCloseReason, DropdownLabels, DropdownFooterLayout,
+} from './components/Dropdown/Dropdown';
+export { DropdownPanel } from './components/Dropdown/DropdownPanel';
+export type { DropdownPanelProps } from './components/Dropdown/DropdownPanel';
+export { DropdownFooter } from './components/Dropdown/DropdownFooter';
+export type { DropdownFooterProps } from './components/Dropdown/DropdownFooter';

@@ -135,6 +135,10 @@
   --color-chart-categorical-5: var(--color-purple-600);
   --color-chart-categorical-6: var(--color-skyblue-800);
 
+  /* color.shadow */
+  --color-shadow-floating: color-mix(in srgb, var(--color-base-black) 16%, transparent);
+  --color-shadow-scroll: color-mix(in srgb, var(--color-base-black) 12%, transparent);
+
   /* component.color.border */
   --component-color-border-control: var(--color-neutral-500);
   --component-color-border-control-disabled: var(--color-neutral-300);
@@ -146,6 +150,7 @@
   --component-color-border-divider-inverse: var(--color-neutral-500);
   --component-color-border-divider-ai: var(--color-ai-100);
   --component-color-border-stepper-segment-current: var(--color-core-300);
+  --component-color-border-dropdown: var(--color-neutral-300);
 
   /* component.color.background */
   --component-color-background-avatar-group-overflow: var(--color-core-100);
@@ -319,6 +324,10 @@
   --color-chart-categorical-5: var(--color-purple-300);
   --color-chart-categorical-6: var(--color-skyblue-400);
 
+  /* color.shadow */
+  --color-shadow-floating: color-mix(in srgb, var(--color-base-black) 50%, transparent);
+  --color-shadow-scroll: color-mix(in srgb, var(--color-base-black) 40%, transparent);
+
   /* component.color.border */
   --component-color-border-control: var(--color-neutral-400);
   --component-color-border-control-disabled: var(--color-neutral-700);
@@ -330,6 +339,7 @@
   --component-color-border-divider-inverse: var(--color-neutral-500);
   --component-color-border-divider-ai: var(--color-ai-600);
   --component-color-border-stepper-segment-current: var(--color-core-300);
+  --component-color-border-dropdown: var(--color-neutral-700);
 
   /* component.color.background */
   --component-color-background-avatar-group-overflow: var(--color-core-900);
@@ -504,6 +514,10 @@
     --color-chart-categorical-5: var(--color-purple-300);
     --color-chart-categorical-6: var(--color-skyblue-400);
 
+    /* color.shadow */
+    --color-shadow-floating: color-mix(in srgb, var(--color-base-black) 50%, transparent);
+    --color-shadow-scroll: color-mix(in srgb, var(--color-base-black) 40%, transparent);
+
     /* component.color.border */
     --component-color-border-control: var(--color-neutral-400);
     --component-color-border-control-disabled: var(--color-neutral-700);
@@ -515,6 +529,7 @@
     --component-color-border-divider-inverse: var(--color-neutral-500);
     --component-color-border-divider-ai: var(--color-ai-600);
     --component-color-border-stepper-segment-current: var(--color-core-300);
+    --component-color-border-dropdown: var(--color-neutral-700);
 
     /* component.color.background */
     --component-color-background-avatar-group-overflow: var(--color-core-900);

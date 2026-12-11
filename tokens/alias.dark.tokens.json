@@ -547,6 +547,45 @@
         "$value": "{color.skyblue.400}",
         "$description": "Sky blue."
       }
+    },
+    "shadow": {
+      "$type": "color",
+      "floating": {
+        "$value": "{color.base.black}",
+        "$extensions": {
+          "mix": {
+            "color": "{color.base.black}",
+            "alpha": 0.5,
+            "resolved": "#00000080"
+          },
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": 0.5,
+              "space": "srgb"
+            }
+          }
+        },
+        "$description": "Shadow colour for floating surfaces (dropdowns, menus, popovers). Geometry: component.elevation.floating-*. Guess [needs input]."
+      },
+      "scroll": {
+        "$value": "{color.base.black}",
+        "$extensions": {
+          "mix": {
+            "color": "{color.base.black}",
+            "alpha": 0.4,
+            "resolved": "#00000066"
+          },
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": 0.4,
+              "space": "srgb"
+            }
+          }
+        },
+        "$description": "Edge shadow on a pinned region when content scrolls under it (dropdown footer Overflow=Yes). Geometry: component.elevation.scroll-*."
+      }
     }
   },
   "component": {
@@ -596,6 +635,10 @@
         },
         "stepper-segment-current": {
           "$value": "{color.core.300}"
+        },
+        "dropdown": {
+          "$value": "{color.neutral.700}",
+          "$description": "1px inside border of the dropdown panel. Same step as border.neutral.subtle [needs input: exact Figma value]."
         }
       },
       "background": {

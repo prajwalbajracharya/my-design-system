@@ -370,4 +370,31 @@
   --component-toggle-duration: var(--motion-duration-moderate);
   --component-toggle-easing: var(--motion-easing-standard);
 
+  /* component/elevation */
+  --component-elevation-floating-offset-y: var(--space-0-25);
+  --component-elevation-floating-blur: var(--space-1-5);
+  --component-elevation-scroll-offset-y: var(--space-0-125);
+  --component-elevation-scroll-blur: var(--space-0-5);
+
+  /* component/dropdown */
+  --component-dropdown-min-width: 160px;
+  --component-dropdown-max-width: 320px;
+  --component-dropdown-max-height: 400px;
+  --component-dropdown-corner-radius: var(--corner-radius-400);
+  --component-dropdown-border-width: var(--border-width-standard);
+  --component-dropdown-search-padding-block: var(--space-0-75);
+  --component-dropdown-search-padding-inline: var(--space-1);
+  --component-dropdown-list-padding-block: var(--space-0-5);
+  --component-dropdown-item-height: var(--size-700);
+  --component-dropdown-item-height-standard: var(--size-800);
+  --component-dropdown-item-padding-block: var(--space-0-5);
+  --component-dropdown-item-padding-inline: var(--space-1);
+  --component-dropdown-item-gap: var(--space-1);
+  --component-dropdown-item-control-gap: var(--space-inline-sm);
+  --component-dropdown-empty-padding-block: var(--space-1-5);
+  --component-dropdown-footer-min-width: 284px;
+  --component-dropdown-footer-padding-block: var(--space-0-75);
+  --component-dropdown-footer-padding-inline: var(--space-1);
+  --component-dropdown-footer-gap: var(--space-0-5);
+
 }
