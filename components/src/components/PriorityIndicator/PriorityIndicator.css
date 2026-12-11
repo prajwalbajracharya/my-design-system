@@ -16,7 +16,7 @@
   vertical-align: middle;
 }
 .ds-priority--high   { --ds-priority-color: var(--color-icon-critical); }               /* #D8356A (matches) */
-.ds-priority--medium { --ds-priority-color: var(--color-background-pending-default); }  /* #E17017 (matches; same note as Status Warning) */
+.ds-priority--medium { --ds-priority-color: var(--color-icon-pending); }               /* #C15500, same choice as Status Warning */
 .ds-priority--low    { --ds-priority-color: var(--color-icon-core); }                   /* #0058DB (matches) */
 
 .ds-priority__icon {

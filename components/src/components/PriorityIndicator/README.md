@@ -6,13 +6,13 @@ A Priority Indicator shows how urgent a task, ticket or request is, as a coloure
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
-| **Last updated** | 2026-12-10 |
+| **Version** | 0.1.1 |
+| **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Priority Indicator (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/PriorityIndicator/PriorityIndicator.tsx` · import `{ PriorityIndicator }` from the package |
 
-> **Where the sizes came from.** One 2x screenshot (High, Medium, Low), no Figma file. Text (14px), chevron glyphs (9px wide) and the 4px gap were measured; colours match existing tokens exactly. Icon box size is a guess. Candidate component tokens sit in `PriorityIndicator.css` as `--ds-priority-*`.
+> **Where the sizes came from.** One 2x screenshot (High, Medium, Low), no Figma file. Text (14px), chevron glyphs (9px wide) and the 4px gap were measured; High and Low match existing tokens exactly; Medium is one step darker for contrast. Icon box size is a guess. Candidate component tokens sit in `PriorityIndicator.css` as `--ds-priority-*`.
 
 ## 01 Purpose / when to use
 
@@ -56,7 +56,7 @@ Static: no hover, focus or disabled states. To let people change priority, put i
 | Gap | 4px | `space-inline-xs` |
 | Text style | 14/18, 400 | `label-md-regular` |
 | High | `color-icon-critical` | #D8356A |
-| Medium | `color-background-pending-default` | #E17017 (same question as Status Indicator Warning) |
+| Medium | `color-icon-pending` | #C15500 (one step darker than the screenshot, same decision as Status Warning) |
 | Low | `color-icon-core` | #0058DB |
 
 ## 06 Mobile & touch
@@ -89,7 +89,7 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 - **Role**: plain text; the chevron is `aria-hidden`. Screen readers read "High".
 - **Not colour alone**: the word and the chevron's direction and count both carry priority.
-- **Contrast** (light, on white): High 4.5:1, Medium 3.2:1, Low 6.1:1 (graphics need 3:1). Dark: 4.4:1 or more.
+- **Contrast** (light, on white): High 4.5:1, Medium 4.6:1, Low 6.1:1 (graphics need 3:1). Dark: 4.4:1 or more.
 - If the word alone is ambiguous in a table, label the column "Priority".
 
 ## 09 Content & localization
@@ -106,11 +106,12 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 | Version | Date | Change |
 |---|---|---|
+| 0.1.1 | 2026-12-11 | Medium uses `color-icon-pending` (contrast). |
 | 0.1.0 | 2026-12-10 | First build in React from one screenshot. New chevron icons. No new tokens. |
 
 ## Before publishing checklist
 
 - [ ] Icon size confirmed (guess).
-- [ ] Medium colour token decided (shared with Status Warning).
+- [x] Medium colour decided (2026-12-11): `color-icon-pending`.
 - [ ] Extra levels decided.
 - [ ] Owner and Figma link filled in.

@@ -6,13 +6,13 @@ An AI Tag shows a tag that AI proposed, on the AI gradient. It comes in three ty
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
-| **Last updated** | 2026-12-10 |
+| **Version** | 0.1.1 |
+| **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / AI Tag (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/AiTag/AiTag.tsx` · import `{ AiTag }` from the package |
 
-> **Where the sizes came from.** One 2x screenshot (Suggested, Choice, Loading), no Figma file. Height (24px), gradient, divider and loader colours match existing tokens exactly (`color-gradient-ai-background-subtle-*`, `component-color-border-divider-ai`, `component-color-background-loading-bubble-ai`). Padding, gaps and icon sizes are mapped to the nearest token, marked *(guess)* where unclear. No hover/pressed/focus states were in the set: those are guesses. Candidate component tokens sit in `AiTag.css` as `--ds-ai-tag-*`.
+> **Where the sizes came from.** One 2x screenshot (Suggested, Choice, Loading), no Figma file. Height (24px), gradient, divider and loader colours match existing tokens exactly (`color-gradient-ai-background-subtle-*`, `component-color-border-divider-ai`, `component-color-background-loading-bubble-ai`). Padding, gaps and icon sizes are mapped to the nearest token, marked *(guess)* where unclear. No hover/pressed/focus states were in the set; PJ decided (2026-12-11) they work like the Input Chip's X and apply only to the check and cross buttons. Candidate component tokens sit in `AiTag.css` as `--ds-ai-tag-*`.
 >
 > **Naming.** [needs input: confirm the component name "AI Tag" and the Type names Suggested / Choice / Loading, taken from the screenshot's column headers.]
 
@@ -44,7 +44,6 @@ An AI Tag shows a tag that AI proposed, on the AI gradient. It comes in three ty
 | Type | `type` | `suggested`, `choice`, `loading` | `suggested` |
 | Label | `children` | text (required) | — |
 | — | `icon` | icon node, `null` for none | tag icon |
-| — | `onClick` | Suggested only: whole tag becomes a button | — |
 | — | `onAccept`, `onDismiss` | Choice only | — |
 | — | `acceptLabel`, `dismissLabel` | accessible names | "Accept {label}", "Dismiss {label}" |
 | — | `loadingLabel` | Loading only: announced text | "Generating suggestion" |
@@ -52,15 +51,16 @@ An AI Tag shows a tag that AI proposed, on the AI gradient. It comes in three ty
 ```tsx
 import { AiTag } from '@my-ds/components';
 
-<AiTag onClick={() => apply('Marketing')}>Marketing</AiTag>
+<AiTag>Marketing</AiTag>
 <AiTag type="choice" onAccept={() => accept(id)} onDismiss={() => reject(id)}>Q3 report</AiTag>
 <AiTag type="loading">Finding tags</AiTag>
 ```
 
 ## 04 Behavior & states
 
-- **Suggested**: static by default. With `onClick` the whole tag is a button (e.g. "apply this suggestion"): hover/pressed add `color-background-neutral-transparent-hover/-pressed` over the gradient, focus adds a 2px `color-border-focus` ring *(guesses, not in Figma)*.
-- **Choice**: accept and dismiss are separate buttons. Hover/pressed show a 20px translucent neutral circle; focus shows a 2px ring around the circle *(guesses, same pattern as Input Chip's X)*. After the person chooses, the app replaces the AI Tag (accepted → Tag; dismissed → removed) and moves focus to the next suggestion.
+- **The tag itself never changes** on hover, press or focus, in any type (PJ, 2026-12-11).
+- **Suggested**: static.
+- **Choice**: accept and dismiss are separate buttons, with the same states as the Input Chip's X: hover = `color-background-neutral-subtle-hover` circle, pressed = `color-background-neutral-subtle-pressed` circle, focus = 2px `color-border-focus` ring around the circle. Only the button under the pointer or with focus changes. After the person chooses, the app replaces the AI Tag (accepted → Tag; dismissed → removed) and moves focus to the next suggestion.
 - **Loading**: the dots run one cycle per `motion-duration-loop`; under reduced motion they stay still. The tag is `aria-busy` and announces `loadingLabel` once.
 - Long labels truncate with an ellipsis.
 
@@ -84,7 +84,6 @@ import { AiTag } from '@my-ds/components';
 ## 06 Mobile & touch
 
 - Choice buttons are 20px with a 24px hit area (WCAG 2.5.8). They sit 4px apart, so their 24px areas touch; [needs input: larger touch size on mobile, e.g. a 32px tag with 24px buttons?]
-- With `onClick`, the whole 24px Suggested tag is the target.
 
 ## 07 Usage
 
@@ -111,11 +110,11 @@ Family page: **Tags & Chips** [needs input: confirm family name].
 
 Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / AI Tag / Component set). Columns: Instance · Type · Has icon · Label · Trailing.
 
-**Supporting components** · `.icon-action` (20px, transparent fills) and the shared three-dot loader (new `ai` colour). Not published.
+**Supporting components** · `.icon-action` (20px, solid fills, same states as the Input Chip X) and the shared three-dot loader (new `ai` colour). Not published.
 
 ## 08 Accessibility
 
-- **Roles**: text; Choice has two `<button>`s ("Accept {label}", "Dismiss {label}"); Suggested with `onClick` is one `<button>` named by its label.
+- **Roles**: text; Choice has two `<button>`s ("Accept {label}", "Dismiss {label}"). The tag itself is not focusable.
 - **Keyboard**: Tab to each button; Enter/Space activates.
 - **Loading**: `aria-busy="true"` plus a visually hidden `role="status"` text, so screen readers hear "Generating suggestion".
 - **AI disclosure**: the sparkle is decorative. If "suggested by AI" matters, say it in the surrounding heading ("Suggested tags") so screen-reader users get it too.
@@ -138,12 +137,13 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 | Version | Date | Change |
 |---|---|---|
+| 0.1.1 | 2026-12-11 | Hover, pressed and focus only on the check and cross buttons, same as the Input Chip X (solid fills). Removed the clickable Suggested option. |
 | 0.1.0 | 2026-12-10 | First build in React from one screenshot. Shared loader gains an `ai` colour; new `CheckCircleIcon`, `CloseCircleIcon`. No new tokens. |
 
 ## Before publishing checklist
 
 - [ ] Name and Type names confirmed.
-- [ ] Interactive states (hover, pressed, focus) designed in Figma.
+- [ ] Button states added to the Figma set (decided 2026-12-11: same as the Input Chip X, buttons only).
 - [ ] Touch size on mobile decided.
 - [ ] Dark mode checked against Figma.
 - [ ] Owner and Figma link filled in.

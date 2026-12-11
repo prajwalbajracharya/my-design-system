@@ -52,31 +52,11 @@
 .ds-ai-tag--choice { --ds-ai-tag-padding-end: var(--space-inset-2xs); }  /* 2px + 2px inside the 20px button = 4px to the circle edge (guess) */
 .ds-ai-tag__actions { display: inline-flex; gap: var(--space-inline-xs); }
 .ds-ai-tag__action { --ds-icon-action-color: var(--color-icon-subtle); }
+/* Hover, pressed and focus live on these buttons only, same as the Input Chip X: solid neutral circle, 2px focus ring.
+   The tag itself has no hover or focus state (PJ, 2026-12-11). */
 
 /* Loading: the shared three-dot loader in AI colours (ultra-compact dots 6/4/4px). */
 .ds-ai-tag__loader { display: inline-flex; align-items: center; }
-
-/* Suggested with onClick: the whole tag is a button. Hover/pressed/focus are not in the Figma set (guesses). */
-.ds-ai-tag--interactive { cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
-.ds-ai-tag--interactive::before {
-  content: '';
-  position: absolute;
-  inset: var(--space-0);
-  border-radius: inherit;
-  background: var(--color-background-transparent);
-}
-.ds-ai-tag--interactive:hover::before,
-.ds-ai-tag--interactive[data-force-state='hover']::before { background: var(--color-background-neutral-transparent-hover); }
-.ds-ai-tag--interactive:active::before,
-.ds-ai-tag--interactive[data-force-state='pressed']::before { background: var(--color-background-neutral-transparent-pressed); }
-.ds-ai-tag--interactive:focus { outline: none; }
-.ds-ai-tag--interactive:focus-visible,
-.ds-ai-tag--interactive[data-force-state='focused'] {
-  outline: var(--border-width-thick) solid var(--color-border-focus);
-  outline-offset: var(--border-width-standard);
-}
-/* Keep content above the hover tint. */
-.ds-ai-tag--interactive > * { position: relative; }
 
 @media (forced-colors: active) {
   .ds-ai-tag { border: var(--border-width-standard) solid CanvasText; }

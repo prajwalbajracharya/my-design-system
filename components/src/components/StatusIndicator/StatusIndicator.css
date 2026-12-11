@@ -4,7 +4,7 @@
    Candidate component tokens live here as --ds-status-* until PJ confirms them. */
 
 .ds-status {
-  --ds-status-color: var(--color-icon-disabled);
+  --ds-status-color: var(--color-icon-subtle);
   --ds-status-gap: var(--space-inline-xs);     /* 4px (guess, measured 4-5) */
   --ds-status-icon-size: var(--icon-size-200); /* 18px (glyph measured 15px) */
   --ds-status-dot-box: var(--size-100);        /* 8px slot, so the dot lines up with icons of other rows (guess) */
@@ -34,10 +34,10 @@
 
 /* Semantic colours (shape only; the label stays text-default). */
 .ds-status--success     { --ds-status-color: var(--color-icon-success); }
-.ds-status--warning     { --ds-status-color: var(--color-background-pending-default); } /* #E17017 = pending-400: the only token with the screenshot's orange [needs input] */
+.ds-status--warning     { --ds-status-color: var(--color-icon-pending); }  /* #C15500, one step darker than the screenshot's #E17017 so it passes 3:1 on white and on the grey pill (PJ asked for the best call, 2026-12-11) */
 .ds-status--danger      { --ds-status-color: var(--color-icon-danger); }
 .ds-status--in-progress { --ds-status-color: var(--color-icon-core); }
-.ds-status--neutral     { --ds-status-color: var(--color-icon-disabled); } /* #A3A3A3 = neutral-400, matches the screenshot [needs input: icon-subtle has better contrast] */
+.ds-status--neutral     { --ds-status-color: var(--color-icon-subtle); }   /* #7C7B7C, darker than the screenshot's #A3A3A3 (which failed 3:1); also not a 'disabled' token any more */
 
 .ds-status__dot {
   display: inline-grid;

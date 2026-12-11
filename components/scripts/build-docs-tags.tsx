@@ -94,11 +94,11 @@ const none = <p className="panel__sub">None.</p>;
 function IconActionBase({ md = false }: { md?: boolean }) {
   return (
     <>
-      <p className="panel__sub">.icon-action ({md ? '20px, transparent fills' : '16px, solid fills'}): round icon-only button.</p>
+      <p className="panel__sub">.icon-action ({md ? '20px' : '16px'}, solid fills): round icon-only button. Hover, pressed and focus live here only.</p>
       <div className="set" style={{ gridTemplateColumns: 'repeat(4, max-content)' }}>
         {CHIP_STATES.map((s) => (
           <span key={s} className="base-cell">
-            <IconAction label="Remove" size={md ? 'md' : 'sm'} surface={md ? 'transparent' : 'solid'} data-force-state={force(s)}
+            <IconAction label="Remove" size={md ? 'md' : 'sm'} surface="solid" data-force-state={force(s)}
               icon={md ? <CheckCircleIcon /> : <CloseIcon />} />
             <span>{cap(s)}</span>
           </span>
@@ -180,10 +180,12 @@ const body = renderToStaticMarkup(
       <Table head={['State', 'Has icon', 'Label', 'Remove (X)']} rows={CHIP_STATES.map((s) => [chip(s), cap(s), 'Yes', 'Label', s === 'enabled' ? 'Visible' : `Visible · ${cap(s)}`])} />
 
       <h3>AI Tag</h3>
-      <p className="summary">3 instances · Type × 3 · default: Suggested</p>
+      <p className="summary">3 instances · Type × 3 · default: Suggested · button states shown on Choice (the tag itself has none)</p>
       <Table head={['Type', 'Has icon', 'Label', 'Trailing']} rows={[
         [ai('suggested'), 'Suggested', 'Yes', 'Label', 'AI sparkle'],
         [ai('choice'), 'Choice', 'Yes', 'Label', 'Divider · Accept (check) · Dismiss (X)'],
+        ...(['hover', 'pressed', 'focused'] as const).map((st) => [
+          <AiTag type="choice" data-force-state={st} onAccept={noop} onDismiss={noop}>Label</AiTag>, `Choice · buttons ${cap(st)}`, 'Yes', 'Label', `${cap(st)} on check and cross (tag unchanged)`]),
         [ai('loading'), 'Loading', 'Yes', 'Label', 'Divider · Loader (3 dots, animated)'],
       ]} />
 
@@ -205,10 +207,10 @@ const body = renderToStaticMarkup(
       ]} />
 
       <h3>Supporting component · .icon-action</h3>
-      <p className="note">Internal round icon-only button used by Input Chip (16px, solid fills) and AI Tag Choice (20px, transparent fills). Not published.</p>
+      <p className="note">Internal round icon-only button used by Input Chip (16px) and AI Tag Choice (20px), both with solid fills. The only part of either component that reacts to hover, press and focus. Not published.</p>
       <Table head={['Size', 'Surface', 'State']} rows={(['sm', 'md'] as const).flatMap((z) => CHIP_STATES.map((s) => [
-        <IconAction label="x" size={z} surface={z === 'md' ? 'transparent' : 'solid'} data-force-state={force(s)} icon={z === 'md' ? <CloseCircleIcon /> : <CloseIcon />} />,
-        z === 'sm' ? '16px' : '20px', z === 'md' ? 'Transparent' : 'Solid', cap(s)]))} />
+        <IconAction label="x" size={z} surface="solid" data-force-state={force(s)} icon={z === 'md' ? <CloseCircleIcon /> : <CloseIcon />} />,
+        z === 'sm' ? '16px' : '20px', 'Solid', cap(s)]))} />
 
       <h3>In context</h3>
       {both(

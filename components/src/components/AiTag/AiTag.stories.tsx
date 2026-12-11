@@ -23,17 +23,15 @@ export const Suggested: Story = {
   },
 };
 
-export const SuggestedClickable: Story = {
-  args: { onClick: fn(), children: 'Marketing' },
-  play: async ({ canvas, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Marketing' }));
-    await expect(args.onClick).toHaveBeenCalledTimes(1);
-  },
-};
-
+/** Only the check and cross buttons react to hover, press and focus; the tag itself never does. */
 export const Choice: Story = {
   args: { type: 'choice', onAccept: fn(), onDismiss: fn() },
-  play: async ({ canvas, args }) => {
+  play: async ({ canvas, args, canvasElement }) => {
+    const tag = canvasElement.querySelector('.ds-ai-tag') as HTMLElement;
+    const before = getComputedStyle(tag).backgroundImage;
+    await userEvent.hover(tag);
+    await expect(getComputedStyle(tag).backgroundImage).toBe(before);
+    await expect(getComputedStyle(tag).outlineStyle).toBe('none');
     await userEvent.click(canvas.getByRole('button', { name: 'Accept Label' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Dismiss Label' }));
     await expect(args.onAccept).toHaveBeenCalledTimes(1);

@@ -10,15 +10,13 @@ import './AiTag.css';
 /** Figma property "Type". [needs input: confirm Figma names] */
 export type AiTagType = 'suggested' | 'choice' | 'loading';
 
-export interface AiTagProps extends Omit<ComponentPropsWithRef<'span'>, 'children' | 'onClick'> {
+export interface AiTagProps extends Omit<ComponentPropsWithRef<'span'>, 'children'> {
   /** The suggested value (a keyword, category or field value proposed by AI). */
   children: ReactNode;
   /** Figma "Type". Default `suggested`. */
   type?: AiTagType;
   /** Leading icon. Defaults to the tag icon (as in Figma); pass `null` for none. Decorative. */
   icon?: ReactNode;
-  /** Suggested only: makes the whole tag a button (e.g. apply the suggestion). Omit for a static tag. */
-  onClick?: () => void;
   /** Choice only: the person accepts the suggestion (check button). */
   onAccept?: () => void;
   /** Choice only: the person rejects the suggestion (X button). */
@@ -33,13 +31,13 @@ export interface AiTagProps extends Omit<ComponentPropsWithRef<'span'>, 'childre
 
 /**
  * AI Tag: a tag proposed by AI, on the AI gradient.
+ * The tag itself never changes on hover or focus: only the check and cross buttons (Choice) are interactive.
  * Suggested = AI proposes it (trailing sparkle). Choice = the person accepts or dismisses it. Loading = AI is still working.
  */
 export function AiTag({
   children,
   type = 'suggested',
   icon,
-  onClick,
   onAccept,
   onDismiss,
   acceptLabel,
@@ -65,9 +63,9 @@ export function AiTag({
         {content}
         <span className="ds-ai-tag__divider" aria-hidden="true" />
         <span className="ds-ai-tag__actions">
-          <IconAction size="md" surface="transparent" className="ds-ai-tag__action" icon={<CheckCircleIcon />}
+          <IconAction size="md" surface="solid" className="ds-ai-tag__action" icon={<CheckCircleIcon />}
             label={acceptLabel ?? (text ? `Accept ${text}` : 'Accept')} onClick={onAccept} />
-          <IconAction size="md" surface="transparent" className="ds-ai-tag__action" icon={<CloseCircleIcon />}
+          <IconAction size="md" surface="solid" className="ds-ai-tag__action" icon={<CloseCircleIcon />}
             label={dismissLabel ?? (text ? `Dismiss ${text}` : 'Dismiss')} onClick={onDismiss} />
         </span>
       </span>
@@ -88,14 +86,6 @@ export function AiTag({
   }
 
   const sparkle = <span className="ds-ai-tag__icon ds-ai-tag__sparkle" aria-hidden="true"><AiSparkleIcon /></span>;
-  if (onClick) {
-    return (
-      <button type="button" {...(rest as ComponentPropsWithRef<'button'>)} className={`${cls} ds-ai-tag--interactive`} onClick={onClick}>
-        {content}
-        {sparkle}
-      </button>
-    );
-  }
   return (
     <span {...rest} className={cls}>
       {content}

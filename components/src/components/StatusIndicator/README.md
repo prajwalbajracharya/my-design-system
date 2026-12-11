@@ -6,13 +6,13 @@ A Status Indicator shows the state of an item (a job, a service, an order) as a 
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
-| **Last updated** | 2026-12-10 |
+| **Version** | 0.1.1 |
+| **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Status Indicator (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/StatusIndicator/StatusIndicator.tsx` · import `{ StatusIndicator }` from the package |
 
-> **Where the sizes came from.** One 2x screenshot of the full set (Type × Size/background × Semantic), no Figma file. Text sizes, dot (6px), icon glyphs (15px and 10px) and the compact pill (16px tall) were measured. All five colours match existing tokens exactly, but two come from tokens named for other uses (see 05). Gaps are mapped to the nearest token *(guess)*. Candidate component tokens sit in `StatusIndicator.css` as `--ds-status-*`.
+> **Where the sizes came from.** One 2x screenshot of the full set (Type × Size/background × Semantic), no Figma file. Text sizes, dot (6px), icon glyphs (15px and 10px) and the compact pill (16px tall) were measured. Three colours match the screenshot exactly; Warning and Neutral were darkened one step for contrast (see 05). Gaps are mapped to the nearest token *(guess)*. Candidate component tokens sit in `StatusIndicator.css` as `--ds-status-*`.
 
 ## 01 Purpose / when to use
 
@@ -77,15 +77,15 @@ Static: no hover, focus or disabled states. It never takes focus. When the statu
 
 **Colour** (dot and icon only; the label stays `color-text-default`; icon marks use `color-icon-on-strong`):
 
-| Semantic | Token | Light value |
-|---|---|---|
-| Success | `color-icon-success` | #158839 |
-| Warning | `color-background-pending-default` | #E17017 |
-| Danger | `color-icon-danger` | #DF382E |
-| In Progress | `color-icon-core` | #0058DB |
-| Neutral | `color-icon-disabled` | #A3A3A3 |
+| Semantic | Token | Light | Dark |
+|---|---|---|---|
+| Success | `color-icon-success` | #158839 | #7CBE83 |
+| Warning | `color-icon-pending` | #C15500 | #FA8E39 |
+| Danger | `color-icon-danger` | #DF382E | #FA898B |
+| In Progress | `color-icon-core` | #0058DB | #89B9FF |
+| Neutral | `color-icon-subtle` | #7C7B7C | #A3A3A3 |
 
-[needs input: Warning uses a *background* token and Neutral uses the *disabled* icon token because they are the only tokens with the screenshot's colours. Options: keep as is, add `color.icon.warning` / `color.icon.neutral` alias tokens with these values, or switch to `color-icon-pending` (#C15500) and `color-icon-subtle` (#7C7B7C), which also pass contrast (see 08).]
+**Decision (2026-12-11, PJ asked for the best call):** the screenshot's Warning orange (#E17017) and Neutral grey (#A3A3A3) only existed under tokens meant for other things (a pending *background* and the *disabled* icon), and both were too faint for graphics on the grey pill (2.9:1 and 2.3:1; 3:1 is needed). Warning now uses `color-icon-pending` and Neutral `color-icon-subtle`: real icon tokens, one step darker, same hue, and every semantic now passes 3:1 on white and on the pill. No new tokens. Figma should be updated to match.
 
 ## 06 Mobile & touch
 
@@ -120,7 +120,7 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 - **Role**: plain text; dot and icon are `aria-hidden`. The label carries the meaning (WCAG 1.4.1).
 - **Shape**: the Icon type gives each semantic its own shape, so status doesn't depend on colour.
-- **Contrast (light, on white)**: label 14.6:1. Graphics: Success 4.6:1, Danger 4.4:1, In Progress 6.1:1 pass 3:1; **Warning 3.2:1 passes on white but 2.9:1 on the Compact grey pill; Neutral 2.5:1 fails** (2.3:1 on the pill). Because the label always carries the status, this is not a WCAG failure for the text, but the graphics fall short of 1.4.11 if they are meant to be read on their own. [needs input: see the colour question in 05.] Dark mode: all 4.4:1 or more except Neutral (3.4:1).
+- **Contrast (graphics, need 3:1)**: light on white: Success 4.6, Warning 4.6, Danger 4.4, In Progress 6.1, Neutral 4.2; on the Compact grey pill all stay at 3.8:1 or more. Dark: 5.6:1 or more on the surface, 3.8:1 or more on the pill. Label 14.6:1.
 - **Live updates**: announce changes from a polite live region around the row or panel, not on the indicator.
 - **Forced colours**: dot and icon switch to CanvasText.
 
@@ -140,11 +140,13 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 | Version | Date | Change |
 |---|---|---|
+| 0.1.1 | 2026-12-11 | Warning uses `color-icon-pending`, Neutral uses `color-icon-subtle` (contrast). |
 | 0.1.0 | 2026-12-10 | First build in React from one screenshot. New status glyphs in `StatusIcons.tsx`. No new tokens. |
 
 ## Before publishing checklist
 
-- [ ] Warning and Neutral colour tokens decided (05, 08).
+- [x] Warning and Neutral colours decided (2026-12-11).
+- [ ] Figma updated to the darker Warning and Neutral.
 - [ ] Gaps confirmed (guess).
 - [ ] Decide whether has bg is allowed at Standard size.
 - [ ] Dark mode checked against Figma.
