@@ -181,6 +181,11 @@ control-selected-hover    core.600
 control-selected-pressed  core.700
 control-selected-disabled mix(core.500,0.3)
 control-disabled          neutral.300 | neutral.800
+control-halo-selected-hover   mix(core.500,0.12) | mix(core.300,0.16)
+control-halo-selected-pressed mix(core.500,0.32) | mix(core.300,0.32)
+radio-dot-focus           core.900 | core.200
+toggle-thumb              base/white
+toggle-thumb-disabled     base/white | neutral.400
 loading-bubble-ai         ai.400
 loading-bubble-neutral    neutral-tint.500 | neutral-tint.300
 loading-bubble-core       core.500 | core.300
@@ -215,6 +220,9 @@ DESC = {
  "color.chart.categorical-1": "Blue.", "color.chart.categorical-2": "Green.",
  "color.chart.categorical-3": "Rose. Replaces the deprecated maroon palette.",
  "color.chart.categorical-4": "Orange.", "color.chart.categorical-5": "Purple.", "color.chart.categorical-6": "Sky blue.",
+ "component.color.background.control-halo-selected-hover": "Soft halo behind a selected checkbox or radio on hover. Unselected uses background.neutral.subtle-hover.",
+ "component.color.background.control-halo-selected-pressed": "Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed.",
+ "component.color.background.radio-dot-focus": "Radio dot when the selected radio has keyboard focus (the ring is border.control-selected-pressed).",
  "component.color.background.toast-stack-overlay": "Surface at 50%. Dark mode follows surface, as in the original.",
 }
 

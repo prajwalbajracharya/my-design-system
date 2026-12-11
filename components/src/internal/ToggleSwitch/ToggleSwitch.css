@@ -1,0 +1,81 @@
+/* ToggleSwitch (internal). Tokens only. Measured from PJ's 2x screenshot of the hidden toggle set:
+   36×20 track, 16px thumb inset 2px, no halo, 2px focus ring with ~1px gap. Focused uses the Hover fill. */
+
+.ds-toggle-switch {
+  --_track: var(--component-color-background-toggle-off);
+  --_thumb: var(--component-color-background-toggle-thumb);
+  --_travel: calc(var(--component-toggle-track-width) - var(--component-toggle-thumb-size) - 2 * var(--component-toggle-thumb-inset));
+
+  width: var(--component-toggle-track-width);
+  height: var(--component-toggle-track-height);
+}
+
+.ds-toggle-switch__track {
+  position: relative;
+  width: var(--component-toggle-track-width);
+  height: var(--component-toggle-track-height);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--_track);
+  pointer-events: none;
+}
+.ds-toggle-switch__thumb {
+  position: absolute;
+  inset-block-start: var(--component-toggle-thumb-inset);
+  inset-inline-start: var(--component-toggle-thumb-inset);
+  width: var(--component-toggle-thumb-size);
+  height: var(--component-toggle-thumb-size);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--_thumb);
+  transition: inset-inline-start var(--component-toggle-duration) var(--component-toggle-easing);
+}
+.ds-toggle-switch:has(> input:checked) .ds-toggle-switch__thumb {
+  inset-inline-start: calc(var(--component-toggle-thumb-inset) + var(--_travel));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-toggle-switch__thumb { transition: none; }
+}
+
+/* ---------- On ---------- */
+.ds-toggle-switch:has(> input:checked) { --_track: var(--component-color-background-control-selected); }
+
+/* ---------- Focused: ring + Hover fill ---------- */
+.ds-toggle-switch:is(:has(> input:focus-visible), [data-force-state='focused']) .ds-toggle-switch__track {
+  outline: var(--component-selection-control-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--component-selection-control-focus-ring-offset);
+}
+.ds-toggle-switch:is(:has(> input:focus-visible), [data-force-state='focused']) { --_track: var(--component-color-background-toggle-off-hover); }
+.ds-toggle-switch:has(> input:checked):is(:has(> input:focus-visible), [data-force-state='focused']) { --_track: var(--component-color-background-control-selected-hover); }
+
+/* ---------- Hover ---------- */
+.ds-toggle-switch:is(:hover, label:hover > *, [data-force-state='hover']):not(:has(> input:disabled)) {
+  --_track: var(--component-color-background-toggle-off-hover);
+}
+.ds-toggle-switch:has(> input:checked):is(:hover, label:hover > *, [data-force-state='hover']):not(:has(> input:disabled)) {
+  --_track: var(--component-color-background-control-selected-hover);
+}
+
+/* ---------- Pressed ---------- */
+.ds-toggle-switch:is(:active, label:active > *, [data-force-state='pressed']):not(:has(> input:disabled)) {
+  --_track: var(--component-color-background-toggle-off-pressed);
+}
+.ds-toggle-switch:has(> input:checked):is(:active, label:active > *, [data-force-state='pressed']):not(:has(> input:disabled)) {
+  --_track: var(--component-color-background-control-selected-pressed);
+}
+
+/* ---------- Disabled ---------- */
+.ds-toggle-switch:has(> input:disabled) {
+  --_track: var(--color-background-disabled);
+  --_thumb: var(--component-color-background-toggle-thumb-disabled);
+}
+.ds-toggle-switch:has(> input:checked):has(> input:disabled) {
+  --_track: var(--component-color-background-control-selected-disabled);
+}
+
+@media (forced-colors: active) {
+  .ds-toggle-switch__track { border: var(--border-width-standard) solid ButtonText; background: Canvas; }
+  .ds-toggle-switch__thumb { background: ButtonText; }
+  .ds-toggle-switch:has(> input:checked) .ds-toggle-switch__track { background: Highlight; border-color: Highlight; }
+  .ds-toggle-switch:has(> input:checked) .ds-toggle-switch__thumb { background: HighlightText; }
+  .ds-toggle-switch:has(> input:disabled) .ds-toggle-switch__track { border-color: GrayText; }
+  .ds-toggle-switch:has(> input:disabled) .ds-toggle-switch__thumb { background: GrayText; }
+}

@@ -53,6 +53,22 @@ component = {
     ("focus-ring-offset","{space.0-125}"),
     ("loader-duration","{motion.duration.loop}"),("loader-easing","{motion.easing.in-out}"),
   ],
+  # Selection controls (2026-12-11): shared by Checkbox, Radio and Toggle. Measured from 2x screenshots.
+  "selection-control": [
+    ("slot-size","{size.400}"),("gap","{space.inline.sm}"),("halo-size","{size.500}"),
+    ("focus-ring-width","{border-width.thick}"),("focus-ring-offset",1),
+  ],
+  "checkbox": [
+    ("box-size","{size.300}"),("border-width","{border-width.standard}"),("corner-radius","{corner-radius.100}"),
+    ("icon-size","{size.200}"),("halo-corner-radius","{corner-radius.300}"),
+  ],
+  "radio": [
+    ("size","{size.300}"),("border-width","{border-width.standard}"),("dot-size","{size.150}"),
+  ],
+  "toggle": [
+    ("track-width","{size.600}"),("track-height","{size.300}"),("thumb-size","{size.200}"),("thumb-inset","{space.0-125}"),
+    ("duration","{motion.duration.moderate}"),("easing","{motion.easing.standard}"),
+  ],
 }
 
 def num(v):

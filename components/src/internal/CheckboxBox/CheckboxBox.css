@@ -1,0 +1,86 @@
+/* CheckboxBox (internal). Tokens only. Measured from PJ's 2x screenshot of the hidden checkbox set:
+   20px box, 1px border, 2px corners, 28px halo, 2px focus ring with 1px gap. Selected look = checked or indeterminate. */
+
+.ds-checkbox-box {
+  --ds-sc-hit-size: var(--component-selection-control-halo-size);
+  --_fill: var(--color-background-input-default);
+  --_border: var(--component-color-border-control);
+  --_mark: var(--color-icon-on-strong);
+  --_halo-radius: var(--component-checkbox-halo-corner-radius);
+
+  width: var(--component-selection-control-slot-size);
+  height: var(--component-selection-control-slot-size);
+}
+
+.ds-checkbox-box__box {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--component-checkbox-box-size);
+  height: var(--component-checkbox-box-size);
+  border: var(--component-checkbox-border-width) solid var(--_border);
+  border-radius: var(--component-checkbox-corner-radius);
+  background: var(--_fill);
+  color: var(--_mark);
+  pointer-events: none;
+}
+.ds-checkbox-box__box svg {
+  grid-area: 1 / 1;
+  width: var(--component-checkbox-icon-size);
+  height: var(--component-checkbox-icon-size);
+  visibility: hidden;
+}
+.ds-checkbox-box:has(> input:checked):not([data-indeterminate]) .ds-checkbox-box__check,
+.ds-checkbox-box[data-indeterminate] .ds-checkbox-box__dash { visibility: visible; }
+
+/* ---------- Selected (checked or indeterminate) ---------- */
+.ds-checkbox-box:is(:has(> input:checked), [data-indeterminate]) {
+  --_fill: var(--component-color-background-control-selected);
+  --_border: var(--component-color-border-control-selected);
+}
+
+/* ---------- Focused: ring; selected fill uses the hover step (as in the screenshot) ---------- */
+.ds-checkbox-box:is(:has(> input:focus-visible), [data-force-state='focused']) .ds-checkbox-box__box {
+  outline: var(--component-selection-control-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--component-selection-control-focus-ring-offset);
+}
+.ds-checkbox-box:is(:has(> input:checked), [data-indeterminate]):is(:has(> input:focus-visible), [data-force-state='focused']) {
+  --_fill: var(--component-color-background-control-selected-hover);
+  --_border: var(--component-color-border-control-selected-hover);
+}
+
+/* ---------- Hover ---------- */
+.ds-checkbox-box:is(:hover, label:hover > *, [data-force-state='hover']):not(:has(> input:disabled)) {
+  --_halo: var(--color-background-neutral-subtle-hover);
+}
+.ds-checkbox-box:is(:has(> input:checked), [data-indeterminate]):is(:hover, label:hover > *, [data-force-state='hover']):not(:has(> input:disabled)) {
+  --_fill: var(--component-color-background-control-selected-hover);
+  --_border: var(--component-color-border-control-selected-hover);
+  --_halo: var(--component-color-background-control-halo-selected-hover);
+}
+
+/* ---------- Pressed ---------- */
+.ds-checkbox-box:is(:active, label:active > *, [data-force-state='pressed']):not(:has(> input:disabled)) {
+  --_halo: var(--color-background-neutral-subtle-pressed);
+}
+.ds-checkbox-box:is(:has(> input:checked), [data-indeterminate]):is(:active, label:active > *, [data-force-state='pressed']):not(:has(> input:disabled)) {
+  --_fill: var(--component-color-background-control-selected-pressed);
+  --_border: var(--component-color-border-control-selected-pressed);
+  --_halo: var(--component-color-background-control-halo-selected-pressed);
+}
+
+/* ---------- Disabled ---------- */
+.ds-checkbox-box:has(> input:disabled) {
+  --_border: var(--component-color-border-control-disabled);
+}
+.ds-checkbox-box:is(:has(> input:checked), [data-indeterminate]):has(> input:disabled) {
+  --_fill: var(--component-color-background-control-selected-disabled);
+  --_border: var(--component-color-border-control-selected-disabled);
+}
+
+@media (forced-colors: active) {
+  .ds-checkbox-box__box { border-color: ButtonText; background: Canvas; color: Canvas; }
+  .ds-checkbox-box:is(:has(> input:checked), [data-indeterminate]) .ds-checkbox-box__box { background: Highlight; border-color: Highlight; color: HighlightText; }
+  .ds-checkbox-box:has(> input:disabled) .ds-checkbox-box__box { border-color: GrayText; }
+  .ds-checkbox-box:is(:has(> input:checked), [data-indeterminate]):has(> input:disabled) .ds-checkbox-box__box { background: GrayText; }
+}

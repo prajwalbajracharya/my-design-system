@@ -659,6 +659,52 @@
         "control-disabled": {
           "$value": "{color.neutral.800}"
         },
+        "control-halo-selected-hover": {
+          "$value": "{color.core.300}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.300}",
+              "alpha": 0.16,
+              "resolved": "#89B9FF29"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.16,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "Soft halo behind a selected checkbox or radio on hover. Unselected uses background.neutral.subtle-hover."
+        },
+        "control-halo-selected-pressed": {
+          "$value": "{color.core.300}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.300}",
+              "alpha": 0.32,
+              "resolved": "#89B9FF52"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.32,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed."
+        },
+        "radio-dot-focus": {
+          "$value": "{color.core.200}",
+          "$description": "Radio dot when the selected radio has keyboard focus (the ring is border.control-selected-pressed)."
+        },
+        "toggle-thumb": {
+          "$value": "{color.base.white}"
+        },
+        "toggle-thumb-disabled": {
+          "$value": "{color.neutral.400}"
+        },
         "loading-bubble-ai": {
           "$value": "{color.ai.400}"
         },

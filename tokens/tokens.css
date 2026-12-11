@@ -343,4 +343,31 @@
   --component-button-loader-duration: var(--motion-duration-loop);
   --component-button-loader-easing: var(--motion-easing-in-out);
 
+  /* component/selection-control */
+  --component-selection-control-slot-size: var(--size-400);
+  --component-selection-control-gap: var(--space-inline-sm);
+  --component-selection-control-halo-size: var(--size-500);
+  --component-selection-control-focus-ring-width: var(--border-width-thick);
+  --component-selection-control-focus-ring-offset: 1px;
+
+  /* component/checkbox */
+  --component-checkbox-box-size: var(--size-300);
+  --component-checkbox-border-width: var(--border-width-standard);
+  --component-checkbox-corner-radius: var(--corner-radius-100);
+  --component-checkbox-icon-size: var(--size-200);
+  --component-checkbox-halo-corner-radius: var(--corner-radius-300);
+
+  /* component/radio */
+  --component-radio-size: var(--size-300);
+  --component-radio-border-width: var(--border-width-standard);
+  --component-radio-dot-size: var(--size-150);
+
+  /* component/toggle */
+  --component-toggle-track-width: var(--size-600);
+  --component-toggle-track-height: var(--size-300);
+  --component-toggle-thumb-size: var(--size-200);
+  --component-toggle-thumb-inset: var(--space-0-125);
+  --component-toggle-duration: var(--motion-duration-moderate);
+  --component-toggle-easing: var(--motion-easing-standard);
+
 }
