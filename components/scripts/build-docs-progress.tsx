@@ -284,6 +284,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Progress Bar &amp; Stepper</title>
+<meta name="claude:search" content="Design system review page for the Progress Bar and Stepper components. Shows the live component set on a Figma-style canvas in light and dark, variant tables for every semantic, size and label layout, and the full usage documentation. Similar to a component spec sheet or Storybook docs page.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
