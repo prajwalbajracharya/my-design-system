@@ -2123,8 +2123,8 @@
     "value": "#E6E6E6"
    },
    "dark": {
-    "ref": "{color.neutral.200}",
-    "value": "#E6E6E6"
+    "ref": "{color.neutral.700}",
+    "value": "#444444"
    },
    "usage": "Component token: background progress bar track. Use only inside that component. Same light grey in dark mode for now (open question)."
   },
@@ -2137,8 +2137,8 @@
     "value": "#0058DB"
    },
    "dark": {
-    "ref": "{color.core.500}",
-    "value": "#0058DB"
+    "ref": "{color.core.300}",
+    "value": "#89B9FF"
    },
    "usage": "Component token: background progress bar fill. Use only inside that component."
   },
@@ -2151,8 +2151,8 @@
     "value": "#C7DDFC"
    },
    "dark": {
-    "ref": "{color.core.200}",
-    "value": "#C7DDFC"
+    "ref": "{color.core.800}",
+    "value": "#002E73"
    },
    "usage": "Component token: background stepper segment current. Use only inside that component."
   },
@@ -2165,8 +2165,8 @@
     "value": "#0058DB"
    },
    "dark": {
-    "ref": "{color.core.500}",
-    "value": "#0058DB"
+    "ref": "{color.core.300}",
+    "value": "#89B9FF"
    },
    "usage": "Component token: background stepper segment fill. Use only inside that component."
   },
@@ -2179,8 +2179,8 @@
     "value": "#E6E6E6"
    },
    "dark": {
-    "ref": "{color.neutral.200}",
-    "value": "#E6E6E6"
+    "ref": "{color.neutral.700}",
+    "value": "#444444"
    },
    "usage": "Component token: background stepper segment upcoming. Use only inside that component. Same light grey in dark mode for now (open question)."
   },
@@ -2193,8 +2193,8 @@
     "value": "#E5EFFF"
    },
    "dark": {
-    "ref": "{color.core.100}",
-    "value": "#E5EFFF"
+    "ref": "{color.core.900}",
+    "value": "#00265F"
    },
    "usage": "Component token: background step indicator current. Use only inside that component."
   },
@@ -2207,8 +2207,8 @@
     "value": "#F4F4F4"
    },
    "dark": {
-    "ref": "{color.neutral.100}",
-    "value": "#F4F4F4"
+    "ref": "{color.neutral.800}",
+    "value": "#2E2E2E"
    },
    "usage": "Component token: background step indicator upcoming. Use only inside that component. Same light grey in dark mode for now (open question)."
   },

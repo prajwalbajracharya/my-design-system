@@ -1,0 +1,52 @@
+/* Stepper. Tokens only. Segments come from the internal ProgressTrack (segment thickness = the existing
+   component-size-stepper-segment-height, 6px); indicators from the internal StepIndicator.
+   Read from the screenshot (2x export): 12px between segments, 8px from segment to the indicator row,
+   8px between indicator and label. */
+.ds-stepper { min-width: 0; }
+.ds-stepper__list {
+  display: grid;
+  column-gap: var(--space-inline-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-stepper__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+  min-width: 0;
+}
+.ds-stepper__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-inline-sm);
+  min-width: 0;
+}
+.ds-stepper__label {
+  /* Centred on the 20px indicator: label-md line height is 18px, so nudge 1px. */
+  padding-top: calc((var(--size-300) - var(--line-height-lead-02)) / 2);
+  font: var(--text-style-label-md-font);
+  letter-spacing: var(--text-style-label-md-letter-spacing);
+  color: var(--color-text-core-strong);
+  overflow-wrap: break-word;
+}
+.ds-stepper__step--upcoming .ds-stepper__label {
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  color: var(--color-text-subtle);
+}
+.ds-stepper__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (forced-colors: active) {
+  .ds-stepper__label { color: CanvasText; }
+}

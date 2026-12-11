@@ -186,13 +186,13 @@ loading-bubble-neutral    neutral-tint.500 | neutral-tint.300
 loading-bubble-core       core.500 | core.300
 loading-bubble-danger     danger.600 | danger.300
 loading-bubble-on-strong  base/white
-progress-bar-track        neutral.200
-progress-bar-fill         core.500
-stepper-segment-current   core.200
-stepper-segment-fill      core.500
-stepper-segment-upcoming  neutral.200
-step-indicator-current    core.100
-step-indicator-upcoming   neutral.100
+progress-bar-track        neutral.200 | neutral.700
+progress-bar-fill         core.500 | core.300
+stepper-segment-current   core.200 | core.800
+stepper-segment-fill      core.500 | core.300
+stepper-segment-upcoming  neutral.200 | neutral.700
+step-indicator-current    core.100 | core.900
+step-indicator-upcoming   neutral.100 | neutral.800
 toast-stack-overlay       mix(@background.surface.default,0.5)
 """,
 "component.color.text": """
