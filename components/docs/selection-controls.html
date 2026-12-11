@@ -672,9 +672,9 @@
   --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
   --component-color-background-skeleton-base: var(--color-neutral-200);
   --component-color-background-skeleton-highlight: var(--color-neutral-100);
-  --component-color-background-toggle-off: var(--color-neutral-400);
-  --component-color-background-toggle-off-hover: var(--color-neutral-500);
-  --component-color-background-toggle-off-pressed: var(--color-neutral-600);
+  --component-color-background-toggle-off: var(--color-neutral-500);
+  --component-color-background-toggle-off-hover: var(--color-neutral-600);
+  --component-color-background-toggle-off-pressed: var(--color-neutral-700);
   --component-color-background-control-selected: var(--color-core-500);
   --component-color-background-control-selected-hover: var(--color-core-600);
   --component-color-background-control-selected-pressed: var(--color-core-700);
@@ -682,7 +682,6 @@
   --component-color-background-control-disabled: var(--color-neutral-300);
   --component-color-background-control-halo-selected-hover: color-mix(in srgb, var(--color-core-500) 12%, transparent);
   --component-color-background-control-halo-selected-pressed: color-mix(in srgb, var(--color-core-500) 32%, transparent);
-  --component-color-background-radio-dot-focus: var(--color-core-900);
   --component-color-background-toggle-thumb: var(--color-base-white);
   --component-color-background-toggle-thumb-disabled: var(--color-base-white);
   --component-color-background-loading-bubble-ai: var(--color-ai-400);
@@ -867,7 +866,6 @@
   --component-color-background-control-disabled: var(--color-neutral-800);
   --component-color-background-control-halo-selected-hover: color-mix(in srgb, var(--color-core-300) 16%, transparent);
   --component-color-background-control-halo-selected-pressed: color-mix(in srgb, var(--color-core-300) 32%, transparent);
-  --component-color-background-radio-dot-focus: var(--color-core-200);
   --component-color-background-toggle-thumb: var(--color-base-white);
   --component-color-background-toggle-thumb-disabled: var(--color-neutral-400);
   --component-color-background-loading-bubble-ai: var(--color-ai-400);
@@ -1053,7 +1051,6 @@
     --component-color-background-control-disabled: var(--color-neutral-800);
     --component-color-background-control-halo-selected-hover: color-mix(in srgb, var(--color-core-300) 16%, transparent);
     --component-color-background-control-halo-selected-pressed: color-mix(in srgb, var(--color-core-300) 32%, transparent);
-    --component-color-background-radio-dot-focus: var(--color-core-200);
     --component-color-background-toggle-thumb: var(--color-base-white);
     --component-color-background-toggle-thumb-disabled: var(--color-neutral-400);
     --component-color-background-loading-bubble-ai: var(--color-ai-400);
@@ -1324,7 +1321,8 @@
 
 /* RadioDot (internal). Tokens only. Measured from PJ's 2x screenshot of the hidden radio set:
    20px ring, 1px border, 12px dot (3px gap), 28px round halo, 2px focus ring with 1px gap.
-   Selected: the dot is one step darker than the ring on hover / pressed / focus, as in the screenshot. */
+   Selected: the dot is one step darker than the ring on hover / pressed, as in the screenshot. Focused uses the
+   hover step for ring and dot, same as Checkbox (PJ 2026-12-11). */
 
 .ds-radio-dot {
   --ds-sc-hit-size: var(--component-selection-control-halo-size);
@@ -1366,8 +1364,8 @@
   outline-offset: var(--component-selection-control-focus-ring-offset);
 }
 .ds-radio-dot:has(> input:checked):is(:has(> input:focus-visible), [data-force-state='focused']) {
-  --_border: var(--component-color-border-control-selected-pressed);
-  --_dot: var(--component-color-background-radio-dot-focus);
+  --_border: var(--component-color-border-control-selected-hover);
+  --_dot: var(--component-color-background-control-selected-hover);
 }
 
 /* ---------- Hover ---------- */
@@ -1491,7 +1489,7 @@
 
 /* ChoiceField (internal layout for Checkbox, Radio, Toggle). Tokens only.
    Label 14px Regular (label-md-regular, text-default), secondary text 12px (text-sm, text-subtle), 8px gap to the
-   control. The first text line is centred on the control. Disabled keeps the text colours, as in the screenshot. */
+   control. The first text line is centred on the control. Disabled dims label and secondary text to color-text-disabled (PJ 2026-12-11). */
 
 .ds-choice {
   display: inline-flex;
@@ -1503,6 +1501,8 @@
   -webkit-tap-highlight-color: var(--color-background-transparent);
 }
 .ds-choice--disabled { cursor: default; }
+.ds-choice--disabled .ds-choice__label,
+.ds-choice--disabled .ds-choice__description { color: var(--color-text-disabled); }
 
 .ds-choice__text {
   display: flex;
@@ -1618,11 +1618,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td><strong>Status</strong></td>
-<td>Draft (built from two screenshots; open items below)</td>
+<td>Final (PJ accepted measured sizes, guesses and dark-mode values, 2026-12-11)</td>
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.1.0</td>
+<td>0.2.0</td>
 </tr>
 <tr>
 <td><strong>Last updated</strong></td>
@@ -1642,7 +1642,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong>Where the sizes came from.</strong> Two 2x screenshots: the public set (Unselected / Selected / Indeterminate × 5 states, with label and secondary text) and the hidden base set (the bare box). Box, border, halo, focus ring and colours were measured from pixels; every colour matches the screenshot exactly in light mode. Corner radius, icon drawing, gap to text and dark-mode values are guesses, marked <em>(guess)</em>.</p>
+<p><strong>Where the sizes came from.</strong> Two 2x screenshots: the public set (Unselected / Selected / Indeterminate × 5 states, with label and secondary text) and the hidden base set (the bare box). Box, border, halo, focus ring and colours were measured from pixels; every colour matches the screenshot exactly in light mode. Corner radius, icon drawing, gap to text and dark-mode values were guesses; PJ accepted them as final on 2026-12-11.</p>
 </blockquote>
 <h3>01 Purpose / when to use</h3>
 <p><strong>When to use</strong></p>
@@ -1659,9 +1659,9 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </ul>
 <h3>02 Anatomy</h3>
 <ol>
-<li><strong>Box</strong> (base part <code>.CheckboxBox</code>): 20px square, 1px border, 2px corners <em>(guess)</em>.</li>
+<li><strong>Box</strong> (base part <code>.CheckboxBox</code>): 20px square, 1px border, 2px corners.</li>
 <li><strong>Check mark / dash</strong>: 16px icon area inside the box, white on the selected fill. Dash = Indeterminate.</li>
-<li><strong>Halo</strong>: 28px soft square behind the box on Hover and Pressed, 6px corners <em>(guess)</em>.</li>
+<li><strong>Halo</strong>: 28px soft square behind the box on Hover and Pressed, 6px corners.</li>
 <li><strong>Focus ring</strong>: 2px ring, 1px gap, on keyboard focus.</li>
 <li><strong>Label</strong> (&quot;Checkbox Item&quot;): 14px Regular.</li>
 <li><strong>Secondary text</strong> (optional): 12px, subtle colour, under the label.</li>
@@ -1760,7 +1760,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <li>Clicking the box <strong>or the label text</strong> toggles it; hovering anywhere on the row shows the halo.</li>
 <li>Space toggles when focused. Focus ring shows for keyboard focus only (<code>:focus-visible</code>).</li>
 <li>Indeterminate is cleared by the browser on click; the app decides the new value (usually select all).</li>
-<li>Disabled keeps the label colours, as in the screenshot <em>(needs input: dim disabled labels?)</em>. Disabled checkboxes are not focusable.</li>
+<li>Disabled dims the label and secondary text to <code>color-text-disabled</code> (PJ, 2026-12-11). Disabled checkboxes are not focusable.</li>
 </ul>
 <h3>05 Sizing &amp; tokens</h3>
 <table>
@@ -1789,7 +1789,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <tr>
 <td>Corners</td>
 <td><code>component-checkbox-corner-radius</code></td>
-<td>2px (<code>corner-radius-100</code>) <em>(guess)</em></td>
+<td>2px (<code>corner-radius-100</code>)</td>
 </tr>
 <tr>
 <td>Icon area</td>
@@ -1799,7 +1799,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <tr>
 <td>Halo</td>
 <td><code>component-selection-control-halo-size</code>, <code>component-checkbox-halo-corner-radius</code></td>
-<td>28px, 6px <em>(guess)</em></td>
+<td>28px, 6px</td>
 </tr>
 <tr>
 <td>Focus ring</td>
@@ -1823,7 +1823,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </tbody></table>
 <p>New tokens in this build: <code>component.selection-control.*</code>, <code>component.checkbox.*</code>, colours <code>component.color.background.control-halo-selected-hover</code> / <code>-pressed</code>. Existing control colours (<code>component.color.*.control-*</code>) were already in the alias set and match the screenshot.</p>
-<p>Dark mode <em>(guess)</em>: borders and fills follow the existing dark control tokens; selected halos use core-300 at 16% / 32%.</p>
+<p>Dark mode (accepted by PJ 2026-12-11): borders and fills follow the existing dark control tokens; selected halos use core-300 at 16% / 32%.</p>
 <h3>06 Mobile &amp; touch</h3>
 <table>
 <thead>
@@ -1878,7 +1878,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <li><strong>Name and description</strong>: the label is the accessible name (<code>aria-labelledby</code>), the secondary text is the description (<code>aria-describedby</code>), so the description isn&#39;t read twice.</li>
 <li><strong>Indeterminate</strong>: set as the DOM property <code>input.indeterminate</code>, announced as &quot;mixed&quot; / &quot;partially checked&quot;.</li>
 <li><strong>Keyboard</strong>: Tab to focus, Space to toggle.</li>
-<li><strong>Contrast</strong> (default theme): unselected border 4.2:1 on white, 3.8:1 on the grey page (passes 3:1); check mark on fill 6.1:1. Dark: border 5.6:1; the core-500 fill is only 2.3:1 against dark surfaces, but the white mark inside is 6.1:1 <em>(needs input: lighter selected fill in dark?)</em>.</li>
+<li><strong>Contrast</strong> (default theme): unselected border 4.2:1 on white, 3.8:1 on the grey page (passes 3:1); check mark on fill 6.1:1. Dark: border 5.6:1; the core-500 fill is only 2.3:1 against dark surfaces, but the white mark inside is 6.1:1 (kept; PJ accepted the dark values).</li>
 <li><strong>Forced colours</strong>: system colours (ButtonText border, Highlight fill).</li>
 <li>Tested in Storybook with the a11y addon set to fail on violations.</li>
 </ul>
@@ -1904,6 +1904,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </thead>
 <tbody><tr>
+<td>0.2.0</td>
+<td>2026-12-11</td>
+<td>PJ decisions: disabled text dimmed; guesses and dark-mode values final.</td>
+</tr>
+<tr>
 <td>0.1.0</td>
 <td>2026-12-11</td>
 <td>First build from the public and base-set screenshots. Base part <code>.CheckboxBox</code>; shared layout <code>ChoiceField</code>. New component tokens.</td>
@@ -1911,9 +1916,9 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tbody></table>
 <h3>Before publishing checklist</h3>
 <ul>
-<li><input disabled="" type="checkbox"> Corner radius, halo corners and icon drawing confirmed (guesses).</li>
-<li><input disabled="" type="checkbox"> Disabled label colour decided (kept as enabled, per screenshot).</li>
-<li><input disabled="" type="checkbox"> Dark-mode values reviewed (selected fill contrast).</li>
+<li><input checked="" disabled="" type="checkbox"> Corner radius, halo corners and icon drawing confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> Disabled label colour decided (dimmed).</li>
+<li><input checked="" disabled="" type="checkbox"> Dark-mode values reviewed.</li>
 <li><input disabled="" type="checkbox"> Touch density decided.</li>
 <li><input disabled="" type="checkbox"> Owner, Figma link and hosted Storybook link filled in.</li>
 <li><input disabled="" type="checkbox"> Keyboard and screen reader pass (VoiceOver, NVDA).</li>
@@ -1933,11 +1938,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td><strong>Status</strong></td>
-<td>Draft (built from the base-set screenshot; open items below)</td>
+<td>Final (PJ decisions 2026-12-11)</td>
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.1.0</td>
+<td>0.2.0</td>
 </tr>
 <tr>
 <td><strong>Last updated</strong></td>
@@ -2062,7 +2067,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <tr>
 <td>Focused</td>
 <td>Focus ring</td>
-<td>Focus ring, ring <code>control-selected-pressed</code> (core-700), dot <code>radio-dot-focus</code> (core-900)</td>
+<td>Focus ring, ring + dot <code>control-selected-hover</code> (core-600), same as Checkbox</td>
 </tr>
 <tr>
 <td>Disabled</td>
@@ -2071,7 +2076,8 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </tbody></table>
 <ul>
-<li>The selected Focused state is darker than Checkbox&#39;s (core-700 / core-900 vs core-600). Built as in the screenshot <em>(needs input: intended, or align with Checkbox?)</em>.</li>
+<li>The selected Focused state uses the same values as Checkbox (core-600), per PJ 2026-12-11. The base-set screenshot showed a darker core-700 / core-900; that is superseded.</li>
+<li>Disabled dims the label and secondary text to <code>color-text-disabled</code>.</li>
 <li>Clicking the ring or label selects it. A selected radio can&#39;t be cleared by clicking it again.</li>
 <li>Keyboard (native): Tab moves into the group (to the selected radio), arrow keys move and select.</li>
 </ul>
@@ -2115,7 +2121,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <td>8px; <code>label-md-regular</code>; <code>text-sm</code></td>
 </tr>
 </tbody></table>
-<p>New tokens: <code>component.radio.*</code>, colour <code>component.color.background.radio-dot-focus</code> (core-900 light, core-200 dark <em>(guess)</em>). Shared with Checkbox: <code>component.selection-control.*</code>, halo colours.</p>
+<p>New tokens: <code>component.radio.*</code>. Shared with Checkbox: <code>component.selection-control.*</code>, halo colours.</p>
 <h3>06 Mobile &amp; touch</h3>
 <p>Same as Checkbox: 28px hit area on the ring, whole row clickable with a label (passes WCAG 2.5.8). Touch-first lists need rows of at least 44/48px. [needs input: touch density]</p>
 <h3>07 Usage</h3>
@@ -2144,7 +2150,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <li><strong>Role</strong>: a real <code>&lt;input type=&quot;radio&quot;&gt;</code>; grouping, arrow keys and form submission are native.</li>
 <li><strong>Name / description</strong>: label via <code>aria-labelledby</code>, secondary text via <code>aria-describedby</code>.</li>
 <li><strong>Group</strong>: wrap in <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> (or <code>role=&quot;radiogroup&quot;</code> + <code>aria-labelledby</code>).</li>
-<li><strong>Contrast</strong>: ring 4.2:1 on white; dot core-500 6.1:1 on white. Dark: the selected ring and dot (core-500) are 2.3:1 on dark surfaces <em>(needs input, same as Checkbox)</em>.</li>
+<li><strong>Contrast</strong>: ring 4.2:1 on white; dot core-500 6.1:1 on white. Dark: the selected ring and dot (core-500) are 2.3:1 on dark surfaces (dark values accepted by PJ).</li>
 <li><strong>Forced colours</strong>: ButtonText ring, Highlight dot.</li>
 </ul>
 <h3>09 Content &amp; localization</h3>
@@ -2164,6 +2170,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </thead>
 <tbody><tr>
+<td>0.2.0</td>
+<td>2026-12-11</td>
+<td>PJ decisions: Focused selected = Checkbox values (core-600), <code>radio-dot-focus</code> token removed; disabled text dimmed; dark values final.</td>
+</tr>
+<tr>
 <td>0.1.0</td>
 <td>2026-12-11</td>
 <td>First build from the base-set screenshot (public panel was blank). Base part <code>.RadioDot</code>.</td>
@@ -2172,9 +2183,9 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <h3>Before publishing checklist</h3>
 <ul>
 <li><input disabled="" type="checkbox"> Public Radio set screenshot reviewed (label layout assumed from Checkbox).</li>
-<li><input disabled="" type="checkbox"> Selected Focused colours confirmed (core-700 ring / core-900 dot).</li>
+<li><input checked="" disabled="" type="checkbox"> Selected Focused colours confirmed (same as Checkbox).</li>
 <li><input disabled="" type="checkbox"> RadioGroup component decided.</li>
-<li><input disabled="" type="checkbox"> Dark-mode values reviewed.</li>
+<li><input checked="" disabled="" type="checkbox"> Dark-mode values reviewed.</li>
 <li><input disabled="" type="checkbox"> Owner, Figma link and hosted Storybook link filled in.</li>
 <li><input disabled="" type="checkbox"> Keyboard and screen reader pass.</li>
 </ul>
@@ -2193,11 +2204,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td><strong>Status</strong></td>
-<td>Draft (built from two screenshots; open items below)</td>
+<td>Final (PJ accepted measured sizes, guesses and dark-mode values, 2026-12-11)</td>
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.1.0</td>
+<td>0.2.0</td>
 </tr>
 <tr>
 <td><strong>Last updated</strong></td>
@@ -2217,7 +2228,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong>Where the sizes came from.</strong> Two 2x screenshots: the public set (Label Right / Left × Off / On × 5 states) and the hidden switch set. Track, thumb, focus ring and every track colour were measured and match in light mode. The thumb&#39;s faint shadow is left out (no shadow tokens yet) <em>(guess)</em>; dark-mode values are guesses.</p>
+<p><strong>Where the sizes came from.</strong> Two 2x screenshots: the public set (Label Right / Left × Off / On × 5 states) and the hidden switch set. Track, thumb, focus ring and every track colour were measured and match in light mode. The thumb&#39;s faint shadow is left out (no shadow tokens yet). PJ made the Off track darker for contrast and accepted the dark-mode values (2026-12-11).</p>
 </blockquote>
 <h3>01 Purpose / when to use</h3>
 <p><strong>When to use</strong></p>
@@ -2301,17 +2312,17 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </thead>
 <tbody><tr>
 <td>Enabled</td>
-<td>Track <code>toggle-off</code> (neutral-400)</td>
+<td>Track <code>toggle-off</code> (neutral-500)</td>
 <td>Track <code>control-selected</code> (core-500)</td>
 </tr>
 <tr>
 <td>Hover</td>
-<td><code>toggle-off-hover</code> (neutral-500)</td>
+<td><code>toggle-off-hover</code> (neutral-600)</td>
 <td><code>control-selected-hover</code> (core-600)</td>
 </tr>
 <tr>
 <td>Pressed</td>
-<td><code>toggle-off-pressed</code> (neutral-600)</td>
+<td><code>toggle-off-pressed</code> (neutral-700)</td>
 <td><code>control-selected-pressed</code> (core-700)</td>
 </tr>
 <tr>
@@ -2326,6 +2337,8 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </tbody></table>
 <ul>
+<li>Off is one step darker than the screenshot (neutral-500, PJ 2026-12-11) so it meets 3:1; Hover and Pressed move one step too.</li>
+<li>Disabled dims the label and secondary text to <code>color-text-disabled</code>.</li>
 <li>No halo (unlike Checkbox and Radio). The thumb stays white (<code>toggle-thumb</code>) in every state.</li>
 <li>Click the track or the label to switch; Space switches when focused.</li>
 <li>The thumb slides in <code>motion-duration-moderate</code> (200ms) with <code>motion-easing-standard</code>; no motion with reduced-motion on.</li>
@@ -2371,7 +2384,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <td>as Checkbox</td>
 </tr>
 </tbody></table>
-<p>New tokens: <code>component.toggle.*</code>, colours <code>component.color.background.toggle-thumb</code> and <code>toggle-thumb-disabled</code> (white; neutral-400 in dark <em>(guess)</em>). Track colours already existed (<code>component.color.background.toggle-off*</code>, <code>control-selected*</code>).</p>
+<p>New tokens: <code>component.toggle.*</code>, colours <code>component.color.background.toggle-thumb</code> and <code>toggle-thumb-disabled</code> (white; neutral-400 in dark). Track colours already existed (<code>component.color.background.toggle-off*</code>, <code>control-selected*</code>); light <code>toggle-off*</code> moved one step darker in this build.</p>
 <h3>06 Mobile &amp; touch</h3>
 <ul>
 <li>Track is 36 × 20: below 24px high on its own, so always use it with its label row (whole row clickable) or give it 4px of space around (WCAG 2.5.8 spacing exception).</li>
@@ -2404,7 +2417,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <li><strong>Role</strong>: a real <code>&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;</code>, announced as &quot;switch, on / off&quot;.</li>
 <li><strong>Name / description</strong>: label via <code>aria-labelledby</code>, secondary text via <code>aria-describedby</code>.</li>
 <li><strong>Keyboard</strong>: Tab to focus, Space to switch. (Enter is not required for native switches.)</li>
-<li><strong>Contrast</strong>: the Off track in light mode is neutral-400 on white, <strong>2.5:1, below the 3:1 WCAG 1.4.11 minimum</strong>; the white thumb on it is also 2.5:1. Kept to match the screenshot <em>(needs input: use neutral-500, 4.2:1, for Off?)</em>. On: core-500 6.1:1. Dark Off: 3.4:1.</li>
+<li><strong>Contrast</strong>: Off track neutral-500 is 4.2:1 on white, and the white thumb on it 4.2:1 (WCAG 1.4.11 needs 3:1). On: core-500 6.1:1. Dark Off: 3.4:1.</li>
 <li><strong>Forced colours</strong>: outlined track, ButtonText thumb; Highlight when On.</li>
 </ul>
 <h3>09 Content &amp; localization</h3>
@@ -2424,6 +2437,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </thead>
 <tbody><tr>
+<td>0.2.0</td>
+<td>2026-12-11</td>
+<td>PJ decisions: Off track neutral-500 (hover 600, pressed 700) for 3:1 contrast; disabled text dimmed; dark values final.</td>
+</tr>
+<tr>
 <td>0.1.0</td>
 <td>2026-12-11</td>
 <td>First build from the public and base-set screenshots. Base part <code>.ToggleSwitch</code>. New <code>component.toggle.*</code> tokens.</td>
@@ -2431,10 +2449,10 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tbody></table>
 <h3>Before publishing checklist</h3>
 <ul>
-<li><input disabled="" type="checkbox"> Off-track contrast decided (2.5:1 today).</li>
+<li><input checked="" disabled="" type="checkbox"> Off-track contrast decided (neutral-500, 4.2:1).</li>
 <li><input disabled="" type="checkbox"> Secondary text with Label Left decided (allowed in code, not in the screenshot).</li>
 <li><input disabled="" type="checkbox"> Thumb shadow decided.</li>
-<li><input disabled="" type="checkbox"> Dark-mode values reviewed.</li>
+<li><input checked="" disabled="" type="checkbox"> Dark-mode values reviewed.</li>
 <li><input disabled="" type="checkbox"> Owner, Figma link and hosted Storybook link filled in.</li>
 <li><input disabled="" type="checkbox"> Keyboard and screen reader pass.</li>
 </ul>

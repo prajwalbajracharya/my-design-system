@@ -155,9 +155,9 @@
   --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
   --component-color-background-skeleton-base: var(--color-neutral-200);
   --component-color-background-skeleton-highlight: var(--color-neutral-100);
-  --component-color-background-toggle-off: var(--color-neutral-400);
-  --component-color-background-toggle-off-hover: var(--color-neutral-500);
-  --component-color-background-toggle-off-pressed: var(--color-neutral-600);
+  --component-color-background-toggle-off: var(--color-neutral-500);
+  --component-color-background-toggle-off-hover: var(--color-neutral-600);
+  --component-color-background-toggle-off-pressed: var(--color-neutral-700);
   --component-color-background-control-selected: var(--color-core-500);
   --component-color-background-control-selected-hover: var(--color-core-600);
   --component-color-background-control-selected-pressed: var(--color-core-700);
@@ -165,7 +165,6 @@
   --component-color-background-control-disabled: var(--color-neutral-300);
   --component-color-background-control-halo-selected-hover: color-mix(in srgb, var(--color-core-500) 12%, transparent);
   --component-color-background-control-halo-selected-pressed: color-mix(in srgb, var(--color-core-500) 32%, transparent);
-  --component-color-background-radio-dot-focus: var(--color-core-900);
   --component-color-background-toggle-thumb: var(--color-base-white);
   --component-color-background-toggle-thumb-disabled: var(--color-base-white);
   --component-color-background-loading-bubble-ai: var(--color-ai-400);
@@ -350,7 +349,6 @@
   --component-color-background-control-disabled: var(--color-neutral-800);
   --component-color-background-control-halo-selected-hover: color-mix(in srgb, var(--color-core-300) 16%, transparent);
   --component-color-background-control-halo-selected-pressed: color-mix(in srgb, var(--color-core-300) 32%, transparent);
-  --component-color-background-radio-dot-focus: var(--color-core-200);
   --component-color-background-toggle-thumb: var(--color-base-white);
   --component-color-background-toggle-thumb-disabled: var(--color-neutral-400);
   --component-color-background-loading-bubble-ai: var(--color-ai-400);
@@ -536,7 +534,6 @@
     --component-color-background-control-disabled: var(--color-neutral-800);
     --component-color-background-control-halo-selected-hover: color-mix(in srgb, var(--color-core-300) 16%, transparent);
     --component-color-background-control-halo-selected-pressed: color-mix(in srgb, var(--color-core-300) 32%, transparent);
-    --component-color-background-radio-dot-focus: var(--color-core-200);
     --component-color-background-toggle-thumb: var(--color-base-white);
     --component-color-background-toggle-thumb-disabled: var(--color-neutral-400);
     --component-color-background-loading-bubble-ai: var(--color-ai-400);

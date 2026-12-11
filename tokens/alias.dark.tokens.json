@@ -622,7 +622,8 @@
           "$value": "{color.neutral.700}"
         },
         "toggle-off": {
-          "$value": "{color.neutral.500}"
+          "$value": "{color.neutral.500}",
+          "$description": "Light uses neutral-500 (4.2:1 on white) for 3:1 non-text contrast; PJ 2026-12-11. Hover and pressed move one step darker."
         },
         "toggle-off-hover": {
           "$value": "{color.neutral.400}"
@@ -694,10 +695,6 @@
             }
           },
           "$description": "Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed."
-        },
-        "radio-dot-focus": {
-          "$value": "{color.core.200}",
-          "$description": "Radio dot when the selected radio has keyboard focus (the ring is border.control-selected-pressed)."
         },
         "toggle-thumb": {
           "$value": "{color.base.white}"

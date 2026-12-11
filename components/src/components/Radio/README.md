@@ -5,8 +5,8 @@ A Radio lets a person pick exactly one option from a short list. Radios always c
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (built from the base-set screenshot; open items below) |
-| **Version** | 0.1.0 |
+| **Status** | Final (PJ decisions 2026-12-11) |
+| **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Radio; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
@@ -64,10 +64,11 @@ Other native `<input>` attributes pass through. `data-force-state` is for docs a
 | Enabled | Ring `border-control` | Ring + dot `control-selected` (core-500) |
 | Hover | Halo `background-neutral-subtle-hover` | Ring `control-selected-hover` (core-600), dot `control-selected-pressed` (core-700), halo core-500 at 12% |
 | Pressed | Halo `background-neutral-subtle-pressed` | Ring core-600, dot core-700 (same as Hover), halo core-500 at 32% |
-| Focused | Focus ring | Focus ring, ring `control-selected-pressed` (core-700), dot `radio-dot-focus` (core-900) |
+| Focused | Focus ring | Focus ring, ring + dot `control-selected-hover` (core-600), same as Checkbox |
 | Disabled | Ring `control-disabled` | Ring + dot `control-selected-disabled` (core-500 at 30%) |
 
-- The selected Focused state is darker than Checkbox's (core-700 / core-900 vs core-600). Built as in the screenshot *(needs input: intended, or align with Checkbox?)*.
+- The selected Focused state uses the same values as Checkbox (core-600), per PJ 2026-12-11. The base-set screenshot showed a darker core-700 / core-900; that is superseded.
+- Disabled dims the label and secondary text to `color-text-disabled`.
 - Clicking the ring or label selects it. A selected radio can't be cleared by clicking it again.
 - Keyboard (native): Tab moves into the group (to the selected radio), arrow keys move and select.
 
@@ -82,7 +83,7 @@ Other native `<input>` attributes pass through. `data-force-state` is for docs a
 | Focus ring | `component-selection-control-focus-ring-width`, `-offset` | 2px, 1px |
 | Gap / text | as Checkbox | 8px; `label-md-regular`; `text-sm` |
 
-New tokens: `component.radio.*`, colour `component.color.background.radio-dot-focus` (core-900 light, core-200 dark *(guess)*). Shared with Checkbox: `component.selection-control.*`, halo colours.
+New tokens: `component.radio.*`. Shared with Checkbox: `component.selection-control.*`, halo colours.
 
 ## 06 Mobile & touch
 
@@ -114,7 +115,7 @@ Same as Checkbox: 28px hit area on the ring, whole row clickable with a label (p
 - **Role**: a real `<input type="radio">`; grouping, arrow keys and form submission are native.
 - **Name / description**: label via `aria-labelledby`, secondary text via `aria-describedby`.
 - **Group**: wrap in `<fieldset>` + `<legend>` (or `role="radiogroup"` + `aria-labelledby`).
-- **Contrast**: ring 4.2:1 on white; dot core-500 6.1:1 on white. Dark: the selected ring and dot (core-500) are 2.3:1 on dark surfaces *(needs input, same as Checkbox)*.
+- **Contrast**: ring 4.2:1 on white; dot core-500 6.1:1 on white. Dark: the selected ring and dot (core-500) are 2.3:1 on dark surfaces (dark values accepted by PJ).
 - **Forced colours**: ButtonText ring, Highlight dot.
 
 ## 09 Content & localization
@@ -130,13 +131,14 @@ Checkbox, Toggle, Select [not built yet], Segmented control [not built yet].
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | PJ decisions: Focused selected = Checkbox values (core-600), `radio-dot-focus` token removed; disabled text dimmed; dark values final. |
 | 0.1.0 | 2026-12-11 | First build from the base-set screenshot (public panel was blank). Base part `.RadioDot`. |
 
 ## Before publishing checklist
 
 - [ ] Public Radio set screenshot reviewed (label layout assumed from Checkbox).
-- [ ] Selected Focused colours confirmed (core-700 ring / core-900 dot).
+- [x] Selected Focused colours confirmed (same as Checkbox).
 - [ ] RadioGroup component decided.
-- [ ] Dark-mode values reviewed.
+- [x] Dark-mode values reviewed.
 - [ ] Owner, Figma link and hosted Storybook link filled in.
 - [ ] Keyboard and screen reader pass.

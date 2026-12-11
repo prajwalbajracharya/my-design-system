@@ -1935,22 +1935,22 @@
    "layer": "component",
    "type": "color",
    "light": {
-    "ref": "{color.neutral.400}",
-    "value": "#A3A3A3"
+    "ref": "{color.neutral.500}",
+    "value": "#7C7B7C"
    },
    "dark": {
     "ref": "{color.neutral.500}",
     "value": "#7C7B7C"
    },
-   "usage": "Component token: background toggle off. Use only inside that component."
+   "usage": "Component token: background toggle off. Use only inside that component. Light uses neutral-500 (4.2:1 on white) for 3:1 non-text contrast; PJ 2026-12-11. Hover and pressed move one step darker."
   },
   {
    "var": "--component-color-background-toggle-off-hover",
    "layer": "component",
    "type": "color",
    "light": {
-    "ref": "{color.neutral.500}",
-    "value": "#7C7B7C"
+    "ref": "{color.neutral.600}",
+    "value": "#5D5D5D"
    },
    "dark": {
     "ref": "{color.neutral.400}",
@@ -1963,8 +1963,8 @@
    "layer": "component",
    "type": "color",
    "light": {
-    "ref": "{color.neutral.600}",
-    "value": "#5D5D5D"
+    "ref": "{color.neutral.700}",
+    "value": "#444444"
    },
    "dark": {
     "ref": "{color.neutral.300}",
@@ -2075,20 +2075,6 @@
     "value": "#89B9FF52"
    },
    "usage": "\u2192 color-core-500 at 32% (light) \u00b7 color-core-300 at 32% (dark). Component token: background control halo selected pressed. Use only inside that component. Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed."
-  },
-  {
-   "var": "--component-color-background-radio-dot-focus",
-   "layer": "component",
-   "type": "color",
-   "light": {
-    "ref": "{color.core.900}",
-    "value": "#00265F"
-   },
-   "dark": {
-    "ref": "{color.core.200}",
-    "value": "#C7DDFC"
-   },
-   "usage": "Component token: background radio dot focus. Use only inside that component. Radio dot when the selected radio has keyboard focus (the ring is border.control-selected-pressed)."
   },
   {
    "var": "--component-color-background-toggle-thumb",

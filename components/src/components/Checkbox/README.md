@@ -5,14 +5,14 @@ A Checkbox lets a person select any number of options from a list, or turn on on
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (built from two screenshots; open items below) |
-| **Version** | 0.1.0 |
+| **Status** | Final (PJ accepted measured sizes, guesses and dark-mode values, 2026-12-11) |
+| **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Checkbox; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Checkbox/Checkbox.tsx` · import `{ Checkbox }` from the package |
 
-> **Where the sizes came from.** Two 2x screenshots: the public set (Unselected / Selected / Indeterminate × 5 states, with label and secondary text) and the hidden base set (the bare box). Box, border, halo, focus ring and colours were measured from pixels; every colour matches the screenshot exactly in light mode. Corner radius, icon drawing, gap to text and dark-mode values are guesses, marked *(guess)*.
+> **Where the sizes came from.** Two 2x screenshots: the public set (Unselected / Selected / Indeterminate × 5 states, with label and secondary text) and the hidden base set (the bare box). Box, border, halo, focus ring and colours were measured from pixels; every colour matches the screenshot exactly in light mode. Corner radius, icon drawing, gap to text and dark-mode values were guesses; PJ accepted them as final on 2026-12-11.
 
 ## 01 Purpose / when to use
 
@@ -28,9 +28,9 @@ A Checkbox lets a person select any number of options from a list, or turn on on
 
 ## 02 Anatomy
 
-1. **Box** (base part `.CheckboxBox`): 20px square, 1px border, 2px corners *(guess)*.
+1. **Box** (base part `.CheckboxBox`): 20px square, 1px border, 2px corners.
 2. **Check mark / dash**: 16px icon area inside the box, white on the selected fill. Dash = Indeterminate.
-3. **Halo**: 28px soft square behind the box on Hover and Pressed, 6px corners *(guess)*.
+3. **Halo**: 28px soft square behind the box on Hover and Pressed, 6px corners.
 4. **Focus ring**: 2px ring, 1px gap, on keyboard focus.
 5. **Label** ("Checkbox Item"): 14px Regular.
 6. **Secondary text** (optional): 12px, subtle colour, under the label.
@@ -71,7 +71,7 @@ import { Checkbox } from '@my-ds/components';
 - Clicking the box **or the label text** toggles it; hovering anywhere on the row shows the halo.
 - Space toggles when focused. Focus ring shows for keyboard focus only (`:focus-visible`).
 - Indeterminate is cleared by the browser on click; the app decides the new value (usually select all).
-- Disabled keeps the label colours, as in the screenshot *(needs input: dim disabled labels?)*. Disabled checkboxes are not focusable.
+- Disabled dims the label and secondary text to `color-text-disabled` (PJ, 2026-12-11). Disabled checkboxes are not focusable.
 
 ## 05 Sizing & tokens
 
@@ -80,9 +80,9 @@ import { Checkbox } from '@my-ds/components';
 | Slot | `component-selection-control-slot-size` | 24px (`size-400`) |
 | Box | `component-checkbox-box-size` | 20px (`size-300`) |
 | Border | `component-checkbox-border-width` | 1px |
-| Corners | `component-checkbox-corner-radius` | 2px (`corner-radius-100`) *(guess)* |
+| Corners | `component-checkbox-corner-radius` | 2px (`corner-radius-100`) |
 | Icon area | `component-checkbox-icon-size` | 16px (`size-200`) |
-| Halo | `component-selection-control-halo-size`, `component-checkbox-halo-corner-radius` | 28px, 6px *(guess)* |
+| Halo | `component-selection-control-halo-size`, `component-checkbox-halo-corner-radius` | 28px, 6px |
 | Focus ring | `component-selection-control-focus-ring-width`, `-offset` | 2px, 1px |
 | Gap to text | `component-selection-control-gap` | 8px (`space-inline-sm`) |
 | Label | `text-style-label-md-regular`, `color-text-default` | 14/18, 400 |
@@ -90,7 +90,7 @@ import { Checkbox } from '@my-ds/components';
 
 New tokens in this build: `component.selection-control.*`, `component.checkbox.*`, colours `component.color.background.control-halo-selected-hover` / `-pressed`. Existing control colours (`component.color.*.control-*`) were already in the alias set and match the screenshot.
 
-Dark mode *(guess)*: borders and fills follow the existing dark control tokens; selected halos use core-300 at 16% / 32%.
+Dark mode (accepted by PJ 2026-12-11): borders and fills follow the existing dark control tokens; selected halos use core-300 at 16% / 32%.
 
 ## 06 Mobile & touch
 
@@ -129,7 +129,7 @@ Dark mode *(guess)*: borders and fills follow the existing dark control tokens; 
 - **Name and description**: the label is the accessible name (`aria-labelledby`), the secondary text is the description (`aria-describedby`), so the description isn't read twice.
 - **Indeterminate**: set as the DOM property `input.indeterminate`, announced as "mixed" / "partially checked".
 - **Keyboard**: Tab to focus, Space to toggle.
-- **Contrast** (default theme): unselected border 4.2:1 on white, 3.8:1 on the grey page (passes 3:1); check mark on fill 6.1:1. Dark: border 5.6:1; the core-500 fill is only 2.3:1 against dark surfaces, but the white mark inside is 6.1:1 *(needs input: lighter selected fill in dark?)*.
+- **Contrast** (default theme): unselected border 4.2:1 on white, 3.8:1 on the grey page (passes 3:1); check mark on fill 6.1:1. Dark: border 5.6:1; the core-500 fill is only 2.3:1 against dark surfaces, but the white mark inside is 6.1:1 (kept; PJ accepted the dark values).
 - **Forced colours**: system colours (ButtonText border, Highlight fill).
 - Tested in Storybook with the a11y addon set to fail on violations.
 
@@ -149,13 +149,14 @@ Dark mode *(guess)*: borders and fills follow the existing dark control tokens; 
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | PJ decisions: disabled text dimmed; guesses and dark-mode values final. |
 | 0.1.0 | 2026-12-11 | First build from the public and base-set screenshots. Base part `.CheckboxBox`; shared layout `ChoiceField`. New component tokens. |
 
 ## Before publishing checklist
 
-- [ ] Corner radius, halo corners and icon drawing confirmed (guesses).
-- [ ] Disabled label colour decided (kept as enabled, per screenshot).
-- [ ] Dark-mode values reviewed (selected fill contrast).
+- [x] Corner radius, halo corners and icon drawing confirmed.
+- [x] Disabled label colour decided (dimmed).
+- [x] Dark-mode values reviewed.
 - [ ] Touch density decided.
 - [ ] Owner, Figma link and hosted Storybook link filled in.
 - [ ] Keyboard and screen reader pass (VoiceOver, NVDA).

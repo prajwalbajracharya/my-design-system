@@ -1,6 +1,7 @@
 /* RadioDot (internal). Tokens only. Measured from PJ's 2x screenshot of the hidden radio set:
    20px ring, 1px border, 12px dot (3px gap), 28px round halo, 2px focus ring with 1px gap.
-   Selected: the dot is one step darker than the ring on hover / pressed / focus, as in the screenshot. */
+   Selected: the dot is one step darker than the ring on hover / pressed, as in the screenshot. Focused uses the
+   hover step for ring and dot, same as Checkbox (PJ 2026-12-11). */
 
 .ds-radio-dot {
   --ds-sc-hit-size: var(--component-selection-control-halo-size);
@@ -42,8 +43,8 @@
   outline-offset: var(--component-selection-control-focus-ring-offset);
 }
 .ds-radio-dot:has(> input:checked):is(:has(> input:focus-visible), [data-force-state='focused']) {
-  --_border: var(--component-color-border-control-selected-pressed);
-  --_dot: var(--component-color-background-radio-dot-focus);
+  --_border: var(--component-color-border-control-selected-hover);
+  --_dot: var(--component-color-background-control-selected-hover);
 }
 
 /* ---------- Hover ---------- */

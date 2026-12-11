@@ -5,14 +5,14 @@ A Toggle (switch) turns one setting on or off, and the change takes effect immed
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (built from two screenshots; open items below) |
-| **Version** | 0.1.0 |
+| **Status** | Final (PJ accepted measured sizes, guesses and dark-mode values, 2026-12-11) |
+| **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Toggle; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Toggle/Toggle.tsx` · import `{ Toggle }` from the package |
 
-> **Where the sizes came from.** Two 2x screenshots: the public set (Label Right / Left × Off / On × 5 states) and the hidden switch set. Track, thumb, focus ring and every track colour were measured and match in light mode. The thumb's faint shadow is left out (no shadow tokens yet) *(guess)*; dark-mode values are guesses.
+> **Where the sizes came from.** Two 2x screenshots: the public set (Label Right / Left × Off / On × 5 states) and the hidden switch set. Track, thumb, focus ring and every track colour were measured and match in light mode. The thumb's faint shadow is left out (no shadow tokens yet). PJ made the Off track darker for contrast and accepted the dark-mode values (2026-12-11).
 
 ## 01 Purpose / when to use
 
@@ -55,12 +55,14 @@ Other native `<input>` attributes pass through. `data-force-state` is for docs a
 
 | State | Off | On |
 |---|---|---|
-| Enabled | Track `toggle-off` (neutral-400) | Track `control-selected` (core-500) |
-| Hover | `toggle-off-hover` (neutral-500) | `control-selected-hover` (core-600) |
-| Pressed | `toggle-off-pressed` (neutral-600) | `control-selected-pressed` (core-700) |
+| Enabled | Track `toggle-off` (neutral-500) | Track `control-selected` (core-500) |
+| Hover | `toggle-off-hover` (neutral-600) | `control-selected-hover` (core-600) |
+| Pressed | `toggle-off-pressed` (neutral-700) | `control-selected-pressed` (core-700) |
 | Focused | Focus ring + Hover fill | Focus ring + Hover fill |
 | Disabled | `background-disabled` (neutral-200) | `control-selected-disabled` (core-500 at 30%) |
 
+- Off is one step darker than the screenshot (neutral-500, PJ 2026-12-11) so it meets 3:1; Hover and Pressed move one step too.
+- Disabled dims the label and secondary text to `color-text-disabled`.
 - No halo (unlike Checkbox and Radio). The thumb stays white (`toggle-thumb`) in every state.
 - Click the track or the label to switch; Space switches when focused.
 - The thumb slides in `motion-duration-moderate` (200ms) with `motion-easing-standard`; no motion with reduced-motion on.
@@ -77,7 +79,7 @@ Other native `<input>` attributes pass through. `data-force-state` is for docs a
 | Gap to text | `component-selection-control-gap` | 8px |
 | Text | `label-md-regular` / `text-sm` | as Checkbox |
 
-New tokens: `component.toggle.*`, colours `component.color.background.toggle-thumb` and `toggle-thumb-disabled` (white; neutral-400 in dark *(guess)*). Track colours already existed (`component.color.background.toggle-off*`, `control-selected*`).
+New tokens: `component.toggle.*`, colours `component.color.background.toggle-thumb` and `toggle-thumb-disabled` (white; neutral-400 in dark). Track colours already existed (`component.color.background.toggle-off*`, `control-selected*`); light `toggle-off*` moved one step darker in this build.
 
 ## 06 Mobile & touch
 
@@ -111,7 +113,7 @@ New tokens: `component.toggle.*`, colours `component.color.background.toggle-thu
 - **Role**: a real `<input type="checkbox" role="switch">`, announced as "switch, on / off".
 - **Name / description**: label via `aria-labelledby`, secondary text via `aria-describedby`.
 - **Keyboard**: Tab to focus, Space to switch. (Enter is not required for native switches.)
-- **Contrast**: the Off track in light mode is neutral-400 on white, **2.5:1, below the 3:1 WCAG 1.4.11 minimum**; the white thumb on it is also 2.5:1. Kept to match the screenshot *(needs input: use neutral-500, 4.2:1, for Off?)*. On: core-500 6.1:1. Dark Off: 3.4:1.
+- **Contrast**: Off track neutral-500 is 4.2:1 on white, and the white thumb on it 4.2:1 (WCAG 1.4.11 needs 3:1). On: core-500 6.1:1. Dark Off: 3.4:1.
 - **Forced colours**: outlined track, ButtonText thumb; Highlight when On.
 
 ## 09 Content & localization
@@ -127,13 +129,14 @@ Checkbox, Radio, Inline Alert / Toast (for failures), Settings list pattern [not
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | PJ decisions: Off track neutral-500 (hover 600, pressed 700) for 3:1 contrast; disabled text dimmed; dark values final. |
 | 0.1.0 | 2026-12-11 | First build from the public and base-set screenshots. Base part `.ToggleSwitch`. New `component.toggle.*` tokens. |
 
 ## Before publishing checklist
 
-- [ ] Off-track contrast decided (2.5:1 today).
+- [x] Off-track contrast decided (neutral-500, 4.2:1).
 - [ ] Secondary text with Label Left decided (allowed in code, not in the screenshot).
 - [ ] Thumb shadow decided.
-- [ ] Dark-mode values reviewed.
+- [x] Dark-mode values reviewed.
 - [ ] Owner, Figma link and hosted Storybook link filled in.
 - [ ] Keyboard and screen reader pass.
