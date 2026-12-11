@@ -5,14 +5,14 @@ A Counter shows how many items something holds, as a small pill with a list icon
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
+| **Status** | Ready (best guesses accepted 2026-12-11; owner and Figma link still open) |
+| **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Counter (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/Counter/Counter.tsx` · import `{ Counter }` from the package |
 
-> **Where the sizes came from.** One 2x screenshot (Type × Semantic, number "2"), no Figma file. Height (20px), width with one digit (33px) and all Subtle fills were measured and match tokens exactly. Icon size, gap and text size are guesses. Prominent fills for Success, Warning and Critical are one step darker than the screenshot (see 05). Candidate component tokens sit in `Counter.css` as `--ds-counter-*`.
+> **Where the sizes came from.** One 2x screenshot (Type × Semantic, number "2"), no Figma file. Height (20px), width with one digit (33px) and all Subtle fills were measured and match tokens exactly. Icon size, gap and text size were best guesses, accepted as final on 2026-12-11. Prominent fills for Success, Warning and Critical are one step darker than the screenshot (see 05). Candidate component tokens sit in `Counter.css` as `--ds-counter-*`.
 
 ## 01 Purpose / when to use
 
@@ -22,7 +22,7 @@ A Counter shows how many items something holds, as a small pill with a list icon
 
 **When not to use**
 - A status or category word: use **Badge**.
-- An unread dot or a notification count on an icon: [needs input: is there a notification badge component?].
+- An unread dot or a notification count on an icon: use **Icon Badge** or **Badge**.
 - Risk levels: use **Risk Indicator**.
 
 ## 02 Anatomy
@@ -35,7 +35,7 @@ A Counter shows how many items something holds, as a small pill with a list icon
 
 | Figma property | React prop | Values | Default |
 |---|---|---|---|
-| Type | `variant` | `prominent`, `subtle` | `subtle` [needs input: Figma default] |
+| Type | `variant` | `prominent`, `subtle` | `subtle` |
 | Semantic | `semantic` | `success`, `warning`, `critical`, `core`, `neutral` | `neutral` |
 | (number) | `count` | number | — (required) |
 | — | `max` | number | 99 |
@@ -60,9 +60,9 @@ Static: no hover, focus or disabled states. If the count is clickable (e.g. it f
 | Height | 20px | `size-300` |
 | Min width | 20px | `size-300` |
 | Padding inline | 6px (measured) | `space-0-25` + `space-0-125` (no 6px space token) |
-| Gap *(guess)* | 2px | `space-0-125` |
-| Icon *(guess)* | 12px | `icon-size-100` |
-| Text *(guess)* | 14/18, 400, tabular numbers | `label-md-regular` |
+| Gap | 2px | `space-0-125` |
+| Icon | 12px | `icon-size-100` |
+| Text | 14/18, 400, tabular numbers | `label-md-regular` |
 | Radius | full | `corner-radius-rounded` |
 
 | Semantic | Prominent fill (text + icon `color-text-on-strong`) | Subtle fill / text |
@@ -73,7 +73,7 @@ Static: no hover, focus or disabled states. If the count is clickable (e.g. it f
 | Core | `color-background-core-strong` #0058DB (exact) | `color-background-core-subtle` / `color-text-core` |
 | Neutral | `color-background-neutral-strong` #5D5D5D (exact) | `color-background-neutral-subtle` / `color-text-default` |
 
-The screenshot's Success, Warning and Critical fills (role-500) pass 4.5:1 with white in light mode, but no alias token keeps role-500 in dark mode. `background-{role}-strong` is the same in both modes, so Prominent counters look the same on light and dark surfaces. [needs input: keep the strong tokens, or add `component.color.background.counter-*` at role-500 to match Figma exactly?]
+The screenshot's Success, Warning and Critical fills (role-500) pass 4.5:1 with white in light mode, but no alias token keeps role-500 in dark mode. `background-{role}-strong` is the same in both modes, so Prominent counters look the same on light and dark surfaces. Decided 2026-12-11: keep the strong tokens.
 
 ## 06 Mobile & touch
 
@@ -97,7 +97,7 @@ Not interactive, so no touch target. If you wrap it in a control, that control n
 
 Family page: **Status & Feedback Indicators**.
 
-**Counter** · 10 instances · Type × 2 · Semantic × 5 · default: Subtle, Neutral [needs input].
+**Counter** · 10 instances · Type × 2 · Semantic × 5 · default: Subtle, Neutral.
 
 Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Counter / Component set). Columns: Instance · Type · Semantic · Icon · Value.
 
@@ -110,7 +110,7 @@ Read the table as: one row per variant; the Instance column is the real componen
 ## 09 Content & localization
 
 - Numbers use the font's tabular figures so counters line up in lists.
-- Translate `label`; format large numbers in your locale before passing `max` text if needed. [needs input: localised number formatting, e.g. "1,2 k"?]
+- Translate `label`. Numbers show as plain digits; compact formats ("1.2k") are not supported, so use `max` to cap long numbers.
 - Right-to-left: icon moves to the start automatically.
 
 ## 10 Related components
@@ -122,11 +122,12 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | All best guesses accepted as final; open questions closed. |
 | 0.1.0 | 2026-12-11 | First build in React from one screenshot. New List icon. No new tokens. |
 
 ## Before publishing checklist
 
-- [ ] Prominent fill tokens decided (strong vs Figma role-500).
-- [ ] Icon size, gap and text size confirmed (guesses).
-- [ ] Default Type and Semantic confirmed.
+- [x] Prominent fill tokens decided (2026-12-11): `background-{role}-strong`.
+- [x] Icon size, gap and text size confirmed (2026-12-11).
+- [x] Default Type and Semantic confirmed (2026-12-11): Subtle, Neutral.
 - [ ] Owner and Figma link filled in.

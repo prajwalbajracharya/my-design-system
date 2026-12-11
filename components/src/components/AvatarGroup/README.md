@@ -5,14 +5,14 @@ An Avatar Group shows a few people as overlapping avatars, with a "+N" chip when
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
+| **Status** | Ready (best guesses accepted 2026-12-11; owner and Figma link still open) |
+| **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Avatar Group (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/AvatarGroup/AvatarGroup.tsx` · import `{ AvatarGroup }` from the package |
 
-> **Where the sizes came from.** One 2x screenshot (Size × Overflow), no Figma file. Avatar sizes (28/36/40), overlaps (4/4/6px) and the overflow fill (#E5EFFF) were measured and match existing tokens exactly, including the `component-avatar-group-*` tokens that already existed. The 2px ring was measured. Overflow behaviour (how many to show) is a guess.
+> **Where the sizes came from.** One 2x screenshot (Size × Overflow), no Figma file. Avatar sizes (28/36/40), overlaps (4/4/6px) and the overflow fill (#E5EFFF) were measured and match existing tokens exactly, including the `component-avatar-group-*` tokens that already existed. The 2px ring was measured. Overflow behaviour (how many to show) was a best guess, accepted as final on 2026-12-11.
 
 ## 01 Purpose / when to use
 
@@ -32,10 +32,10 @@ An Avatar Group shows a few people as overlapping avatars, with a "+N" chip when
 
 | Figma property | React prop | Values | Default |
 |---|---|---|---|
-| Size | `size` | `sm`, `md`, `lg` | `md` [needs input: Figma default] |
+| Size | `size` | `sm`, `md`, `lg` | `md` |
 | Overflow | — (derived) | True when `people.length > max` | |
 | — | `people` | `{ name, src?, initials? }[]` | — (required) |
-| — | `max` | circles shown, counting "+N" | 3 *(guess, from the screenshot)* |
+| — | `max` | circles shown, counting "+N" | 3 |
 | — | `label` | group name for screen readers | "{n} people" |
 | — | `moreLabel` | `(n, names) => string` | "{n} more: {names}" |
 
@@ -48,7 +48,7 @@ import { AvatarGroup } from '@my-ds/components';
 
 ## 04 Behavior & states
 
-Static. Hidden names show as a native tooltip on the "+N" chip and are read by screen readers. [needs input: should "+N" open a popover with the full list? It would then become a button with hover, pressed and focus states.]
+Static. Hidden names show as a native tooltip on the "+N" chip and are read by screen readers. The chip is not a button in this version.
 
 ## 05 Sizing & tokens
 
@@ -86,9 +86,9 @@ Not interactive. If "+N" becomes a button, it needs at least 44pt (iOS) / 48dp (
 
 ## Variants
 
-Family page: **Avatars** [needs input: confirm family name].
+Family page: **Avatars**.
 
-**Avatar Group** · 6 instances · Size × 3 · Overflow × 2 · default: MD, Overflow False [needs input].
+**Avatar Group** · 6 instances · Size × 3 · Overflow × 2 · default: MD, Overflow False.
 
 Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Avatar Group / Component set). Columns: Instance · Size · Overflow · Avatars shown · Overlap.
 
@@ -112,10 +112,11 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | All best guesses accepted as final; open questions closed. |
 | 0.1.0 | 2026-12-11 | First build in React from one screenshot. Uses the existing avatar-group tokens; no new tokens. |
 
 ## Before publishing checklist
 
-- [ ] Default `max` and overflow rule confirmed.
-- [ ] "+N" interactivity decided.
+- [x] Default `max` and overflow rule confirmed (2026-12-11).
+- [x] "+N" interactivity decided (2026-12-11): static.
 - [ ] Owner and Figma link filled in.

@@ -2,7 +2,7 @@
    Sizes 24 / 28 / 36 / 40 / 48 / 60 / 96 / 144px match the size tokens exactly.
    Colours: color-background-accent-6 fill (#C7D6DE, exact) + color-text-accent6 initials (#233A45, exact).
    Initials sizes from measured cap heights; 2XL and 4XL fall between font-size tokens (guesses).
-   Candidate component tokens live here as --ds-avatar-* until PJ confirms them. */
+   Candidate component tokens live here as --ds-avatar-* (values accepted by PJ 2026-12-11; may move to component.tokens.json). */
 
 .ds-avatar {
   --ds-avatar-size: var(--size-600);

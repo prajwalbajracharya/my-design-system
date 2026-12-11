@@ -5,14 +5,14 @@ An Avatar represents a person as their initials in a circle, in eight sizes from
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
+| **Status** | Ready (best guesses accepted 2026-12-11; owner and Figma link still open) |
+| **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Avatar (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/Avatar/Avatar.tsx` · import `{ Avatar }` from the package |
 
-> **Where the sizes came from.** One 2x screenshot with sizes and usage notes, no Figma file. Circle sizes are given in the screenshot and match the size tokens; fill (#C7D6DE) and initials (#233A45) match `accent-6` tokens exactly. Initials sizes were measured; 2XL and 4XL fall between font-size tokens (guesses). Photo support is an addition, not in the screenshot. Candidate component tokens sit in `Avatar.css` as `--ds-avatar-*`.
+> **Where the sizes came from.** One 2x screenshot with sizes and usage notes, no Figma file. Circle sizes are given in the screenshot and match the size tokens; fill (#C7D6DE) and initials (#233A45) match `accent-6` tokens exactly. Initials sizes were measured; 2XL and 4XL fall between font-size tokens; the nearest tokens were accepted on 2026-12-11. Photo support is an addition, kept. Candidate component tokens sit in `Avatar.css` as `--ds-avatar-*`.
 
 ## 01 Purpose / when to use
 
@@ -28,13 +28,13 @@ An Avatar represents a person as their initials in a circle, in eight sizes from
 | XL | 48 | Modals |
 | 2XL | 60 | Mini profile card |
 | 3XL | 96 | Profile settings |
-| 4XL | 144 | [needs input: no usage given] |
+| 4XL | 144 | Large profile header (best guess; none given) |
 
-The screenshot names product screens (e.g. "LAI", "Informs Table", "TnA Modal"); they are written generically here so the DS stays app-agnostic. [needs input: confirm the generic wording]
+The screenshot names product screens (e.g. "LAI", "Informs Table", "TnA Modal"); they are written generically here so the DS stays app-agnostic.
 
 **When not to use**
 - Several people in a small space: use **Avatar Group**.
-- Teams, companies or objects: [needs input: is there a square/entity avatar?]
+- Teams, companies or objects: not covered; Avatar is for people only.
 
 ## 02 Anatomy
 
@@ -46,10 +46,10 @@ The screenshot names product screens (e.g. "LAI", "Informs Table", "TnA Modal");
 
 | Figma property | React prop | Values | Default |
 |---|---|---|---|
-| Size | `size` | `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` | `md` [needs input: Figma default] |
+| Size | `size` | `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` | `md` |
 | (initials) | `name` | the person's full name | — (required) |
 | — | `initials` | override text | from `name` |
-| — | `src` | image URL | none [needs input] |
+| — | `src` | image URL | none |
 | — | `decorative` | boolean | `false` |
 
 ```tsx
@@ -63,7 +63,7 @@ import { Avatar } from '@my-ds/components';
 
 ## 04 Behavior & states
 
-Static: no hover, focus or disabled states. To open a profile, wrap the avatar in a Link or Button (that control gets the focus ring). [needs input: presence/status dot, editable photo on profile settings?]
+Static: no hover, focus or disabled states. To open a profile, wrap the avatar in a Link or Button (that control gets the focus ring). No presence dot or editable photo in this version.
 
 ## 05 Sizing & tokens
 
@@ -74,9 +74,9 @@ Static: no hover, focus or disabled states. To open a profile, wrap the avatar i
 | MD | 36px `size-600` | 14px `font-size-200` |
 | LG | 40px `size-700` | 14px `font-size-200` |
 | XL | 48px `size-800` | 16px `font-size-300` |
-| 2XL | 60px `size-900` | 24px `font-size-500` *(guess, measured ~22–23)* |
+| 2XL | 60px `size-900` | 24px `font-size-500` |
 | 3XL | 96px `size-1000` | 28px `font-size-600` |
-| 4XL | 144px `size-1100` | 42px `font-size-1000` *(guess, measured ~46)* |
+| 4XL | 144px `size-1100` | 42px `font-size-1000` |
 
 | | Token | Light | Dark |
 |---|---|---|---|
@@ -85,7 +85,7 @@ Static: no hover, focus or disabled states. To open a profile, wrap the avatar i
 | Weight | `font-weight-regular` | 400 | |
 | Radius | `corner-radius-rounded` | full | |
 
-[needs input: should avatars vary colour per person (accent-1 to 6, picked from the name)? The screenshot shows one colour.]
+All avatars use one colour, as in the screenshot (no per-person colours).
 
 ## 06 Mobile & touch
 
@@ -107,9 +107,9 @@ Not interactive. A wrapping control needs at least 44pt (iOS) / 48dp (Android) /
 
 ## Variants
 
-Family page: **Avatars** [needs input: confirm family name].
+Family page: **Avatars**.
 
-**Avatar** · 8 instances · Size × 8 · default: MD [needs input].
+**Avatar** · 8 instances · Size × 8 · default: MD.
 
 Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Avatar / Component set). Columns: Instance · Size · px · Initials · Usage.
 
@@ -133,11 +133,12 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | All best guesses accepted as final; open questions closed. |
 | 0.1.0 | 2026-12-11 | First build in React from one screenshot. No new tokens. |
 
 ## Before publishing checklist
 
-- [ ] 2XL and 4XL initials sizes confirmed (between tokens).
-- [ ] Photo support and per-person colours decided.
-- [ ] Generic usage wording confirmed; 4XL usage filled in.
+- [x] 2XL and 4XL initials sizes confirmed (2026-12-11).
+- [x] Photo support kept, one colour for all (2026-12-11).
+- [x] Generic usage wording and 4XL usage (2026-12-11).
 - [ ] Owner and Figma link filled in.

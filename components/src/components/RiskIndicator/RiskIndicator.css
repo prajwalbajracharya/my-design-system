@@ -4,7 +4,7 @@
    Colours: Subtle = ring color-border-{role}-strong (matches exactly) + letter color-text-{role}, no fill.
    Prominent = color-background-{role}-strong + text-on-strong (one step darker than the screenshot for High,
    Moderate and Low, so white letters pass 4.5:1; same rule as Counter Prominent).
-   Candidate component tokens live here as --ds-risk-* until PJ confirms them. */
+   Candidate component tokens live here as --ds-risk-* (values accepted by PJ 2026-12-11; may move to component.tokens.json). */
 
 .ds-risk {
   --ds-risk-size: var(--size-300);

@@ -21,7 +21,7 @@ const RISK: Record<RiskLevel, string> = { high: 'High', moderate: 'Moderate', lo
 const LETTER: Record<RiskLevel, string> = { high: 'H', moderate: 'M', low: 'L', na: 'NA' };
 const USAGE: Record<string, string> = {
   xs: 'Charts, reporting', sm: 'Dense tables', md: 'Tables', lg: 'Side sheet, popover',
-  xl: 'Modals', '2xl': 'Mini profile', '3xl': 'Profile settings', '4xl': '— [needs input]',
+  xl: 'Modals', '2xl': 'Mini profile', '3xl': 'Profile settings', '4xl': 'Large profile header',
 };
 const three = [{ name: 'Ana Bell' }, { name: 'Ben Okafor' }, { name: 'Chen Li' }];
 const five = [...three, { name: 'Dana Ruiz' }, { name: 'Eli Stone' }];

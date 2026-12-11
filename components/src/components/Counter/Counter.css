@@ -1,5 +1,5 @@
 /* Counter. Tokens only. Measured from one 2x screenshot (no Figma file): 20px tall pill, 33px wide with one digit.
-   Candidate component tokens live here as --ds-counter-* until PJ confirms them.
+   Candidate component tokens live here as --ds-counter-* (values accepted by PJ 2026-12-11; may move to component.tokens.json).
    Colours: Prominent = color-background-{role}-strong + text/icon-on-strong (same fill in light and dark).
    Subtle = color-background-{role}-subtle + color-text-{role} / color-icon-{role}. Warning = pending role. */
 

@@ -5,14 +5,14 @@ A Risk Indicator shows a risk level as a letter in a circle: H (High), M (Modera
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.0 |
+| **Status** | Ready (best guesses accepted 2026-12-11; owner and Figma link still open) |
+| **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Risk Indicator (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/RiskIndicator/RiskIndicator.tsx` · import `{ RiskIndicator }` from the package |
 
-> **Where the sizes came from.** One 2x screenshot (Size × Risk × Type), no Figma file. Circle sizes (16/20/24/28/36), ring widths and letter sizes were measured; Subtle ring colours match tokens exactly. NA letter size is a guess. Prominent fills are one step darker than the screenshot (see 05). Candidate component tokens sit in `RiskIndicator.css` as `--ds-risk-*`.
+> **Where the sizes came from.** One 2x screenshot (Size × Risk × Type), no Figma file. Circle sizes (16/20/24/28/36), ring widths and letter sizes were measured; Subtle ring colours match tokens exactly. NA letter size was a best guess, accepted as final on 2026-12-11. Prominent fills are one step darker than the screenshot (see 05). Candidate component tokens sit in `RiskIndicator.css` as `--ds-risk-*`.
 
 ## 01 Purpose / when to use
 
@@ -33,8 +33,8 @@ A Risk Indicator shows a risk level as a letter in a circle: H (High), M (Modera
 | Figma property | React prop | Values | Default |
 |---|---|---|---|
 | Risk | `risk` | `high`, `moderate`, `low`, `na` | — (required) |
-| Type | `variant` | `subtle`, `prominent` | `subtle` [needs input: Figma default] |
-| Size | `size` | `sm`, `md`, `lg`, `xl`, `2xl` | `md` [needs input] |
+| Type | `variant` | `subtle`, `prominent` | `subtle` |
+| Size | `size` | `sm`, `md`, `lg`, `xl`, `2xl` | `md` |
 | — | `abbreviation` | 1 to 2 characters | H / M / L / NA |
 | — | `label` | text (screen reader + tooltip) | "High risk", "Moderate risk", "Low risk", "Risk not available" |
 
@@ -48,11 +48,11 @@ import { RiskIndicator } from '@my-ds/components';
 
 ## 04 Behavior & states
 
-Static: no hover, focus or disabled states. The full meaning shows as a native tooltip (`title`) on mouse hover. [needs input: use the DS Tooltip once it exists?]
+Static: no hover, focus or disabled states. The full meaning shows as a native tooltip (`title`) on mouse hover. Switch to the DS Tooltip once it exists.
 
 ## 05 Sizing & tokens
 
-| Size | Circle | Ring | Letter (H/M/L) | NA letters *(guess)* |
+| Size | Circle | Ring | Letter (H/M/L) | NA letters |
 |---|---|---|---|---|
 | SM | 16px `size-200` | 1px `border-width-standard` | 10px (`font-size-100` − 2px; no 10px token) | 70% |
 | MD | 20px `size-300` | 1px | 12px `font-size-100` | 70% |
@@ -69,7 +69,7 @@ Letters are bold 600 (`font-weight-bold`).
 | Low | `color-border-success-strong` / `color-text-success` | `color-background-success-strong` #007228 (screenshot #158839) |
 | N/A | `color-border-neutral-subtle` / `color-text-subtle` | `color-background-neutral-strong` #5D5D5D (exact) |
 
-White on the screenshot's Moderate orange (#E17017) is 3.2:1, which fails for letters this small. Using `background-{role}-strong` for all four keeps one rule (same as Counter) and passes 4.5:1. The screenshot's NA letters were light grey (#A3A3A3, 2.5:1); this uses `color-text-subtle` (6.6:1). [needs input: confirm both changes]
+White on the screenshot's Moderate orange (#E17017) is 3.2:1, which fails for letters this small. Using `background-{role}-strong` for all four keeps one rule (same as Counter) and passes 4.5:1. The screenshot's NA letters were light grey (#A3A3A3, 2.5:1); this uses `color-text-subtle` (6.6:1). Both changes confirmed 2026-12-11.
 
 ## 06 Mobile & touch
 
@@ -93,7 +93,7 @@ Not interactive. On touch screens the tooltip is not available, so show the word
 
 Family page: **Status & Feedback Indicators**.
 
-**Risk Indicator** · 40 instances · Size × 5 · Type × 2 · Risk × 4 · default: Subtle, MD [needs input].
+**Risk Indicator** · 40 instances · Size × 5 · Type × 2 · Risk × 4 · default: Subtle, MD.
 
 Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Risk Indicator / Component set). Columns: Instance · Size · Type · Risk · Letter.
 
@@ -118,11 +118,12 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-11 | All best guesses accepted as final; open questions closed. |
 | 0.1.0 | 2026-12-11 | First build in React from one screenshot. No new tokens. |
 
 ## Before publishing checklist
 
-- [ ] Prominent fills and NA letter colour confirmed (changed for contrast).
-- [ ] NA letter size and SM 10px letter confirmed (no 10px font token).
-- [ ] Default Type and Size confirmed.
+- [x] Prominent fills and NA letter colour confirmed (2026-12-11).
+- [x] NA letter size and SM 10px letter confirmed (2026-12-11).
+- [x] Default Type and Size confirmed (2026-12-11): Subtle, MD.
 - [ ] Owner and Figma link filled in.

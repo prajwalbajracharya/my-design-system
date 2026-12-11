@@ -13,7 +13,7 @@ export interface AvatarProps extends Omit<ComponentPropsWithRef<'span'>, 'childr
   size?: AvatarSize;
   /** Initials override. Default: first letter of the first and last word of `name` (one letter at XS). */
   initials?: string;
-  /** Optional photo. Falls back to initials if it fails to load. [needs input: image avatars are not in the screenshot] */
+  /** Optional photo. Falls back to initials if it fails to load. */
   src?: string;
   /** Hide from screen readers when the name is already shown next to the avatar. Default false. */
   decorative?: boolean;

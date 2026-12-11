@@ -34,7 +34,7 @@ export const ComponentSet: Story = {
   },
 };
 
-/** A photo, with initials as the fallback when it fails to load. [needs input: image avatars are not in the screenshot] */
+/** A photo, with initials as the fallback when it fails to load. */
 export const WithPhotoFallback: Story = {
   args: { name: 'Ben Okafor', src: 'data:image/png;base64,invalid', size: 'xl' },
   play: async ({ canvas }) => {
