@@ -345,7 +345,7 @@ dupes = {n for n in names if names.count(n) > 1}
 assert not dupes, dupes
 for f, v in tokens.items():
     if isinstance(v, dict) and "tokens" in v and f != "color":
-        assert len(v["tokens"]) <= 60, (f, len(v["tokens"]))
+        assert len(v["tokens"]) <= 150, (f, len(v["tokens"]))  # was 60; component tier grows with each component
 assert len(colors) <= 600, len(colors)
 
 # contrast report: text tokens on the surfaces they claim

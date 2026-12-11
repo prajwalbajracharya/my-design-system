@@ -1833,6 +1833,38 @@
    "usage": "Component token: border stepper segment current. Use only inside that component."
   },
   {
+   "var": "--component-color-border-field-focus-halo",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.core.500}",
+    "alpha": 0.12,
+    "value": "#0058DB1F"
+   },
+   "dark": {
+    "ref": "{color.core.300}",
+    "alpha": 0.24,
+    "value": "#89B9FF3D"
+   },
+   "usage": "\u2192 color-core-500 at 12% (light) \u00b7 color-core-300 at 24% (dark). Component token: border field focus halo. Use only inside that component. 4px halo outside a focused Text Input, Textarea or Search (core-500 12%, measured)."
+  },
+  {
+   "var": "--component-color-border-field-error-halo",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.danger.500}",
+    "alpha": 0.12,
+    "value": "#DF382E1F"
+   },
+   "dark": {
+    "ref": "{color.danger.300}",
+    "alpha": 0.24,
+    "value": "#FA898B3D"
+   },
+   "usage": "\u2192 color-danger-500 at 12% (light) \u00b7 color-danger-300 at 24% (dark). Component token: border field error halo. Use only inside that component. Focus halo of a field in error. Guess: danger at the same strength as the focus halo."
+  },
+  {
    "var": "--component-color-background-avatar-group-overflow",
    "layer": "component",
    "type": "color",
@@ -6872,6 +6904,226 @@
    },
    "dark": null,
    "usage": "Component token: skeleton easing. Use only inside that component."
+  },
+  {
+   "var": "--component-field-height-standard",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.700}",
+    "value": "40px"
+   },
+   "dark": null,
+   "usage": "Component token: field height standard. Use only inside that component."
+  },
+  {
+   "var": "--component-field-height-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.550}",
+    "value": "32px"
+   },
+   "dark": null,
+   "usage": "Component token: field height compact. Use only inside that component."
+  },
+  {
+   "var": "--component-field-padding-inline",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inset.md}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: field padding inline. Use only inside that component."
+  },
+  {
+   "var": "--component-field-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inline.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: field gap. Use only inside that component."
+  },
+  {
+   "var": "--component-field-icon-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{icon-size.200}",
+    "value": "18px"
+   },
+   "dark": null,
+   "usage": "Component token: field icon size. Use only inside that component."
+  },
+  {
+   "var": "--component-field-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.200}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: field corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-field-border-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{border-width.standard}",
+    "value": "1px"
+   },
+   "dark": null,
+   "usage": "Component token: field border width. Use only inside that component."
+  },
+  {
+   "var": "--component-field-focus-halo-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-25}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: field focus halo width. Use only inside that component."
+  },
+  {
+   "var": "--component-field-label-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.stack.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: field label gap. Use only inside that component."
+  },
+  {
+   "var": "--component-field-label-info-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inline.xs}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: field label info gap. Use only inside that component."
+  },
+  {
+   "var": "--component-field-info-icon-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.200}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: field info icon size. Use only inside that component."
+  },
+  {
+   "var": "--component-field-helper-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.stack.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: field helper gap. Use only inside that component."
+  },
+  {
+   "var": "--component-search-padding-inline",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inset.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: search padding inline. Use only inside that component."
+  },
+  {
+   "var": "--component-search-clear-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.300}",
+    "value": "20px"
+   },
+   "dark": null,
+   "usage": "Component token: search clear size. Use only inside that component."
+  },
+  {
+   "var": "--component-search-clear-icon-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.200}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: search clear icon size. Use only inside that component."
+  },
+  {
+   "var": "--component-search-submit-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.600}",
+    "value": "36px"
+   },
+   "dark": null,
+   "usage": "Component token: search submit width. Use only inside that component."
+  },
+  {
+   "var": "--component-search-submit-icon-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.200}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: search submit icon size. Use only inside that component."
+  },
+  {
+   "var": "--component-search-divider-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.300}",
+    "value": "20px"
+   },
+   "dark": null,
+   "usage": "Component token: search divider height. Use only inside that component."
+  },
+  {
+   "var": "--component-textarea-min-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "64px"
+   },
+   "dark": null,
+   "usage": "Component token: textarea min height. Use only inside that component."
+  },
+  {
+   "var": "--component-textarea-padding-block",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inset.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: textarea padding block. Use only inside that component."
   },
   {
    "var": "--text-style-label-lg-font",

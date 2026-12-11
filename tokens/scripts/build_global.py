@@ -64,6 +64,22 @@ component = {
     ("text-gap","{space.1-25}"),
     ("duration","{motion.duration.loop}"),("easing","{motion.easing.in-out}"),
   ],
+  # Form fields (2026-12-11): shared by Text Input, Textarea and Search. Measured from PJ's 2x screenshot.
+  "field": [
+    ("height-standard","{size.700}"),("height-compact","{size.550}"),
+    ("padding-inline","{space.inset.md}"),("gap","{space.inline.sm}"),("icon-size","{icon-size.200}"),
+    ("corner-radius","{corner-radius.200}"),("border-width","{border-width.standard}"),
+    ("focus-halo-width","{space.0-25}"),
+    ("label-gap","{space.stack.sm}"),("label-info-gap","{space.inline.xs}"),("info-icon-size","{size.200}"),
+    ("helper-gap","{space.stack.sm}"),
+  ],
+  "search": [
+    ("padding-inline","{space.inset.sm}"),("clear-size","{size.300}"),("clear-icon-size","{size.200}"),
+    ("submit-width","{size.600}"),("submit-icon-size","{size.200}"),("divider-height","{size.300}"),
+  ],
+  "textarea": [
+    ("min-height",64),("padding-block","{space.inset.sm}"),
+  ],
 }
 
 def num(v):

@@ -164,6 +164,8 @@ divider                   neutral.200 | neutral.700
 divider-inverse           neutral.500
 divider-ai                ai.100 | ai.600
 stepper-segment-current   core.300
+field-focus-halo          mix(core.500,0.12) | mix(core.300,0.24)
+field-error-halo          mix(danger.500,0.12) | mix(danger.300,0.24)
 """,
 "component.color.background": """
 avatar-group-overflow     core.100 | core.900
@@ -217,6 +219,8 @@ DESC = {
  "color.chart.categorical-1": "Blue.", "color.chart.categorical-2": "Green.",
  "color.chart.categorical-3": "Rose. Replaces the deprecated maroon palette.",
  "color.chart.categorical-4": "Orange.", "color.chart.categorical-5": "Purple.", "color.chart.categorical-6": "Sky blue.",
+ "component.color.border.field-focus-halo": "4px halo outside a focused Text Input, Textarea or Search (core-500 12%, measured).",
+ "component.color.border.field-error-halo": "Focus halo of a field in error. Guess: danger at the same strength as the focus halo.",
  "component.color.background.toast-stack-overlay": "Surface at 50%. Dark mode follows surface, as in the original.",
 }
 
