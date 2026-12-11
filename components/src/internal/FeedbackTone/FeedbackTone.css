@@ -6,8 +6,8 @@
      --ds-feedback-accent  left bar        color-border-{role}-strong       (Toast)
      --ds-feedback-text    title + body    color-text-{role}
      --ds-feedback-icon    status icon     color-icon-{role}
-   Roles: info = core, error = danger, warning = pending, success = success, notice = support.
-   Neutral is the defaults below: plain surface, neutral border, default text. */
+   Semantic names are the token role names (core, danger, pending, success, support, neutral). Figma calls them
+   Info, Error, Warning, Success, Notice, Neutral. Neutral is the defaults below: plain surface, neutral border, default text. */
 
 .ds-feedback {
   --ds-feedback-bg: var(--color-background-surface-default);
@@ -20,11 +20,11 @@
   background: var(--ds-feedback-bg);
 }
 
-.ds-feedback--info    { --ds-feedback-bg: var(--color-background-core-subtle);    --ds-feedback-border: var(--color-border-core-subtle);    --ds-feedback-accent: var(--color-border-core-strong);    --ds-feedback-text: var(--color-text-core);    --ds-feedback-icon: var(--color-icon-core); }
-.ds-feedback--error   { --ds-feedback-bg: var(--color-background-danger-subtle);  --ds-feedback-border: var(--color-border-danger-subtle);  --ds-feedback-accent: var(--color-border-danger-strong);  --ds-feedback-text: var(--color-text-danger);  --ds-feedback-icon: var(--color-icon-danger); }
-.ds-feedback--warning { --ds-feedback-bg: var(--color-background-pending-subtle); --ds-feedback-border: var(--color-border-pending-subtle); --ds-feedback-accent: var(--color-border-pending-strong); --ds-feedback-text: var(--color-text-pending); --ds-feedback-icon: var(--color-icon-pending); }
+.ds-feedback--core { --ds-feedback-bg: var(--color-background-core-subtle);    --ds-feedback-border: var(--color-border-core-subtle);    --ds-feedback-accent: var(--color-border-core-strong);    --ds-feedback-text: var(--color-text-core);    --ds-feedback-icon: var(--color-icon-core); }
+.ds-feedback--danger { --ds-feedback-bg: var(--color-background-danger-subtle);  --ds-feedback-border: var(--color-border-danger-subtle);  --ds-feedback-accent: var(--color-border-danger-strong);  --ds-feedback-text: var(--color-text-danger);  --ds-feedback-icon: var(--color-icon-danger); }
+.ds-feedback--pending { --ds-feedback-bg: var(--color-background-pending-subtle); --ds-feedback-border: var(--color-border-pending-subtle); --ds-feedback-accent: var(--color-border-pending-strong); --ds-feedback-text: var(--color-text-pending); --ds-feedback-icon: var(--color-icon-pending); }
 .ds-feedback--success { --ds-feedback-bg: var(--color-background-success-subtle); --ds-feedback-border: var(--color-border-success-subtle); --ds-feedback-accent: var(--color-border-success-strong); --ds-feedback-text: var(--color-text-success); --ds-feedback-icon: var(--color-icon-success); }
-.ds-feedback--notice  { --ds-feedback-bg: var(--color-background-support-subtle); --ds-feedback-border: var(--color-border-support-subtle); --ds-feedback-accent: var(--color-border-support-strong); --ds-feedback-text: var(--color-text-support); --ds-feedback-icon: var(--color-icon-support); }
+.ds-feedback--support { --ds-feedback-bg: var(--color-background-support-subtle); --ds-feedback-border: var(--color-border-support-subtle); --ds-feedback-accent: var(--color-border-support-strong); --ds-feedback-text: var(--color-text-support); --ds-feedback-icon: var(--color-icon-support); }
 /* neutral = the defaults above */
 
 /* Action slot. The screenshot shows the Secondary Subtle button with a white fill on the tinted surface, while the

@@ -21,5 +21,5 @@ export { PriorityIndicator } from './components/PriorityIndicator/PriorityIndica
 export type { PriorityIndicatorProps, PriorityLevel } from './components/PriorityIndicator/PriorityIndicator';
 export { InlineAlert } from './components/InlineAlert/InlineAlert';
 export type { InlineAlertProps, InlineAlertSemantic, InlineAlertStacked } from './components/InlineAlert/InlineAlert';
-export { Toast } from './components/Toast/Toast';
-export type { ToastProps, ToastSemantic } from './components/Toast/Toast';
+export { Toast, ToastRegion } from './components/Toast/Toast';
+export type { ToastProps, ToastSemantic, ToastRegionProps } from './components/Toast/Toast';

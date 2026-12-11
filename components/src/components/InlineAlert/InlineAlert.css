@@ -1,18 +1,16 @@
-/* Inline Alert. Tokens only. Colours come from the shared feedback tone (src/internal/FeedbackTone).
-   Sizes measured from one 2x screenshot (no Figma file). Candidate component tokens live here as
-   --ds-inline-alert-* until PJ confirms them (then they move to component.tokens.json).
-   Figma strokes sit inside the box, so padding subtracts the 1px border to keep Figma's outer size.
-
-   Measured: Stacked Off 48px tall with one line (8 + 32 button + 8); Stacked On 100px with two lines
-   (8 + 44 text + 8 gap + 32 button + 8). Text 14/22. Button = Button compact (32px). */
+/* Inline Alert. Tokens only: sizes come from component.inline-alert.* (tokens/component.tokens.json), colours
+   from the shared feedback tone (src/internal/FeedbackTone).
+   Measured from one 2x screenshot (no Figma file): Stacked Off 48px tall with one line (8 + 32 button + 8);
+   Stacked On 100px with two lines (8 + 44 text + 8 gap + 32 button + 8). Text 14/22. Button = Button compact.
+   Figma strokes sit inside the box, so padding subtracts the 1px border to keep Figma's outer size. */
 
 .ds-inline-alert {
-  --ds-inline-alert-padding-block: var(--space-inset-sm);   /* 8px (measured) */
-  --ds-inline-alert-padding-inline: var(--space-inset-md);  /* 12px (measured 12-13) */
-  --ds-inline-alert-gap: var(--space-inline-sm);            /* 8px icon–text (guess, measured 8-10) */
-  --ds-inline-alert-action-gap: var(--space-inline-lg);     /* 16px text–action (guess: minimum, text fills the rest) */
-  --ds-inline-alert-icon-size: var(--size-200);             /* 16px (guess, glyph measured 15px) */
-  --ds-inline-alert-radius: var(--corner-radius-200);       /* 4px (guess) */
+  --ds-inline-alert-padding-block: var(--component-inline-alert-padding-block);    /* 8px */
+  --ds-inline-alert-padding-inline: var(--component-inline-alert-padding-inline);  /* 12px */
+  --ds-inline-alert-gap: var(--component-inline-alert-gap);                        /* 8px icon–text */
+  --ds-inline-alert-action-gap: var(--component-inline-alert-action-gap);          /* 16px min text–action */
+  --ds-inline-alert-icon-size: var(--component-inline-alert-icon-size);            /* 16px */
+  --ds-inline-alert-radius: var(--component-inline-alert-corner-radius);           /* 4px */
   --ds-inline-alert-line: var(--line-height-lead-04);       /* 22px, line height of text-md */
   /* Row height the text and icon centre in: the compact button height, so one-line alerts are 48px with or without
      an action. */
@@ -71,11 +69,11 @@
    Measured: 8px padding all round, text starts at the top (no row centring), action drops below, right-aligned,
    8px under the text. Duplicated in the container query below for stacked="auto". */
 .ds-inline-alert--stacked .ds-inline-alert__box {
-  --ds-inline-alert-padding-inline: var(--space-inset-sm);  /* 8px (measured) */
+  --ds-inline-alert-padding-inline: var(--component-inline-alert-padding-inline-stacked);  /* 8px */
   --ds-inline-alert-row: var(--ds-inline-alert-line);
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas: 'icon text' 'action action';
-  row-gap: var(--space-stack-sm);                          /* 8px (measured) */
+  row-gap: var(--component-inline-alert-stack-gap);        /* 8px */
 }
 .ds-inline-alert--stacked .ds-inline-alert__box:not(:has(.ds-inline-alert__icon)) { grid-template-areas: 'text text' 'action action'; }
 .ds-inline-alert--stacked .ds-inline-alert__action { justify-self: end; margin-inline-start: var(--space-0); }
@@ -85,11 +83,11 @@
 .ds-inline-alert--auto { container: ds-inline-alert / inline-size; }
 @container ds-inline-alert (max-width: 399.98px) {
   .ds-inline-alert--auto .ds-inline-alert__box {
-    --ds-inline-alert-padding-inline: var(--space-inset-sm);
+    --ds-inline-alert-padding-inline: var(--component-inline-alert-padding-inline-stacked);
     --ds-inline-alert-row: var(--ds-inline-alert-line);
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas: 'icon text' 'action action';
-    row-gap: var(--space-stack-sm);
+    row-gap: var(--component-inline-alert-stack-gap);
   }
   .ds-inline-alert--auto .ds-inline-alert__box:not(:has(.ds-inline-alert__icon)) { grid-template-areas: 'text text' 'action action'; }
   .ds-inline-alert--auto .ds-inline-alert__action { justify-self: end; margin-inline-start: var(--space-0); }

@@ -1,23 +1,28 @@
 import './FeedbackTone.css';
 
 /**
- * Figma property "Semantic" for Inline Alert (all six) and Toast (the first four).
- * Token roles behind them: info = core, error = danger, warning = pending, success = success, notice = support,
- * neutral = plain surface.
+ * Figma property "Semantic" for Inline Alert (all six) and Toast (four). Values are the token role names, so the
+ * prop, the CSS class and the colour tokens all read the same (PJ, 2026-12-11).
+ * Figma names: core = Info, danger = Error, pending = Warning, success = Success, support = Notice, neutral = Neutral.
  */
-export type FeedbackSemantic = 'info' | 'error' | 'warning' | 'success' | 'notice' | 'neutral';
+export type FeedbackSemantic = 'core' | 'danger' | 'pending' | 'success' | 'support' | 'neutral';
 
-export const FEEDBACK_SEMANTICS: FeedbackSemantic[] = ['info', 'error', 'warning', 'success', 'notice', 'neutral'];
+export const FEEDBACK_SEMANTICS: FeedbackSemantic[] = ['core', 'danger', 'pending', 'success', 'support', 'neutral'];
 
 export const FEEDBACK_LABEL: Record<FeedbackSemantic, string> = {
-  info: 'Info', error: 'Error', warning: 'Warning', success: 'Success', notice: 'Notice', neutral: 'Neutral',
+  core: 'Core', danger: 'Danger', pending: 'Pending', success: 'Success', support: 'Support', neutral: 'Neutral',
+};
+
+/** The Figma layer name for each semantic, for docs. */
+export const FEEDBACK_FIGMA_NAME: Record<FeedbackSemantic, string> = {
+  core: 'Info', danger: 'Error', pending: 'Warning', success: 'Success', support: 'Notice', neutral: 'Neutral',
 };
 
 /** Class that sets the --ds-feedback-* variables for one semantic. Internal: not exported from the package. */
 export const feedbackClass = (semantic: FeedbackSemantic) => `ds-feedback ds-feedback--${semantic}`;
 
 /**
- * Default live-region role. Error interrupts (role="alert", assertive); everything else waits politely (role="status").
- * Warning stays polite: it asks for attention, not for the person to stop what they are doing. [needs input]
+ * Default live-region role. Danger interrupts (role="alert", assertive); everything else waits politely
+ * (role="status"). Pending stays polite: it asks for attention, not for the person to stop. [needs input]
  */
-export const defaultRole = (semantic: FeedbackSemantic) => (semantic === 'error' ? 'alert' : 'status');
+export const defaultRole = (semantic: FeedbackSemantic) => (semantic === 'danger' ? 'alert' : 'status');

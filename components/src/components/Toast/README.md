@@ -12,7 +12,7 @@ A Toast is a short, temporary message about something the app just did, shown ab
 | **Storybook** | Components / Toast (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
 | **Code** | `components/src/components/Toast/Toast.tsx` · import `{ Toast }` from the package |
 
-> **Where the sizes came from.** There was no Figma file, only one 2x screenshot of the set (Success, Warning, Error, Info). Every fill, bar, text and icon colour matched an existing alias token exactly. Width (480px), height (64px one line), padding, the 4px bar and the 24px icon were measured. The shadow is a guess: no shadow tokens exist yet. Candidate component tokens sit in `Toast.css` as `--ds-toast-*`.
+> **Where the sizes came from.** There was no Figma file, only one 2x screenshot of the set (Success, Warning, Error, Info). Every fill, bar, text and icon colour matched an existing alias token exactly. Width (480px, now the max width), height (64px one line), padding, the 4px bar and the 24px icon were measured. All sizes and gaps are component tokens, `component.toast.*`. No shadow for now (no shadow tokens yet).
 
 ## 01 Purpose / when to use
 
@@ -30,7 +30,7 @@ Use a Toast to confirm or report something that just happened, without interrupt
 
 ## 02 Anatomy
 
-1. **Container**: tinted fill, no border, 4px corners *(guess)*, soft shadow *(guess)*.
+1. **Container**: tinted fill, no border, 4px corners, no shadow (for now).
 2. **Accent bar**: 4px on the start edge, in the semantic's strong border colour.
 3. **Status icon**: filled, 24px box (20px glyph): check circle, warning triangle, "!" circle, "i" circle.
 4. **Message**: one or two lines, in the semantic's text colour.
@@ -41,72 +41,84 @@ Use a Toast to confirm or report something that just happened, without interrupt
 
 | Figma property | React prop | Values | Default |
 |---|---|---|---|
-| Semantic | `semantic` | `success`, `warning`, `error`, `info` | `info` [needs input] |
+| Semantic | `semantic` | `success`, `pending`, `danger`, `core` | `core` |
 | Description | `children` | text (required) | — |
 | Action | `action` | any node, usually a `Button`; omit for none | none |
 | Close | `onClose` | function; omit to hide the close button | — |
 | — | `closeLabel` | accessible name of the close button | `"Dismiss"` |
-| — | `role` | `alert`, `status` | `alert` for error, `status` otherwise |
+| — | `role` | `alert`, `status` | `alert` for danger, `status` otherwise |
 
 All native `<div>` attributes pass through (`id`, `aria-*`, `ref`, `className`).
 
 ```tsx
-import { Toast, Button } from '@my-ds/components';
+import { Toast, ToastRegion, Button } from '@my-ds/components';
+
+{/* Once, at the app root: toasts appear at the top right */}
+<ToastRegion>
+  {toasts.map((t) => <Toast key={t.id} semantic={t.semantic} onClose={() => hide(t.id)}>{t.message}</Toast>)}
+</ToastRegion>
 
 <Toast semantic="success" onClose={hide} action={<Button variant="secondary-subtle" size="compact" onClick={undo}>Undo</Button>}>
   Message sent.
 </Toast>
 
-<Toast semantic="error" onClose={hide} action={<Button variant="secondary-subtle" size="compact" onClick={retry}>Retry</Button>}>
+<Toast semantic="danger" onClose={hide} action={<Button variant="secondary-subtle" size="compact" onClick={retry}>Retry</Button>}>
   Upload failed. Check your connection.
 </Toast>
 ```
 
-Token roles behind the semantics: **Success → `success`**, **Warning → `pending`**, **Error → `danger`**, **Info → `core`** (shared with Inline Alert).
+**Semantic names = token role names** (PJ, 2026-12-11), shared with Inline Alert. Figma names: `success` = Success, `pending` = Warning, `danger` = Error, `core` = Info.
+
+**Toast Region** (`ToastRegion`): the container toasts appear in. Props: `position` `fixed` (default, top right of the viewport) or `static` (in the flow, for docs); `aria-label` (default "Notifications"); children = toasts, newest first.
 
 ## 04 Behavior & states
 
 The toast is static apart from its buttons, which have the Button states.
 
-- **Placement, stacking, auto-dismiss and motion** belong to the app's toast region, not to this component. [needs input: where toasts appear (bottom centre? top right?), how many stack, and the timeout. Suggested: bottom start on desktop, bottom full width on phones; newest on top; max 3; 5 seconds for success and info, no auto-dismiss for errors or any toast with an action; pause the timer on hover and focus.]
-- **Close**: the X calls `onClose`. Escape could also dismiss the newest toast; that belongs to the region. [needs input]
+- **Placement** (PJ, 2026-12-11): **top right**, in a `ToastRegion`, 24px from the top and right edges (`component-toast-region-offset`). In right-to-left layouts it mirrors to the top left.
+- **Stacking**: newest at the top, 8px apart (`component-toast-region-gap`). Every toast is the region's width: 480px max, narrower on small screens (viewport minus 24px each side).
+- **Auto-dismiss and motion**: up to the app. [needs input: suggested max 3 visible; 5 seconds for success and core; no auto-dismiss for danger or any toast with an action; pause the timer on hover and focus.]
+- **Close**: the X calls `onClose`. [needs input: should Escape dismiss the newest toast?]
 - **Long messages**: wrap to a second line; the icon and buttons stay aligned with the first line. Keep it to 2 lines.
-- **Narrow screens**: the toast is 480px with `max-width: 100%`, so it shrinks to fit.
+- **Width**: fluid, up to `component-toast-max-width` (480px).
 
 ## 05 Sizing & tokens
 
 | | Value |
 |---|---|
-| Width | 480px (`--ds-toast-width`, raw value: no size token this wide) [needs input] |
+| Max width | 480px `component-toast-max-width` |
 | Height, one line | 64px (16 + 32 row + 16) |
-| Padding block | 16px `space-inset-lg` |
-| Padding start (after bar) / end | 12px `space-inset-md` / 12px `space-inset-md` |
-| Accent bar | 4px `space-0-25` |
-| Icon | 24px `icon-size-300` |
-| Icon → text | 8px `space-inline-sm` |
-| Text → actions, action → close *(guess)* | 12px `space-inline-md` |
+| Padding block | 16px `component-toast-padding-block` → `space-inset-lg` |
+| Padding inline (after the bar, and end) | 12px `component-toast-padding-inline` → `space-inset-md` |
+| Accent bar | 4px `component-toast-accent-bar-width` → `space-0-25` |
+| Icon | 24px `component-toast-icon-size` → `icon-size-300` |
+| Icon → text | 8px `component-toast-gap` → `space-inline-sm` |
+| Text → actions, action → close | 12px `component-toast-actions-gap` → `space-inline-md` |
 | Text style | `text-md` (14/22, 400) |
 | Action, close | Button `compact` (32px) |
-| Corners *(guess)* | 4px `corner-radius-200` |
-| Shadow *(guess)* | `0 4px 16px` + `0 0 2px`, colour from `color-background-overlay` (black in both modes) |
+| Corners | 4px `component-toast-corner-radius` → `corner-radius-200` |
+| Shadow | none for now |
+| Region offset (top, right) | 24px `component-toast-region-offset` → `space-layout-gutter` |
+| Gap between toasts | 8px `component-toast-region-gap` → `space-stack-sm` |
+| Region z-index | 1000, CSS variable `--ds-toast-region-z` [needs input: no z-index tokens yet] |
 
 **Colour** (shared `.feedback-tone`, internal):
 
 | Semantic | Fill | Accent bar | Text | Icon |
 |---|---|---|---|---|
 | Success | `color-background-success-subtle` | `color-border-success-strong` | `color-text-success` | `color-icon-success` |
-| Warning | `…-pending-subtle` | `…-pending-strong` | `color-text-pending` | `color-icon-pending` |
-| Error | `…-danger-subtle` | `…-danger-strong` | `color-text-danger` | `color-icon-danger` |
-| Info | `…-core-subtle` | `…-core-strong` | `color-text-core` | `color-icon-core` |
+| Pending | `…-pending-subtle` | `…-pending-strong` | `color-text-pending` | `color-icon-pending` |
+| Danger | `…-danger-subtle` | `…-danger-strong` | `color-text-danger` | `color-icon-danger` |
+| Core | `…-core-subtle` | `…-core-strong` | `color-text-core` | `color-icon-core` |
 
 The icon's inner mark (check, "!", "i") is cut out in the toast's fill colour, so it is near-white in light mode (as in Figma) and dark in dark mode, where the icon colours are light. The close X uses `color-icon-default` on every semantic.
 
-Candidate component tokens (in `Toast.css`): `--ds-toast-width`, `-padding-*`, `-bar`, `-gap`, `-actions-gap`, `-icon-size`, `-radius`, `-shadow`. [needs input: add shadow tokens (`shadow.sm/md/lg`, proposed in `tokens/ALIAS-FEEDBACK.md`) and promote these to `component.toast.*`?]
+Component tokens (`tokens/component.tokens.json`, built by `tokens/scripts/build_global.py`): `component.toast.max-width`, `padding-block`, `padding-inline`, `accent-bar-width`, `gap`, `actions-gap`, `icon-size`, `corner-radius`, `region-offset`, `region-gap`. A shadow comes back once shadow tokens exist (`shadow.sm/md/lg`, proposed in `tokens/ALIAS-FEEDBACK.md`).
 
 ## 06 Mobile & touch
 
 - The action and close buttons are 32px: above WCAG 2.5.8 (24px), below iOS 44pt and Android 48dp. [needs input: same touch-target approach as Button]
-- On phones, show toasts full width at the bottom, above any bottom navigation, clear of the home indicator.
+- On phones the region stays at the top right and is the screen width minus 24px each side; keep it clear of the status bar and notch (add `env(safe-area-inset-top)` to the offset in native shells).
 - Don't auto-dismiss a toast with an action too quickly: people with motor or reading difficulties need time (WCAG 2.2.1).
 
 ## 07 Usage
@@ -114,7 +126,7 @@ Candidate component tokens (in `Toast.css`): `--ds-toast-width`, `-padding-*`, `
 **Do**
 - Keep it to one short sentence; two lines at most.
 - Offer at most one action, and only one that is also available elsewhere (the toast may disappear).
-- Use Error for failures that the person can retry; say what failed.
+- Use `danger` for failures that the person can retry; say what failed.
 - Close the toast when its action runs.
 
 **Don't**
@@ -132,7 +144,7 @@ Candidate component tokens (in `Toast.css`): `--ds-toast-width`, `-padding-*`, `
 
 Family page: **Status & Feedback Indicators**.
 
-**Toast** · 4 variants · Success, Warning, Error, Info · each shown with an action ("Undo"; "Retry" for Error) and close.
+**Toast** · 4 variants · Success, Pending (Warning), Danger (Error), Core (Info) · each shown with an action ("Undo"; "Retry" for Danger) and close · default Core · shown in a Toast Region.
 
 Read the table as: one row per variant; the Instance column is the real component rendered in light and dark. The live table is on the review page (`components/docs/inline-alert-and-toast.html`) and in Storybook (Components / Toast / Component set).
 
@@ -142,12 +154,12 @@ Columns: Instance · Semantic · Icon · Action · Has Close. Rows in Figma orde
 
 ## 08 Accessibility
 
-- **Role**: `role="alert"` for Error (assertive), `role="status"` otherwise (polite), with `aria-atomic="true"` so the whole message is read. Live regions are announced reliably only if the region is in the page before the message arrives: the app's toast region should be an always-present container, and toasts are added inside it. [needs input: build a ToastRegion?]
+- **Role**: `role="alert"` for `danger` (assertive), `role="status"` otherwise (polite), with `aria-atomic="true"` so the whole message is read. Live regions are announced reliably only if the region is in the page before the message arrives: render one `ToastRegion` when the app starts and add toasts inside it.
 - **Close button**: named "Dismiss" (change with `closeLabel`); a real `<button>` with the Button focus ring.
-- **Focus**: a toast never takes focus when it appears. Offer a way to reach it (the region can be a landmark, e.g. `aria-label="Notifications"`).
+- **Focus**: a toast never takes focus when it appears. The region is a landmark named "Notifications", so people can jump to it.
 - **Timing**: an auto-dismissing toast must give enough time and pause on hover and focus (WCAG 2.2.1, 2.2.2).
 - **Icon**: decorative, `aria-hidden`.
-- **Contrast** (measured, default theme, text on fill): light 4.8:1 (Error, Warning) to 5.9:1; dark 6.0:1 to 8.5:1. All pass 4.5:1.
+- **Contrast** (measured, default theme, text on fill): light 4.8:1 (Danger, Pending) to 5.9:1; dark 6.0:1 to 8.5:1. All pass 4.5:1.
 - **Forced colours**: a system-coloured border is added around the toast.
 
 ## 09 Content & localization
@@ -167,14 +179,14 @@ Columns: Instance · Semantic · Icon · Action · Has Close. Rows in Figma orde
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-11 | First build in React from one screenshot. Uses the internal `.feedback-tone`, Status Indicator's success and warning glyphs, new `ErrorFilledIcon` and `InfoFilledIcon`. No new tokens; width and shadow are candidates. |
+| 0.1.0 | 2026-12-11 | First build in React from one screenshot. Uses the internal `.feedback-tone`, Status Indicator's success and warning glyphs, new `ErrorFilledIcon` and `InfoFilledIcon`. PJ review: no shadow, 480px as max width, sizes as `component.toast.*` tokens, semantic values = token roles, new `ToastRegion` at the top right. |
 
 ## Before publishing checklist
 
-- [ ] Shadow tokens added and the toast switched to them.
-- [ ] Width, corners and gaps confirmed (guesses).
-- [ ] Default semantic confirmed.
-- [ ] Placement, stacking, auto-dismiss timing and motion decided (toast region).
+- [x] Sizes, gaps and max width as component tokens.
+- [x] Placement: top right.
+- [ ] Shadow tokens added and a shadow brought back.
+- [ ] Auto-dismiss timing, max visible and motion decided.
 - [ ] Dark mode checked against Figma.
 - [ ] Owner and Figma link filled in.
 - [ ] Screen reader pass (VoiceOver, NVDA).

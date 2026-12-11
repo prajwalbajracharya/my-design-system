@@ -3,7 +3,7 @@ import { expect, userEvent, fn } from 'storybook/test';
 import { Fragment, type CSSProperties } from 'react';
 import { InlineAlert } from './InlineAlert';
 import { Button } from '../Button/Button';
-import { FEEDBACK_LABEL, FEEDBACK_SEMANTICS } from '../../internal/FeedbackTone/feedbackTone';
+import { FEEDBACK_FIGMA_NAME, FEEDBACK_LABEL, FEEDBACK_SEMANTICS } from '../../internal/FeedbackTone/feedbackTone';
 
 const undo = (onClick?: () => void) => (
   <Button variant="secondary-subtle" size="compact" onClick={onClick}>Undo</Button>
@@ -15,7 +15,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   args: {
-    semantic: 'info',
+    semantic: 'core',
     title: 'Semantic Messaging.',
     children: 'This text provides additional context.',
     hasIcon: true,
@@ -50,9 +50,9 @@ export const CssCheck: Story = {
   },
 };
 
-/** Error is announced assertively (role="alert"); the rest politely (role="status"). The action works. */
+/** Danger is announced assertively (role="alert"); the rest politely (role="status"). The action works. */
 export const Roles: Story = {
-  args: { semantic: 'error', action: undefined },
+  args: { semantic: 'danger', action: undefined },
   render: (args) => {
     const onUndo = fn();
     return (
@@ -86,7 +86,7 @@ export const AutoStacked: Story = {
 };
 
 export const WithoutAction: Story = { args: { action: undefined, semantic: 'success' } };
-export const WithoutIcon: Story = { args: { hasIcon: false, semantic: 'warning' } };
+export const WithoutIcon: Story = { args: { hasIcon: false, semantic: 'pending' } };
 
 const grid: CSSProperties = {
   display: 'grid',
@@ -108,7 +108,7 @@ export const ComponentSet: Story = {
       <span>Stacked: On (containers under 400px)</span>
       {FEEDBACK_SEMANTICS.map((s) => (
         <Fragment key={s}>
-          <span style={{ color: 'var(--color-text-default)' }}>{FEEDBACK_LABEL[s]}</span>
+          <span style={{ color: 'var(--color-text-default)' }}>{FEEDBACK_LABEL[s]} ({FEEDBACK_FIGMA_NAME[s]})</span>
           <InlineAlert semantic={s} title="Semantic Messaging." action={undo()}>This text provides additional context.</InlineAlert>
           <InlineAlert semantic={s} title="Semantic Messaging." action={undo()} stacked>This text provides additional context.</InlineAlert>
         </Fragment>

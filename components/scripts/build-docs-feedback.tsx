@@ -9,9 +9,9 @@ import { Fragment, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { marked } from 'marked';
 import { InlineAlert } from '../src/components/InlineAlert/InlineAlert';
-import { Toast, TOAST_SEMANTICS, type ToastSemantic } from '../src/components/Toast/Toast';
+import { Toast, ToastRegion, TOAST_SEMANTICS, type ToastSemantic } from '../src/components/Toast/Toast';
 import { Button } from '../src/components/Button/Button';
-import { FEEDBACK_LABEL, FEEDBACK_SEMANTICS, type FeedbackSemantic } from '../src/internal/FeedbackTone/feedbackTone';
+import { FEEDBACK_FIGMA_NAME, FEEDBACK_LABEL, FEEDBACK_SEMANTICS, type FeedbackSemantic } from '../src/internal/FeedbackTone/feedbackTone';
 import { InfoOutlineIcon, InfoFilledIcon, ErrorFilledIcon } from '../src/icons/FeedbackIcons';
 import { StatusSuccessIcon, StatusWarningIcon } from '../src/icons/StatusIcons';
 
@@ -36,13 +36,13 @@ const alert = (s: FeedbackSemantic, stacked: boolean, o: { icon?: boolean; actio
   </div>
 );
 const toast = (s: ToastSemantic) => (
-  <Toast semantic={s} action={btn(s === 'error' ? 'Retry' : 'Undo')} onClose={() => {}}>
+  <Toast semantic={s} action={btn(s === 'danger' ? 'Retry' : 'Undo')} onClose={() => {}}>
     Enter a description no longer than 1-2 lines.
   </Toast>
 );
-const TOAST_LABEL: Record<ToastSemantic, string> = { success: 'Success', warning: 'Warning', error: 'Error', info: 'Info' };
+const sem = (s: FeedbackSemantic) => `${FEEDBACK_LABEL[s]} (Figma: ${FEEDBACK_FIGMA_NAME[s]})`;
 const TOAST_ICON: Record<ToastSemantic, string> = {
-  success: 'Check, filled circle', warning: 'Exclamation, filled triangle', error: 'Exclamation, filled circle', info: 'i, filled circle',
+  success: 'Check, filled circle', pending: 'Exclamation, filled triangle', danger: 'Exclamation, filled circle', core: 'i, filled circle',
 };
 
 function Row({ name, desc, base, set }: { name: string; desc: string; base: ReactNode; set: ReactNode }) {
@@ -93,9 +93,9 @@ function IconBase() {
   const icons: [string, ReactNode, string][] = [
     ['Info outline (Inline Alert)', <InfoOutlineIcon />, 'var(--size-200)'],
     ['Success', <StatusSuccessIcon />, 'var(--icon-size-300)'],
-    ['Warning', <StatusWarningIcon />, 'var(--icon-size-300)'],
-    ['Error', <ErrorFilledIcon />, 'var(--icon-size-300)'],
-    ['Info', <InfoFilledIcon />, 'var(--icon-size-300)'],
+    ['Pending', <StatusWarningIcon />, 'var(--icon-size-300)'],
+    ['Danger', <ErrorFilledIcon />, 'var(--icon-size-300)'],
+    ['Core', <InfoFilledIcon />, 'var(--icon-size-300)'],
   ];
   return (
     <>
@@ -119,7 +119,7 @@ function AlertSet() {
         <span /><span className="set__col">Stacked: Off (default)</span><span className="set__col">Stacked: On (containers narrower than 400px)</span>
         {FEEDBACK_SEMANTICS.map((s) => (
           <Fragment key={s}>
-            <span className="set__row">{FEEDBACK_LABEL[s]}</span>
+            <span className="set__row">{sem(s)}</span>
             {alert(s, false)}
             {alert(s, true)}
           </Fragment>
@@ -141,9 +141,9 @@ function Canvas({ mode }: { mode: 'light' | 'dark' }) {
       />
       <Row
         name="Toast"
-        desc="Temporary message about something that just happened. 4 semantics, action and close."
+        desc="Temporary message about something that just happened. 4 semantics, action and close. Appears top right in a Toast Region."
         base={<p className="panel__sub">Uses the same .feedback-tone (accent bar) and status glyphs. Close is Button Tertiary Subtle, compact, icon only.</p>}
-        set={<div className="dashed" style={{ display: 'grid', gap: 'var(--space-stack-xl)', padding: 'var(--space-inset-xl)' }}>{TOAST_SEMANTICS.map((s) => <Fragment key={s}>{toast(s)}</Fragment>)}</div>}
+        set={<div className="dashed"><p className="panel__sub">Toast Region (position static here; fixed at the top right in apps).</p><ToastRegion position="static" style={{ width: 'var(--component-toast-max-width)' }}>{TOAST_SEMANTICS.map((s) => <Fragment key={s}>{toast(s)}</Fragment>)}</ToastRegion></div>}
       />
     </div>
   );
@@ -163,14 +163,14 @@ function AlertTable() {
       rows.push(
         <tr key={`${s}${stacked}`}>
           <td>{both(alert(s, stacked))}</td>
-          <td>{FEEDBACK_LABEL[s]}</td><td>Yes</td><td>Yes</td><td>Button: "Undo"</td><td>{stacked ? 'On' : 'Off'}</td>
+          <td>{sem(s)}</td><td>Yes</td><td>Yes</td><td>Button: "Undo"</td><td>{stacked ? 'On' : 'Off'}</td>
         </tr>,
       );
   for (const [icon, action] of [[false, true], [true, false], [false, false]] as const)
     rows.push(
       <tr key={`b${icon}${action}`}>
-        <td>{both(alert('info', false, { icon, action }))}</td>
-        <td>Info</td><td>{icon ? 'Yes' : 'No'}</td><td>{action ? 'Yes' : 'No'}</td><td>{action ? 'Button: "Undo"' : '— (hidden)'}</td><td>Off</td>
+        <td>{both(alert('core', false, { icon, action }))}</td>
+        <td>{sem('core')}</td><td>{icon ? 'Yes' : 'No'}</td><td>{action ? 'Yes' : 'No'}</td><td>{action ? 'Button: "Undo"' : '— (hidden)'}</td><td>Off</td>
       </tr>,
     );
   return (
@@ -189,7 +189,7 @@ function ToastTable() {
         {TOAST_SEMANTICS.map((s) => (
           <tr key={s}>
             <td>{both(toast(s))}</td>
-            <td>{TOAST_LABEL[s]}</td><td>{TOAST_ICON[s]}</td><td>Button: "{s === 'error' ? 'Retry' : 'Undo'}"</td><td>Yes</td>
+            <td>{sem(s)}</td><td>{TOAST_ICON[s]}</td><td>Button: "{s === 'danger' ? 'Retry' : 'Undo'}"</td><td>Yes</td>
           </tr>
         ))}
       </tbody>
@@ -200,7 +200,7 @@ function ToastTable() {
 const md = (p: string, title: string) =>
   marked.parse(read(p).replace(new RegExp(`^# ${title}\\n`), `<h2 class="doc-title">${title}</h2>\n`), { async: false }) as string;
 
-const ROLE: Record<FeedbackSemantic, string> = { info: 'core', error: 'danger', warning: 'pending', success: 'success', notice: 'support', neutral: '' };
+const ROLE: Record<FeedbackSemantic, string> = { core: 'core', danger: 'danger', pending: 'pending', success: 'success', support: 'support', neutral: '' };
 
 const body = renderToStaticMarkup(
   <>
@@ -220,11 +220,11 @@ const body = renderToStaticMarkup(
     <section id="variants" className="sec">
       <h2>Variants</h2>
       <h3>Inline Alert</h3>
-      <p className="summary">12 variants · 6 semantics × Stacked Off/On · Has Icon and Has Action are boolean properties (3 extra rows show them off) · defaults: Info, Stacked Off, Has Icon Yes</p>
-      <p className="note">Each row is one variant. The Instance column renders the real component in light and dark. Rows are ordered by semantic, then Stacked.</p>
+      <p className="summary">12 variants · 6 semantics × Stacked Off/On · Has Icon and Has Action are boolean properties (3 extra rows show them off) · defaults: Core, Stacked Off, Has Icon Yes</p>
+      <p className="note">Each row is one variant. The Instance column renders the real component in light and dark. Rows are ordered by semantic (Figma order), then Stacked. Semantic names are the token role names; the Figma name is in brackets.</p>
       <div className="scroll"><AlertTable /></div>
       <h3>Toast</h3>
-      <p className="summary">4 variants · Success, Warning, Error, Info · each with an action and close · default: Info [needs input]</p>
+      <p className="summary">4 variants · Success, Pending, Danger, Core · each with an action and close · default: Core · shown in a Toast Region</p>
       <p className="note">Rows in Figma order.</p>
       <div className="scroll"><ToastTable /></div>
       <h3>Supporting component · .feedback-tone</h3>
@@ -237,7 +237,7 @@ const body = renderToStaticMarkup(
               const r = ROLE[s];
               return (
                 <tr key={s}>
-                  <td>{FEEDBACK_LABEL[s]}</td>
+                  <td>{sem(s)}</td>
                   <td><code>{r ? `background-${r}-subtle` : 'background-surface-default'}</code></td>
                   <td><code>{r ? `border-${r}-subtle` : 'border-neutral-subtle'}</code></td>
                   <td><code>{r ? `border-${r}-strong` : 'border-neutral-strong'}</code></td>

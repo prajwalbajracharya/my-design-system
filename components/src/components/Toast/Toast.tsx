@@ -6,19 +6,22 @@ import { StatusSuccessIcon, StatusWarningIcon } from '../../icons/StatusIcons';
 import { defaultRole, feedbackClass } from '../../internal/FeedbackTone/feedbackTone';
 import './Toast.css';
 
-/** Figma property "Semantic". Toast has four (no Notice or Neutral in the Figma set). */
-export type ToastSemantic = 'success' | 'warning' | 'error' | 'info';
-export const TOAST_SEMANTICS: ToastSemantic[] = ['success', 'warning', 'error', 'info'];
+/**
+ * Figma property "Semantic", named by token role: success, pending (Warning), danger (Error), core (Info).
+ * Toast has four (no Notice/support or Neutral in the Figma set).
+ */
+export type ToastSemantic = 'success' | 'pending' | 'danger' | 'core';
+export const TOAST_SEMANTICS: ToastSemantic[] = ['success', 'pending', 'danger', 'core'];
 
 const ICONS: Record<ToastSemantic, () => ReactNode> = {
   success: StatusSuccessIcon,
-  warning: StatusWarningIcon,
-  error: ErrorFilledIcon,
-  info: InfoFilledIcon,
+  pending: StatusWarningIcon,
+  danger: ErrorFilledIcon,
+  core: InfoFilledIcon,
 };
 
 export interface ToastProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
-  /** Figma "Semantic". Default `info`. */
+  /** Figma "Semantic". Default `core`. */
   semantic?: ToastSemantic;
   /** The message: one or two lines. */
   children: ReactNode;
@@ -28,17 +31,17 @@ export interface ToastProps extends Omit<ComponentPropsWithRef<'div'>, 'children
   onClose?: () => void;
   /** Accessible name of the close button. Default "Dismiss". */
   closeLabel?: string;
-  /** Live-region role. Default: `alert` for error, `status` for the rest. */
+  /** Live-region role. Default: `alert` for danger, `status` for the rest. */
   role?: 'alert' | 'status';
 }
 
 /**
  * Toast: a short, temporary message about something the app just did, shown above the page.
  * Left accent bar, filled status icon, message, optional action, close button.
- * Positioning, stacking and auto-dismiss belong to the app's toast region, not to this component.
+ * Place toasts in a ToastRegion (top right). Auto-dismiss timing belongs to the app.
  */
 export function Toast({
-  semantic = 'info',
+  semantic = 'core',
   children,
   action,
   onClose,
@@ -78,5 +81,37 @@ export function Toast({
         </div>
       ) : null}
     </div>
+  );
+}
+
+export interface ToastRegionProps extends Omit<ComponentPropsWithRef<'section'>, 'children'> {
+  /** The toasts, newest first (newest at the top). */
+  children?: ReactNode;
+  /** Accessible name of the region landmark. Default "Notifications". */
+  'aria-label'?: string;
+  /** `fixed` (default): pinned to the top right of the viewport (top end in right-to-left). `static`: in the flow, for docs. */
+  position?: 'fixed' | 'static';
+}
+
+/**
+ * Toast Region: the always-present container toasts appear in, at the top right of the screen. Render it once,
+ * empty, when the app starts, so screen readers already know the live region when a toast is added.
+ * Stacks toasts newest first with a fixed gap; every toast is the region's width (max 480px).
+ */
+export function ToastRegion({
+  children,
+  'aria-label': ariaLabel = 'Notifications',
+  position = 'fixed',
+  className,
+  ...rest
+}: ToastRegionProps) {
+  return (
+    <section
+      {...rest}
+      aria-label={ariaLabel}
+      className={['ds-toast-region', position === 'fixed' ? 'ds-toast-region--fixed' : null, className].filter(Boolean).join(' ')}
+    >
+      {children}
+    </section>
   );
 }

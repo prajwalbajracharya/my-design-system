@@ -9,7 +9,7 @@ export type InlineAlertSemantic = FeedbackSemantic;
 export type InlineAlertStacked = boolean | 'auto';
 
 export interface InlineAlertProps extends Omit<ComponentPropsWithRef<'div'>, 'title' | 'children'> {
-  /** Figma "Semantic". Default `info`. */
+  /** Figma "Semantic", named by token role: core (Info), danger (Error), pending (Warning), success, support (Notice), neutral. Default `core`. */
   semantic?: InlineAlertSemantic;
   /** Bold lead text ("Semantic Messaging."). Optional, but most alerts have one. Include the full stop. */
   title?: ReactNode;
@@ -27,7 +27,7 @@ export interface InlineAlertProps extends Omit<ComponentPropsWithRef<'div'>, 'ti
    */
   stacked?: InlineAlertStacked;
   /**
-   * Live-region role. Default: `alert` for error, `status` for the rest, so an alert that appears after an action is
+   * Live-region role. Default: `alert` for danger, `status` for the rest, so an alert that appears after an action is
    * announced. For an alert that is part of the page from the start, `note` avoids an announcement on load.
    */
   role?: 'alert' | 'status' | 'note';
@@ -38,7 +38,7 @@ export interface InlineAlertProps extends Omit<ComponentPropsWithRef<'div'>, 'ti
  * The title and description are one sentence pair; the optional action sits on the right, or below when stacked.
  */
 export function InlineAlert({
-  semantic = 'info',
+  semantic = 'core',
   title,
   children,
   hasIcon = true,
