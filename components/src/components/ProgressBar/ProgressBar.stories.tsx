@@ -70,6 +70,16 @@ export const BigNumberCustomValue: Story = {
   },
 };
 
+/** Unknown length: a short fill slides along the track; no value is shown or announced. */
+export const Indeterminate: Story = {
+  args: { indeterminate: true, value: undefined, helperText: 'Preparing files…' },
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole('progressbar', { name: 'Document upload' });
+    await expect(bar).not.toHaveAttribute('aria-valuenow');
+    await expect(canvas.queryByText(/complete/)).toBeNull();
+  },
+};
+
 /** Fills over time. The fill animates (motion-duration-moderate) unless reduced motion is on. */
 export const Live: Story = {
   parameters: { controls: { disable: true } },

@@ -10,11 +10,42 @@
   padding: 0;
   list-style: none;
 }
-.ds-stepper__step {
+.ds-stepper__step,
+.ds-stepper__button {
   display: flex;
   flex-direction: column;
   gap: var(--space-stack-sm);
   min-width: 0;
+}
+
+/* Clickable completed step (onStepClick): the whole column (segment + indicator + label) is one button.
+   Not in Figma: Hover underlines the label and darkens it to link-hover; Pressed the same; Focused gets the
+   standard 2px focus ring. data-force-state on the Stepper exists only so docs can show states statically. */
+.ds-stepper__button {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-radius-200);
+  background: var(--color-background-transparent);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: var(--color-background-transparent);
+}
+.ds-stepper__button:hover .ds-stepper__label,
+.ds-stepper__button:active .ds-stepper__label,
+.ds-stepper[data-force-state='hover'] .ds-stepper__button .ds-stepper__label {
+  color: var(--color-text-link-hover);
+  text-decoration-line: underline;
+  text-underline-offset: var(--space-0-125);
+}
+.ds-stepper__button:focus-visible,
+.ds-stepper[data-force-state='focused'] .ds-stepper__button {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: var(--space-0-25);
 }
 .ds-stepper__row {
   display: flex;

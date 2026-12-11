@@ -1,6 +1,6 @@
 /* StepIndicator (internal). Tokens only. Size 20px (size-300), ring 1px.
-   The ring uses the matching segment track colour (core-200 current, neutral-200 upcoming), which is what the
-   screenshot shows. component-color-border-stepper-segment-current (core-300) is left unused: see README. */
+   Current ring: component-color-border-stepper-segment-current (core-200 light / core-800 dark, matching the
+   screenshot). Upcoming ring: the upcoming segment colour (neutral-200), as in the screenshot. */
 .ds-step-indicator {
   box-sizing: border-box;
   display: inline-flex;
@@ -23,7 +23,7 @@
 .ds-step-indicator--complete svg { width: var(--icon-size-100); height: var(--icon-size-100); stroke-width: 3; }
 .ds-step-indicator--current {
   background: var(--component-color-background-step-indicator-current);
-  border-color: var(--component-color-background-stepper-segment-current);
+  border-color: var(--component-color-border-stepper-segment-current);
   color: var(--color-text-core-strong);
 }
 .ds-step-indicator--upcoming {

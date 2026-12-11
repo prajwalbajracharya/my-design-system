@@ -163,7 +163,7 @@ control-selected-disabled mix(core.500,0.3)
 divider                   neutral.200 | neutral.700
 divider-inverse           neutral.500
 divider-ai                ai.100 | ai.600
-stepper-segment-current   core.300
+stepper-segment-current   core.200 | core.800
 """,
 "component.color.background": """
 avatar-group-overflow     core.100 | core.900

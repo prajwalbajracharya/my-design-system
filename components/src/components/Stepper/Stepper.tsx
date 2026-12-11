@@ -22,8 +22,16 @@ export interface StepperProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
    * Pass `steps.length` when every step is complete.
    */
   currentStep: number;
-  /** How much of the current step's segment is filled, 0 to 100. Default 30, as in the design. */
+  /**
+   * How much of the current step is done, 0 to 100, e.g. the share of its required fields filled in.
+   * The current segment fills to this. Default 0.
+   */
   currentStepProgress?: number;
+  /**
+   * Makes completed steps clickable (to go back and edit them). Called with the step's 0-based index.
+   * Current and upcoming steps are never clickable.
+   */
+  onStepClick?: (index: number) => void;
   /** Accessible name of the stepper. Default "Progress". */
   'aria-label'?: string;
   /** Screen-reader status words, for localisation. */
@@ -35,7 +43,8 @@ const defaultStatus: StepperStatusLabels = { complete: 'completed', current: 'cu
 export function Stepper({
   steps,
   currentStep,
-  currentStepProgress = 30,
+  currentStepProgress = 0,
+  onStepClick,
   statusLabels = defaultStatus,
   className,
   style,
@@ -46,6 +55,19 @@ export function Stepper({
     console.warn(`Stepper: designed for 3 to 6 steps, got ${steps.length}.`);
   }
 
+  const content = (step: StepperStep, status: StepStatus, fill: number, i: number) => (
+    <>
+      <ProgressTrack percent={fill} tone="stepper" thickness="segment" emphasis={status === 'current'} aria-hidden="true" />
+      <span className="ds-stepper__row">
+        <StepIndicator status={status} number={i + 1} />
+        <span className="ds-stepper__label">
+          {step.label}
+          <span className="ds-stepper__sr">, {statusLabels[status]}</span>
+        </span>
+      </span>
+    </>
+  );
+
   return (
     <nav {...rest} aria-label={ariaLabel} className={['ds-stepper', className].filter(Boolean).join(' ')} style={style}>
       <ol className="ds-stepper__list" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
@@ -55,17 +77,16 @@ export function Stepper({
           return (
             <li
               key={`${i}-${step.label}`}
-              className={`ds-stepper__step ds-stepper__step--${status}`}
+              className={`ds-stepper__step ds-stepper__step--${status}${onStepClick && status === 'complete' ? ' ds-stepper__step--clickable' : ''}`}
               aria-current={status === 'current' ? 'step' : undefined}
             >
-              <ProgressTrack percent={fill} tone="stepper" thickness="segment" emphasis={status === 'current'} aria-hidden="true" />
-              <span className="ds-stepper__row">
-                <StepIndicator status={status} number={i + 1} />
-                <span className="ds-stepper__label">
-                  {step.label}
-                  <span className="ds-stepper__sr">, {statusLabels[status]}</span>
-                </span>
-              </span>
+              {onStepClick && status === 'complete' ? (
+                <button type="button" className="ds-stepper__button" onClick={() => onStepClick(i)}>
+                  {content(step, status, fill, i)}
+                </button>
+              ) : (
+                content(step, status, fill, i)
+              )}
             </li>
           );
         })}

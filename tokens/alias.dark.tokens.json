@@ -595,7 +595,7 @@
           "$value": "{color.ai.600}"
         },
         "stepper-segment-current": {
-          "$value": "{color.core.300}"
+          "$value": "{color.core.800}"
         }
       },
       "background": {

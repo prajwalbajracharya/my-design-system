@@ -1823,12 +1823,12 @@
    "layer": "component",
    "type": "color",
    "light": {
-    "ref": "{color.core.300}",
-    "value": "#89B9FF"
+    "ref": "{color.core.200}",
+    "value": "#C7DDFC"
    },
    "dark": {
-    "ref": "{color.core.300}",
-    "value": "#89B9FF"
+    "ref": "{color.core.800}",
+    "value": "#002E73"
    },
    "usage": "Component token: border stepper segment current. Use only inside that component."
   },

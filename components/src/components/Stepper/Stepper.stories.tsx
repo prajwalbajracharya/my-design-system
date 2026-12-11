@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
 import { Fragment, type CSSProperties } from 'react';
 import { Stepper } from './Stepper';
 import { stepsOf } from './examples';
@@ -16,6 +16,7 @@ const meta = {
     currentStep: { control: { type: 'number', min: 0, max: 6 } },
     currentStepProgress: { control: { type: 'range', min: 0, max: 100, step: 5 } },
     statusLabels: { control: false },
+    onStepClick: { control: false },
   },
   decorators: [(Story) => <div style={pad}><Story /></div>],
 } satisfies Meta<typeof Stepper>;
@@ -69,9 +70,30 @@ export const ComponentSet: Story = {
       {[3, 4, 5, 6].map((n) => (
         <Fragment key={n}>
           <span>{n}</span>
-          <Stepper steps={stepsOf(n)} currentStep={1} aria-label={`${n}-step example`} />
+          <Stepper steps={stepsOf(n)} currentStep={1} currentStepProgress={30} aria-label={`${n}-step example`} />
         </Fragment>
       ))}
     </div>
   ),
+};
+
+/** onStepClick: completed steps become buttons (to go back and edit). Current and upcoming stay plain. */
+export const ClickableCompletedSteps: Story = {
+  args: { steps: stepsOf(5), currentStep: 2, currentStepProgress: 60, onStepClick: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    const buttons = canvas.getAllByRole('button');
+    await expect(buttons).toHaveLength(2);
+    await userEvent.click(canvas.getByRole('button', { name: /^Program settings\W+completed$/ }));
+    await expect(args.onStepClick).toHaveBeenCalledWith(1);
+    await expect(canvas.getAllByRole('listitem')[2]).toHaveAttribute('aria-current', 'step');
+  },
+};
+
+/** The current segment follows real progress, e.g. required fields filled in on that step. */
+export const CurrentStepProgress: Story = {
+  args: { steps: stepsOf(4), currentStep: 1, currentStepProgress: 75 },
+  play: async ({ canvasElement }) => {
+    const fill = canvasElement.querySelectorAll('.ds-progress-track__fill')[1] as HTMLElement;
+    await expect(fill.style.width).toBe('75%');
+  },
 };

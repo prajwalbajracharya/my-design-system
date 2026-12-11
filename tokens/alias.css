@@ -145,7 +145,7 @@
   --component-color-border-divider: var(--color-neutral-200);
   --component-color-border-divider-inverse: var(--color-neutral-500);
   --component-color-border-divider-ai: var(--color-ai-100);
-  --component-color-border-stepper-segment-current: var(--color-core-300);
+  --component-color-border-stepper-segment-current: var(--color-core-200);
 
   /* component.color.background */
   --component-color-background-avatar-group-overflow: var(--color-core-100);
@@ -325,7 +325,7 @@
   --component-color-border-divider: var(--color-neutral-700);
   --component-color-border-divider-inverse: var(--color-neutral-500);
   --component-color-border-divider-ai: var(--color-ai-600);
-  --component-color-border-stepper-segment-current: var(--color-core-300);
+  --component-color-border-stepper-segment-current: var(--color-core-800);
 
   /* component.color.background */
   --component-color-background-avatar-group-overflow: var(--color-core-900);
@@ -506,7 +506,7 @@
     --component-color-border-divider: var(--color-neutral-700);
     --component-color-border-divider-inverse: var(--color-neutral-500);
     --component-color-border-divider-ai: var(--color-ai-600);
-    --component-color-border-stepper-segment-current: var(--color-core-300);
+    --component-color-border-stepper-segment-current: var(--color-core-800);
 
     /* component.color.background */
     --component-color-background-avatar-group-overflow: var(--color-core-900);

@@ -13,13 +13,15 @@ export interface ProgressTrackProps extends HTMLAttributes<HTMLDivElement> {
   thickness?: ProgressTrackThickness;
   /** Stepper only: the current step's track uses the lighter core track colour. */
   emphasis?: boolean;
+  /** Unknown length: a short fill slides along the track. `percent` is ignored. */
+  indeterminate?: boolean;
 }
 
 /**
  * INTERNAL base component (not exported from the package): the rounded track and its fill.
  * Shared by Progress Bar and Stepper. Purely visual: the parent supplies the ARIA.
  */
-export function ProgressTrack({ percent, tone = 'core', thickness = 'standard', emphasis, className, ...rest }: ProgressTrackProps) {
+export function ProgressTrack({ percent, tone = 'core', thickness = 'standard', emphasis, indeterminate, className, ...rest }: ProgressTrackProps) {
   const p = Math.min(100, Math.max(0, Number.isFinite(percent) ? percent : 0));
   return (
     <div
@@ -29,10 +31,11 @@ export function ProgressTrack({ percent, tone = 'core', thickness = 'standard', 
         `ds-progress-track--${tone}`,
         `ds-progress-track--${thickness}`,
         emphasis ? 'ds-progress-track--emphasis' : null,
+        indeterminate ? 'ds-progress-track--indeterminate' : null,
         className,
       ].filter(Boolean).join(' ')}
     >
-      <div className="ds-progress-track__fill" style={{ width: `${p}%` }} />
+      <div className="ds-progress-track__fill" style={indeterminate ? undefined : { width: `${p}%` }} />
     </div>
   );
 }

@@ -44,7 +44,8 @@ Base components (internal, not published): **ProgressTrack** (the segment, share
 |---|---|---|---|
 | # of steps | `steps` | array of `{ label }`, 3 to 6 (a console warning outside that range) | — |
 | Step state (per step) | `currentStep` | 0-based index; earlier steps are complete, later upcoming; `steps.length` = all complete | — |
-| Current segment fill | `currentStepProgress` | 0 to 100 | `30` (the design) |
+| Current segment fill | `currentStepProgress` | 0 to 100: real progress within the current step | `0` |
+| Clickable completed steps *(not in Figma)* | `onStepClick` | `(index) => void`; when set, completed steps are buttons | — |
 | — | `aria-label` | accessible name of the stepper | `"Progress"` |
 | — | `statusLabels` | `{ complete, current, upcoming }` screen-reader words | `completed`, `current step`, `not started` |
 
@@ -63,17 +64,28 @@ import { Stepper } from '@my-ds/components';
 />
 ```
 
-`currentStepProgress` can show how much of the current page is filled in (e.g. required fields done). [needs input: is the 30% in the design a fixed "in progress" look, or should it follow real progress?]
+`currentStepProgress` follows real progress (PJ, 2026-12-11): pass how much of the current step is done, for example the share of its required fields filled in. The design's 30% is an example value. It is visual only; screen readers hear "current step".
+
+```tsx
+<Stepper
+  aria-label="Create program"
+  steps={steps}
+  currentStep={2}
+  currentStepProgress={(requiredDone / requiredTotal) * 100}
+  onStepClick={(i) => goToStep(i)}
+/>
+```
 
 ## 04 Behavior & states
 
 | Step state | Segment | Indicator | Label |
 |---|---|---|---|
 | Complete | 100% `stepper-segment-fill` | `color-background-core-strong` + white check (`color-icon-on-strong`) | `label-md` (500), `color-text-core-strong` |
-| Current | `currentStepProgress` of `stepper-segment-fill` on `stepper-segment-current` | `step-indicator-current` fill, `stepper-segment-current` ring, number `color-text-core-strong` | `label-md` (500), `color-text-core-strong` |
+| Current | `currentStepProgress` of `stepper-segment-fill` on `stepper-segment-current` | `step-indicator-current` fill, `component-color-border-stepper-segment-current` ring, number `color-text-core-strong` | `label-md` (500), `color-text-core-strong` |
 | Upcoming | empty `stepper-segment-upcoming` | `step-indicator-upcoming` fill, `stepper-segment-upcoming` ring, number `color-text-subtle` | `label-md-regular` (400), `color-text-subtle` |
 
-- The Stepper is **display only**: steps are not clickable, as in the design. [needs input: should complete steps be links back to that step? If yes they become buttons/links with Hover, Pressed and Focused states.]
+- By default the Stepper is **display only**, as in the design.
+- With `onStepClick`, **completed steps become buttons** so people can go back and edit them *(added 2026-12-11 at PJ's request; states not in Figma, guesses)*. The whole column (segment, indicator, label) is the button. Hover and Pressed: label turns `color-text-link-hover` and is underlined. Focused: 2px `color-border-focus` ring, 4px gap, 4px corners. Current and upcoming steps are never clickable, so people can't skip ahead.
 - Segment fills animate between values (`motion-duration-moderate`), none with reduced motion.
 - No Error or Disabled step states are in the design. [needs input: a step with errors, e.g. after "Review" finds a problem?]
 
@@ -96,18 +108,19 @@ import { Stepper } from '@my-ds/components';
 | Colour token | Light | Dark |
 |---|---|---|
 | `component-color-background-stepper-segment-fill` | core-500 | core-300 **(new)** |
-| `component-color-background-stepper-segment-current` (current track and current ring) | core-200 | core-800 **(new)** |
-| `component-color-background-stepper-segment-upcoming` (upcoming track and ring) | neutral-200 | neutral-700 **(new)** |
+| `component-color-background-stepper-segment-current` (current track) | core-200 | core-800 **(new)** |
+| `component-color-border-stepper-segment-current` (current indicator ring) | core-200 **(was core-300)** | core-800 **(new)** |
+| `component-color-background-stepper-segment-upcoming` (upcoming track and upcoming ring) | neutral-200 | neutral-700 **(new)** |
 | `component-color-background-step-indicator-current` | core-100 | core-900 **(new)** |
 | `component-color-background-step-indicator-upcoming` | neutral-100 | neutral-800 **(new)** |
 
-**Dark values are new in this release**: these tokens had a single value for both modes. [needs input: confirm]
+**Dark values are new in this release**: these tokens had a single value for both modes.
 
-**Ring colour.** The screenshot's current ring is core-200 and the upcoming ring neutral-200, the same as the segment tracks, so the rings reuse the segment tokens. The existing token `component-color-border-stepper-segment-current` (core-300) is not used. [needs input: was core-300 meant for the current ring? If so, switch to it, or remove the token.]
+**Ring colour** (best guess, PJ asked for one on 2026-12-11): `component-color-border-stepper-segment-current` is the only border token in the stepper, so it is taken to be the current indicator's ring. Its value moved from core-300 to core-200 to match the screenshot (core-800 in dark). The upcoming ring has no border token and reuses the upcoming segment colour (neutral-200), as in the screenshot.
 
 ## 06 Mobile & touch
 
-- Not interactive, so there are no touch targets.
+- Display-only Steppers have no touch targets. With `onStepClick`, each completed step's button is the whole column: about 34px tall (6px segment + 8px gap + 20px row) and the column's width. That passes WCAG 2.5.8 (24px) but not iOS 44pt / Android 48dp *(guess: acceptable because the flow's Back button is the main way back)*.
 - Equal columns get narrow fast: at 6 steps on a 360px phone each column is about 50px, so labels wrap word by word. *(guess at the fix)* [needs input: on narrow screens show segments + indicators only and put "Step 2 of 6: Program settings" under the bar?]
 - Keep labels to 1 to 3 words so they fit on tablets.
 
@@ -122,7 +135,7 @@ import { Stepper } from '@my-ds/components';
 **Don't**
 - Don't use it for fewer than 3 or more than 6 steps.
 - Don't add or remove steps mid-flow; it breaks the person's sense of how far they are.
-- Don't use it as navigation that can jump ahead to unfinished steps.
+- Don't use it as navigation that can jump ahead to unfinished steps (only completed steps are clickable).
 - Don't recolour; re-theme with `theme.tokens.json` (core role).
 
 **Rules**
@@ -132,7 +145,7 @@ import { Stepper } from '@my-ds/components';
 
 ## Variants
 
-The set has **4 instances** ("# of steps" = 3, 4, 5, 6), each showing all three step states. The live set and the variants table (light and dark) are on the review page (`components/docs/progress-and-stepper.html`) and in Storybook (Components / Stepper / Component set).
+The Figma set has **4 instances** ("# of steps" = 3, 4, 5, 6), each showing all three step states. Code adds **clickable completed steps** in Enabled, Hover and Focused (3 more instances on the review page). The live set and the variants table (light and dark) are on the review page (`components/docs/progress-and-stepper.html`) and in Storybook (Components / Stepper / Component set).
 
 Supporting components (internal): **StepIndicator** (Complete / Current / Upcoming) and **ProgressTrack** (segment thickness).
 
@@ -142,6 +155,7 @@ Supporting components (internal): **StepIndicator** (Complete / Current / Upcomi
 - **Current step**: `aria-current="step"` on the current `<li>`.
 - **Status in text**: each label ends with visually hidden ", completed" / ", current step" / ", not started", so the state never depends on colour, the check or the fill. Localise with `statusLabels`.
 - **Decorative parts**: the segment and the indicator are `aria-hidden`; the list order gives the step number.
+- **Clickable steps**: completed steps are native `<button>`s named "Program details, completed"; Tab to reach them, Enter / Space to activate, visible focus ring. The app should move focus to the step's heading after navigating.
 - **Contrast** (default theme): labels 8.0:1 light, 10.3:1 dark (core-strong); upcoming labels 6.6:1 / 5.7:1; indicator numbers 6.0:1 or more; white check on core 6.1:1. Fill against track: 4.9:1 light, 4.8:1 dark. Tracks themselves are decorative.
 - **Forced colours**: indicators get a border; complete uses `Highlight`.
 
@@ -162,14 +176,12 @@ Supporting components (internal): **StepIndicator** (Complete / Current / Upcomi
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-11 | First build in React from one screenshot. New internal StepIndicator; shares ProgressTrack with Progress Bar. Dark values added for stepper colour tokens. |
+| 0.1.0 | 2026-12-11 | First build in React from one screenshot. New internal StepIndicator; shares ProgressTrack with Progress Bar. Dark values added for stepper colour tokens. PJ: current fill follows real progress (default 0), clickable completed steps added, ring uses the stepper-segment-current border token (now core-200). |
 
 ## Before publishing checklist
 
-- [ ] Current-step fill: fixed 30% or real progress.
-- [ ] Ring colour token decided (`stepper-segment-current` border token).
-- [ ] Clickable completed steps decided.
+- [ ] Clickable step states (Hover, Pressed, Focused) confirmed and added to Figma.
+- [ ] Ring token change (core-300 → core-200) reflected in Figma.
 - [ ] Narrow-screen behaviour decided.
-- [ ] Dark-mode values confirmed.
 - [ ] Owner, Figma link and hosted Storybook link filled in.
 - [ ] Screen reader pass (VoiceOver, NVDA).

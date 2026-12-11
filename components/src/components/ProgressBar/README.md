@@ -23,7 +23,7 @@ Use a Progress Bar when the system knows **how much** of a task is done and the 
 - To report how the task is going: **Info** while it runs, **Warning** when it hits a recoverable problem, **Error** when it failed, **Success** when it finished.
 
 **When not to use**
-- The length is unknown: use a loader or skeleton. An indeterminate Progress Bar is not in the Figma set. [needs input: add an indeterminate variant?]
+- The length is unknown and the wait is short: use a loader or skeleton. For a longer wait of unknown length, use the **indeterminate** Progress Bar (below) until the total is known.
 - Moving through a multi-step form or flow: use the **Stepper**.
 - Showing a static amount that is not a task (storage used, a score, a quota): use a meter. [not built yet; needs input: should Progress Bar double as a meter?]
 - Under about 2 seconds: show nothing, or the Button loading state.
@@ -47,7 +47,8 @@ The track and fill are the internal base component **ProgressTrack** (shared wit
 | Size | `size` | `standard`, `compact` | `standard` |
 | Label layout | `labelLayout` | `top` (Label Top), `bottom` (Label Bottom), `big-number` (Big Number) | `top` |
 | Title text | `label` | string (required) | — |
-| Progress | `value`, `max` | number, 0 to `max` | —, `100` |
+| Progress | `value`, `max` | number, 0 to `max` (required unless indeterminate) | `0`, `100` |
+| Indeterminate *(not in Figma)* | `indeterminate` | boolean: unknown length, sliding fill, no value shown | `false` |
 | Value text | `valueText` | string; replaces "70% complete" / "70%" | derived from `value` |
 | Helper text | `helperText` | text or node; omit to hide the line | — |
 | Action | `action` | `{ label, onClick }` | — |
@@ -68,6 +69,8 @@ import { ProgressBar } from '@my-ds/components';
 />
 
 <ProgressBar label="Import" value={3} max={5} valueText="3 of 5 files" labelLayout="big-number" size="compact" />
+
+<ProgressBar label="Document upload" indeterminate helperText="Preparing files…" />
 ```
 
 ## 04 Behavior & states
@@ -86,6 +89,12 @@ import { ProgressBar } from '@my-ds/components';
 - Action button: Rest `color-text-link`; Hover / Pressed `color-text-link-hover` + underline *(guess, not in Figma)*; Focused 2px `color-border-focus` ring, like Link.
 - There is no Disabled, Hover or Pressed state for the bar itself: it is not interactive.
 
+**Indeterminate** *(added 2026-12-11 at PJ's request; not in Figma, so the look is a guess)*
+- A fill 30% of the track wide slides from the start edge to past the end, looping every `motion-duration-loop` (1.2s) with `motion-easing-in-out`. Right-to-left layouts slide the other way.
+- No value text: "N% complete" and the big number are hidden (pass `valueText`, e.g. "Preparing…", to show something). Use Label Top or Label Bottom; Big Number has no number to show.
+- Reduced motion: the fill stays still at the start edge; the helper text carries the status.
+- Switch to a real `value` as soon as the total is known. Any semantic works, but it is meant for Info.
+
 ## 05 Sizing & tokens
 
 | | Standard | Compact |
@@ -99,9 +108,9 @@ Compact only changes the bar thickness; the text is the same size in both (as in
 | Part | Token |
 |---|---|
 | Label (Top / Bottom) | `label-md-strong` (14/18, 600), `color-text-default` |
-| Label (Big Number) | `label-md-regular` (14/18, 400), `color-text-subtle` *(guess on size: could be 16)* |
+| Label (Big Number) | `label-md-regular` (14/18, 400), `color-text-subtle` (confirmed) |
 | Value "70% complete" | `label-md-regular`, `color-text-subtle` |
-| Big number "70%" | `titling-title-sm` (20/24, 600), `color-text-default` *(guess)* |
+| Big number "70%" | `titling-title-sm` (20/24, 600), `color-text-default` (confirmed) |
 | Helper text and action | `text-sm` (12/18, 400) |
 | Status icon | 16px box `size-200`, centred on the text line *(guess: no 16px icon-size token; nearest are 12 and 18)* |
 | Text ↔ bar gap | 8px `space-stack-sm` |
@@ -117,7 +126,7 @@ Compact only changes the bar thickness; the text is the same size in both (as in
 | Info fill `component-color-background-progress-bar-fill` | core-500 | core-300 **(new)** |
 | Warning / Error / Success fill `color-icon-{pending,danger,success}` | 500 step | 300 step |
 
-**Token change in this release:** the progress and stepper component colours had no dark values (the light grey track glowed on dark surfaces). Dark values were added in `tokens/scripts/build_alias.py` (marked **new** above and in the Stepper doc). [needs input: confirm the dark values]
+**Token change in this release:** the progress and stepper component colours had no dark values (the light grey track glowed on dark surfaces). Dark values were added in `tokens/scripts/build_alias.py` (marked **new** above and in the Stepper doc).
 
 **Candidate component tokens** (local CSS variables in `ProgressTrack.css` until confirmed): `--ds-progress-track-height-standard` (`size-100`), `--ds-progress-track-height-compact` (`size-50`). [needs input: promote to `component.progress-bar.*` in `build_global.py`?]
 
@@ -151,7 +160,7 @@ Compact only changes the bar thickness; the text is the same size in both (as in
 
 ## Variants
 
-The full set is **4 semantics × 3 label layouts × 2 sizes = 24 instances**. The live set and the variants table (light and dark) are on the review page (`components/docs/progress-and-stepper.html`) and in Storybook (Components / Progress Bar / Component set).
+The Figma set is **4 semantics × 3 label layouts × 2 sizes = 24 instances**, plus **4 indeterminate** instances (Info × Label Top/Bottom × 2 sizes) added in code. The live set and the variants table (light and dark) are on the review page (`components/docs/progress-and-stepper.html`) and in Storybook (Components / Progress Bar / Component set).
 
 | Label layout | Use |
 |---|---|
@@ -163,7 +172,7 @@ Supporting component: **ProgressTrack** (internal): track + fill, thickness stan
 
 ## 08 Accessibility
 
-- **Role**: the track has `role="progressbar"` with `aria-valuenow`, `aria-valuemin` (0), `aria-valuemax` and `aria-valuetext` ("70%" or your `valueText`).
+- **Role**: the track has `role="progressbar"` with `aria-valuenow`, `aria-valuemin` (0), `aria-valuemax` and `aria-valuetext` ("70%" or your `valueText`). Indeterminate leaves out the value attributes, which is how ARIA marks an unknown amount.
 - **Name**: `aria-labelledby` points at the label. **Description**: `aria-describedby` points at the helper text.
 - **Announcements**: the helper line is an `aria-live="polite"` region, so "Connection lost. Retrying…", errors and "All documents uploaded" are read out when they change, without moving focus. The visible "70% complete" is hidden from screen readers (it duplicates `aria-valuetext`); screen readers don't announce every percentage change.
 - **Action**: a native `<button>` ("Retry"), reachable with Tab, Enter / Space to activate, visible focus ring.
@@ -186,21 +195,20 @@ Supporting component: **ProgressTrack** (internal): track + fill, thickness stan
 - **Button**: loading state for actions under about 2 seconds; a standalone Retry on touch screens.
 - **Link**: the action is styled like a small Link but is a button.
 - **Inline Alert, Toast**: for errors that need more space than one line. [not built yet]
-- **Skeleton, loaders**: unknown-length waits. [not built yet]
+- **Skeleton, loaders**: short unknown-length waits. [not built yet]
 
 ## 11 Change history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-11 | First build in React from one screenshot. New internal ProgressTrack, new WarningIcon / ErrorIcon. Dark values added for the progress and stepper colour tokens. |
+| 0.1.0 | 2026-12-11 | First build in React from one screenshot. New internal ProgressTrack, new WarningIcon / ErrorIcon. Dark values added for the progress and stepper colour tokens. Indeterminate added (PJ); Big Number text sizes confirmed by PJ. |
 
 ## Before publishing checklist
 
-- [ ] Big Number text styles confirmed (big number 20px? label 14 or 16px?).
 - [ ] Status icon size confirmed (16px), and whether a 16px `icon-size` token is wanted.
-- [ ] Dark-mode track and fill values confirmed.
 - [ ] Track thickness promoted to component tokens (or kept local).
-- [ ] Indeterminate variant and meter use decided.
+- [ ] Indeterminate look confirmed (30% sliding fill, 1.2s loop) and added to Figma.
+- [ ] Meter use decided.
 - [ ] Action hover style and touch approach for Retry decided.
 - [ ] Owner, Figma link and hosted Storybook link filled in.
 - [ ] Checked in light and dark, on page, surface and raised backgrounds.

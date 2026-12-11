@@ -38,8 +38,23 @@
   --ds-progress-track-bg: var(--component-color-background-stepper-segment-current);
 }
 
+/* Indeterminate: a fill of 30% of the track slides from before the start edge to past the end, on a loop.
+   Width 30% and the loop timing are guesses (not in Figma). */
+.ds-progress-track--indeterminate .ds-progress-track__fill {
+  width: 30%;
+  animation: ds-progress-track-slide var(--motion-duration-loop) var(--motion-easing-in-out) infinite;
+}
+.ds-progress-track--indeterminate { --ds-progress-track-dir: 1; }
+.ds-progress-track--indeterminate:dir(rtl) { --ds-progress-track-dir: -1; }
+@keyframes ds-progress-track-slide {
+  from { transform: translateX(calc(-100% * var(--ds-progress-track-dir))); }
+  to { transform: translateX(calc(100% / 0.3 * var(--ds-progress-track-dir))); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ds-progress-track__fill { transition: none; }
+  /* No sliding: a static short fill at the start edge; the helper text carries the status. */
+  .ds-progress-track--indeterminate .ds-progress-track__fill { animation: none; }
 }
 @media (forced-colors: active) {
   .ds-progress-track { border: var(--border-width-standard) solid CanvasText; }

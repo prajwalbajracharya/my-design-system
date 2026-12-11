@@ -21,8 +21,13 @@ export interface ProgressBarAction {
 export interface ProgressBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** What is progressing, e.g. "Document upload". Also the progress bar's accessible name. */
   label: string;
-  /** Current value, 0 to `max`. */
-  value: number;
+  /** Current value, 0 to `max`. Required unless `indeterminate`. */
+  value?: number;
+  /**
+   * Unknown length: a short fill slides along the track and no value is shown or announced.
+   * Use until the total is known, then switch to a value. `valueText` can still show e.g. "Preparing…".
+   */
+  indeterminate?: boolean;
   /** Default 100. */
   max?: number;
   semantic?: ProgressBarSemantic;
@@ -54,7 +59,8 @@ const iconFor: Record<ProgressBarSemantic, ReactNode> = {
 
 export function ProgressBar({
   label,
-  value,
+  value = 0,
+  indeterminate = false,
   max = 100,
   semantic = 'info',
   size = 'standard',
@@ -70,7 +76,7 @@ export function ProgressBar({
   const clamped = Math.min(safeMax, Math.max(0, Number.isFinite(value) ? value : 0));
   const percent = Math.round((clamped / safeMax) * 100);
   const bigNumber = labelLayout === 'big-number';
-  const shownValue = valueText ?? (bigNumber ? `${percent}%` : `${percent}% complete`);
+  const shownValue = valueText ?? (indeterminate ? '' : bigNumber ? `${percent}%` : `${percent}% complete`);
   const labelId = `${id}-label`;
   const helperId = `${id}-helper`;
   const hasHelper = (helperText != null && helperText !== '') || action != null;
@@ -79,22 +85,23 @@ export function ProgressBar({
     <ProgressTrack
       className="ds-progress-bar__track"
       percent={percent}
+      indeterminate={indeterminate}
       tone={toneFor[semantic]}
       thickness={size}
       role="progressbar"
       aria-labelledby={labelId}
       aria-describedby={hasHelper ? helperId : undefined}
-      aria-valuemin={0}
-      aria-valuemax={safeMax}
-      aria-valuenow={clamped}
-      aria-valuetext={valueText ?? `${percent}%`}
+      aria-valuemin={indeterminate ? undefined : 0}
+      aria-valuemax={indeterminate ? undefined : safeMax}
+      aria-valuenow={indeterminate ? undefined : clamped}
+      aria-valuetext={valueText ?? (indeterminate ? undefined : `${percent}%`)}
     />
   );
 
   const header = (
     <div className="ds-progress-bar__header">
       <span id={labelId} className="ds-progress-bar__label">{label}</span>
-      <span className="ds-progress-bar__value" aria-hidden="true">{shownValue}</span>
+      {shownValue ? <span className="ds-progress-bar__value" aria-hidden="true">{shownValue}</span> : null}
     </div>
   );
 
@@ -121,6 +128,7 @@ export function ProgressBar({
         `ds-progress-bar--${semantic}`,
         `ds-progress-bar--${size}`,
         `ds-progress-bar--${labelLayout}`,
+        indeterminate ? 'ds-progress-bar--indeterminate' : null,
         className,
       ].filter(Boolean).join(' ')}
     >
@@ -140,7 +148,7 @@ export function ProgressBar({
         </>
       ) : (
         <>
-          <span className="ds-progress-bar__big" aria-hidden="true">{shownValue}</span>
+          {shownValue ? <span className="ds-progress-bar__big" aria-hidden="true">{shownValue}</span> : null}
           {track}
           <div className="ds-progress-bar__text">
             <span id={labelId} className="ds-progress-bar__label">{label}</span>
