@@ -381,4 +381,30 @@
   --component-toast-region-offset: var(--space-layout-gutter);
   --component-toast-region-gap: var(--space-stack-sm);
 
+  /* component/field */
+  --component-field-height-standard: var(--size-700);
+  --component-field-height-compact: var(--size-550);
+  --component-field-padding-inline: var(--space-inset-md);
+  --component-field-gap: var(--space-inline-sm);
+  --component-field-icon-size: var(--icon-size-200);
+  --component-field-corner-radius: var(--corner-radius-200);
+  --component-field-border-width: var(--border-width-standard);
+  --component-field-focus-halo-width: var(--space-0-25);
+  --component-field-label-gap: var(--space-stack-sm);
+  --component-field-label-info-gap: var(--space-inline-xs);
+  --component-field-info-icon-size: var(--size-200);
+  --component-field-helper-gap: var(--space-stack-sm);
+
+  /* component/search */
+  --component-search-padding-inline: var(--space-inset-sm);
+  --component-search-clear-size: var(--size-300);
+  --component-search-clear-icon-size: var(--size-200);
+  --component-search-submit-width: var(--size-600);
+  --component-search-submit-icon-size: var(--size-200);
+  --component-search-divider-height: var(--size-300);
+
+  /* component/textarea */
+  --component-textarea-min-height: 64px;
+  --component-textarea-padding-block: var(--space-inset-sm);
+
 }

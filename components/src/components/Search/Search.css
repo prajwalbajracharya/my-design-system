@@ -1,0 +1,72 @@
+/* Search. Builds on the shared field box (internal/FieldBox). Tokens only.
+   Measured from PJ's 2x screenshot: 8px start padding, 18px search icon (icon-default), clear X in a 20px circle 8px before
+   a 20px-high divider, then a 36px-wide arrow button flush with the right border. Arrow: icon-default when it can submit
+   (Typing, Applied), icon-disabled otherwise (empty, Loading, Disabled). Loading: ultra-compact Loading Bubbles (22px)
+   centred on the 18px icon slot. */
+
+.ds-search {
+  --ds-field-pad: var(--component-search-padding-inline);
+}
+.ds-search--with-submit { padding-inline-end: var(--space-0); }
+
+.ds-search__lead { color: var(--color-icon-default); overflow: visible; }
+.ds-search__glyph { display: inline-flex; width: 100%; height: 100%; }
+.ds-search__glyph > svg { width: 100%; height: 100%; }
+.ds-field-box--disabled .ds-search__lead { color: var(--color-icon-disabled); }
+
+/* Native search inputs draw their own cancel button and decorations: the clear X replaces them. */
+.ds-search__input { -webkit-appearance: none; appearance: none; }
+.ds-search__input::-webkit-search-cancel-button,
+.ds-search__input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+
+.ds-search .ds-search__clear {
+  --ds-icon-action-size: var(--component-search-clear-size);
+  --ds-icon-action-glyph: var(--component-search-clear-icon-size);
+  color: var(--color-icon-default);
+}
+
+.ds-search__submit {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: var(--component-search-submit-width);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: var(--border-width-none);
+  border-start-end-radius: var(--component-field-corner-radius);
+  border-end-end-radius: var(--component-field-corner-radius);
+  background: var(--color-background-transparent);
+  color: var(--color-icon-default);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The divider: 1px, 20px high, centred, on the button's start edge. */
+.ds-search__submit::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: var(--space-0);
+  top: 50%;
+  width: var(--border-width-standard);
+  height: var(--component-search-divider-height);
+  transform: translateY(-50%);
+  background: var(--component-color-border-divider);
+}
+.ds-search__submit > svg { width: var(--component-search-submit-icon-size); height: var(--component-search-submit-icon-size); }
+[dir='rtl'] .ds-search__submit > svg { transform: scaleX(-1); }
+
+.ds-search__submit:hover:not(:disabled) { background: var(--color-background-neutral-transparent-hover); }
+.ds-search__submit:active:not(:disabled) { background: var(--color-background-neutral-transparent-pressed); }
+.ds-search__submit:focus { outline: none; }
+.ds-search__submit:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-thick));
+}
+.ds-search__submit:disabled { color: var(--color-icon-disabled); cursor: default; }
+
+@media (forced-colors: active) {
+  .ds-search__submit::before { background: CanvasText; }
+  .ds-search__submit:disabled { color: GrayText; }
+}

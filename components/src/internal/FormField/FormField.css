@@ -1,0 +1,70 @@
+/* Form field chrome (internal), shared by Text Input and Textarea. Tokens only.
+   Measured from PJ's 2x screenshot: label 14/20 bold with a red asterisk right after it, 16px info icon 4px after,
+   8px to the box, 8px from the box to the 12/16 helper text. Disabled keeps label and helper colours (as drawn). */
+
+.ds-form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.ds-form-field__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--component-field-label-info-gap);
+  margin-block-end: var(--component-field-label-gap);
+  min-width: 0;
+}
+.ds-form-field__label {
+  font: var(--text-style-label-md-strong-font);
+  letter-spacing: var(--text-style-label-md-strong-letter-spacing);
+  color: var(--color-text-default);
+  min-width: 0;
+}
+.ds-form-field__required { color: var(--color-text-danger); }
+
+/* Info button: 16px icon, 24px hit area (WCAG 2.5.8) without changing layout. */
+.ds-form-field__info {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--component-field-info-icon-size);
+  height: var(--component-field-info-icon-size);
+  padding: var(--space-0);
+  margin: var(--space-0);
+  border: var(--border-width-none);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--color-background-transparent);
+  color: var(--color-icon-subtle);
+  cursor: help;
+}
+.ds-form-field__info > svg { width: 100%; height: 100%; }
+.ds-form-field__info::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--size-400);
+  height: var(--size-400);
+  transform: translate(-50%, -50%);
+}
+.ds-form-field__info:hover { color: var(--color-icon-default); }
+.ds-form-field__info:focus { outline: none; }
+.ds-form-field__info:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: var(--space-0-125);
+}
+
+.ds-form-field__helper {
+  margin-block-start: var(--component-field-helper-gap);
+  font: var(--text-style-text-sm-font);
+  letter-spacing: var(--text-style-text-sm-letter-spacing);
+  color: var(--color-text-subtle);
+  overflow-wrap: anywhere;
+}
+.ds-form-field--error .ds-form-field__helper { color: var(--color-text-danger); }
+
+@media (forced-colors: active) {
+  .ds-form-field__info:focus-visible { outline-color: Highlight; }
+}

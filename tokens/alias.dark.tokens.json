@@ -596,6 +596,42 @@
         },
         "stepper-segment-current": {
           "$value": "{color.core.300}"
+        },
+        "field-focus-halo": {
+          "$value": "{color.core.300}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.300}",
+              "alpha": 0.24,
+              "resolved": "#89B9FF3D"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.24,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "4px halo outside a focused Text Input, Textarea or Search (core-500 12%, measured)."
+        },
+        "field-error-halo": {
+          "$value": "{color.danger.300}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.danger.300}",
+              "alpha": 0.24,
+              "resolved": "#FA898B3D"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.24,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "Focus halo of a field in error. Guess: danger at the same strength as the focus halo."
         }
       },
       "background": {

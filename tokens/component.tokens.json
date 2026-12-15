@@ -198,6 +198,75 @@
       "region-gap": {
         "$value": "{space.stack.sm}"
       }
+    },
+    "field": {
+      "$type": "dimension",
+      "height-standard": {
+        "$value": "{size.700}"
+      },
+      "height-compact": {
+        "$value": "{size.550}"
+      },
+      "padding-inline": {
+        "$value": "{space.inset.md}"
+      },
+      "gap": {
+        "$value": "{space.inline.sm}"
+      },
+      "icon-size": {
+        "$value": "{icon-size.200}"
+      },
+      "corner-radius": {
+        "$value": "{corner-radius.200}"
+      },
+      "border-width": {
+        "$value": "{border-width.standard}"
+      },
+      "focus-halo-width": {
+        "$value": "{space.0-25}"
+      },
+      "label-gap": {
+        "$value": "{space.stack.sm}"
+      },
+      "label-info-gap": {
+        "$value": "{space.inline.xs}"
+      },
+      "info-icon-size": {
+        "$value": "{size.200}"
+      },
+      "helper-gap": {
+        "$value": "{space.stack.sm}"
+      }
+    },
+    "search": {
+      "$type": "dimension",
+      "padding-inline": {
+        "$value": "{space.inset.sm}"
+      },
+      "clear-size": {
+        "$value": "{size.300}"
+      },
+      "clear-icon-size": {
+        "$value": "{size.200}"
+      },
+      "submit-width": {
+        "$value": "{size.600}"
+      },
+      "submit-icon-size": {
+        "$value": "{size.200}"
+      },
+      "divider-height": {
+        "$value": "{size.300}"
+      }
+    },
+    "textarea": {
+      "$type": "dimension",
+      "min-height": {
+        "$value": "64px"
+      },
+      "padding-block": {
+        "$value": "{space.inset.sm}"
+      }
     }
   }
 }
