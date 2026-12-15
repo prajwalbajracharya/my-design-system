@@ -55,7 +55,7 @@
 /* Hover, pressed and focus live on these buttons only, same as the Input Chip X: solid neutral circle, 2px focus ring.
    The tag itself has no hover or focus state (PJ, 2026-12-11). */
 
-/* Loading: the shared three-dot loader in AI colours (ultra-compact dots 6/4/4px). */
+/* Loading: the shared Loading Bubbles, Ultra Compact, AI colour (dots 6/4/2px). */
 .ds-ai-tag__loader { display: inline-flex; align-items: center; }
 
 @media (forced-colors: active) {

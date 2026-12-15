@@ -14,7 +14,7 @@ import { AiTag, type AiTagType } from '../src/components/AiTag/AiTag';
 import { StatusIndicator, STATUS_SEMANTICS, type StatusSemantic, type StatusSize, type StatusType } from '../src/components/StatusIndicator/StatusIndicator';
 import { PriorityIndicator, PRIORITY_LEVELS } from '../src/components/PriorityIndicator/PriorityIndicator';
 import { IconAction } from '../src/internal/IconAction/IconAction';
-import { ButtonLoader } from '../src/internal/ButtonContent/ButtonContent';
+import { LoadingBubbles } from '../src/components/LoadingBubbles/LoadingBubbles';
 import { CloseIcon } from '../src/icons/CloseIcon';
 import { CheckCircleIcon } from '../src/icons/CheckCircleIcon';
 import { CloseCircleIcon } from '../src/icons/CloseCircleIcon';
@@ -119,7 +119,7 @@ function Canvas({ mode }: { mode: 'light' | 'dark' }) {
           <IconActionBase md />
           <p className="panel__sub">.loader (AI colour) and AI divider:</p>
           <div className="set" style={{ gridTemplateColumns: 'repeat(2, max-content)' }}>
-            <span className="base-cell"><ButtonLoader size="ultra-compact" color="ai" /><span>Loader</span></span>
+            <span className="base-cell"><LoadingBubbles decorative size="ultra-compact" color="ai" /><span>Loader</span></span>
             <span className="base-cell"><span style={{ width: 'var(--border-width-standard)', height: 'var(--size-200)', background: 'var(--component-color-border-divider-ai)' }} /><span>Divider</span></span>
           </div>
         </>}
@@ -239,7 +239,7 @@ const body = renderToStaticMarkup(
 const tokensDir = resolve(root, '../tokens');
 const tokenCss = ['tokens.css', 'theme.css', 'alias.css', 'semantic.css'].map((f) => readFileSync(resolve(tokensDir, f), 'utf8')).join('\n');
 const compCss = [
-  'src/internal/ButtonContent/ButtonContent.css', 'src/internal/IconAction/IconAction.css',
+  'src/internal/ButtonContent/ButtonContent.css', 'src/components/LoadingBubbles/LoadingBubbles.css', 'src/internal/IconAction/IconAction.css',
   'src/components/InputChip/InputChip.css', 'src/components/AiTag/AiTag.css', 'src/components/Tag/Tag.css',
   'src/components/StatusIndicator/StatusIndicator.css', 'src/components/PriorityIndicator/PriorityIndicator.css',
 ].map(read).join('\n');

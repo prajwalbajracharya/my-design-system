@@ -64,25 +64,3 @@ export function ButtonContent({
     </span>
   );
 }
-
-export interface ButtonLoaderProps {
-  size?: ButtonSize;
-  /** `ai` is loader-only (AI Tag Loading): component-color-background-loading-bubble-ai. */
-  color?: Exclude<ContentColor, 'disabled'> | 'ai';
-}
-
-/** INTERNAL. Three-dot loader shown in the Loading state. */
-export function ButtonLoader({ size = 'standard', color }: ButtonLoaderProps) {
-  return (
-    <span
-      className={['ds-button-loader', `ds-button-loader--${size}`, color && `ds-button-loader--${color}`]
-        .filter(Boolean)
-        .join(' ')}
-      aria-hidden="true"
-    >
-      <span className="ds-button-loader__dot" />
-      <span className="ds-button-loader__dot" />
-      <span className="ds-button-loader__dot" />
-    </span>
-  );
-}

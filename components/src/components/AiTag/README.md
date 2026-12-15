@@ -6,7 +6,7 @@ An AI Tag shows a tag that AI proposed, on the AI gradient. It comes in three ty
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (built from one screenshot; open items below) |
-| **Version** | 0.1.1 |
+| **Version** | 0.1.2 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / AI Tag (run `npm run storybook` in `components/`) |
@@ -35,7 +35,7 @@ An AI Tag shows a tag that AI proposed, on the AI gradient. It comes in three ty
 4. **AI sparkle** (Suggested): gradient sparkle.
 5. **Divider** (Choice, Loading): 1px `component-color-border-divider-ai`.
 6. **Accept / Dismiss buttons** (Choice): outlined check-circle and X-circle, 20px round buttons, `color-icon-subtle`.
-7. **Loader** (Loading): three AI-coloured dots, animated.
+7. **Loader** (Loading): **Loading Bubbles**, Ultra Compact, AI colour, animated.
 
 ## 03 Properties
 
@@ -75,7 +75,7 @@ import { AiTag } from '@my-ds/components';
 | Label–divider | 8px | `space-inline-sm` |
 | Divider | 1px × 16px | `border-width-standard`, inset `space-0-25` |
 | Action buttons *(guess)* | 20px circle, 16px icon, 4px apart | `size-300`, `size-200`, `space-inline-xs` |
-| Loader dots *(guess, measured 6/4/2)* | 6/4/4px, 4px gap | `component-button-loader-*-ultra-compact` |
+| Loader dots | 6/4/2px, 2px gap (Loading Bubbles, Ultra Compact, AI) | `component-loading-bubbles-*-ultra-compact` |
 | Text style | 14/18, 400 | `label-md-regular` |
 | Fill | gradient `color-gradient-ai-background-subtle-start → -end` | |
 | Divider / dots | `component-color-border-divider-ai` / `component-color-background-loading-bubble-ai` | |
@@ -110,7 +110,7 @@ Family page: **Tags & Chips** [needs input: confirm family name].
 
 Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / AI Tag / Component set). Columns: Instance · Type · Has icon · Label · Trailing.
 
-**Supporting components** · `.icon-action` (20px, solid fills, same states as the Input Chip X) and the shared three-dot loader (new `ai` colour). Not published.
+**Supporting components** · `.icon-action` (20px, solid fills, same states as the Input Chip X) (not published) and the public **Loading Bubbles** (Ultra Compact, AI colour).
 
 ## 08 Accessibility
 
@@ -137,6 +137,7 @@ Read the table as: one row per variant; the Instance column is the real componen
 
 | Version | Date | Change |
 |---|---|---|
+| 0.1.2 | 2026-12-11 | Loader is now the shared **Loading Bubbles** (Ultra Compact, AI): dots 6/4/2px as measured (was 6/4/4). |
 | 0.1.1 | 2026-12-11 | Hover, pressed and focus only on the check and cross buttons, same as the Input Chip X (solid fills). Removed the clickable Suggested option. |
 | 0.1.0 | 2026-12-10 | First build in React from one screenshot. Shared loader gains an `ai` colour; new `CheckCircleIcon`, `CloseCircleIcon`. No new tokens. |
 

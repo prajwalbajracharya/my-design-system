@@ -92,9 +92,13 @@
   --icon-size-500: 48px;
 
   /* dot-size */
+  --dot-size-50: 2px;
+  --dot-size-75: 3px;
   --dot-size-100: 4px;
   --dot-size-200: 6px;
   --dot-size-300: 8px;
+  --dot-size-350: 9px;
+  --dot-size-400: 12px;
 
   /* motion */
   --motion-duration-fast: 100ms;
@@ -327,21 +331,33 @@
   --component-button-icon-only-icon-size-standard: var(--icon-size-300);
   --component-button-icon-only-icon-size-compact: var(--icon-size-200);
   --component-button-icon-only-icon-size-ultra-compact: var(--icon-size-100);
-  --component-button-loader-dot-1-standard: var(--dot-size-300);
-  --component-button-loader-dot-2-standard: var(--dot-size-200);
-  --component-button-loader-dot-3-standard: var(--dot-size-100);
-  --component-button-loader-dot-1-compact: var(--dot-size-300);
-  --component-button-loader-dot-2-compact: var(--dot-size-200);
-  --component-button-loader-dot-3-compact: var(--dot-size-100);
-  --component-button-loader-dot-1-ultra-compact: var(--dot-size-200);
-  --component-button-loader-dot-2-ultra-compact: var(--dot-size-100);
-  --component-button-loader-dot-3-ultra-compact: var(--dot-size-100);
-  --component-button-loader-gap-standard: var(--space-inline-sm);
-  --component-button-loader-gap-compact: var(--space-inline-xs);
-  --component-button-loader-gap-ultra-compact: var(--space-inline-xs);
   --component-button-focus-ring-offset: var(--space-0-125);
-  --component-button-loader-duration: var(--motion-duration-loop);
-  --component-button-loader-easing: var(--motion-easing-in-out);
+
+  /* component/loading-bubbles */
+  --component-loading-bubbles-dot-large-standard: var(--dot-size-400);
+  --component-loading-bubbles-dot-medium-standard: var(--dot-size-300);
+  --component-loading-bubbles-dot-small-standard: var(--dot-size-100);
+  --component-loading-bubbles-dot-large-compact: var(--dot-size-350);
+  --component-loading-bubbles-dot-medium-compact: var(--dot-size-200);
+  --component-loading-bubbles-dot-small-compact: var(--dot-size-75);
+  --component-loading-bubbles-dot-large-ultra-compact: var(--dot-size-200);
+  --component-loading-bubbles-dot-medium-ultra-compact: var(--dot-size-100);
+  --component-loading-bubbles-dot-small-ultra-compact: var(--dot-size-50);
+  --component-loading-bubbles-gap-standard: var(--dot-size-100);
+  --component-loading-bubbles-gap-compact: var(--dot-size-75);
+  --component-loading-bubbles-gap-ultra-compact: var(--dot-size-50);
+  --component-loading-bubbles-duration: var(--motion-duration-loop);
+  --component-loading-bubbles-easing: var(--motion-easing-in-out);
+
+  /* component/skeleton */
+  --component-skeleton-radius-rectangle: var(--corner-radius-200);
+  --component-skeleton-radius-text: var(--corner-radius-rounded);
+  --component-skeleton-text-height-sm: var(--font-size-100);
+  --component-skeleton-text-height-md: var(--font-size-200);
+  --component-skeleton-text-height-lg: var(--font-size-300);
+  --component-skeleton-text-gap: var(--space-1-25);
+  --component-skeleton-duration: var(--motion-duration-loop);
+  --component-skeleton-easing: var(--motion-easing-in-out);
 
   /* component/inline-alert */
   --component-inline-alert-padding-block: var(--space-inset-sm);

@@ -5951,6 +5951,28 @@
    "usage": "Large illustrative icons."
   },
   {
+   "var": "--dot-size-50",
+   "layer": "global",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "2px"
+   },
+   "dark": null,
+   "usage": "Status dots, notification dots, stepper dots."
+  },
+  {
+   "var": "--dot-size-75",
+   "layer": "global",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "3px"
+   },
+   "dark": null,
+   "usage": "Status dots, notification dots, stepper dots."
+  },
+  {
    "var": "--dot-size-100",
    "layer": "global",
    "type": "dimension",
@@ -5979,6 +6001,28 @@
    "light": {
     "ref": null,
     "value": "8px"
+   },
+   "dark": null,
+   "usage": "Status dots, notification dots, stepper dots."
+  },
+  {
+   "var": "--dot-size-350",
+   "layer": "global",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "9px"
+   },
+   "dark": null,
+   "usage": "Status dots, notification dots, stepper dots."
+  },
+  {
+   "var": "--dot-size-400",
+   "layer": "global",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "12px"
    },
    "dark": null,
    "usage": "Status dots, notification dots, stepper dots."
@@ -6567,138 +6611,6 @@
    "usage": "Component token: button icon only icon size ultra compact. Use only inside that component."
   },
   {
-   "var": "--component-button-loader-dot-1-standard",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.300}",
-    "value": "8px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 1 standard. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-dot-2-standard",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.200}",
-    "value": "6px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 2 standard. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-dot-3-standard",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.100}",
-    "value": "4px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 3 standard. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-dot-1-compact",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.300}",
-    "value": "8px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 1 compact. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-dot-2-compact",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.200}",
-    "value": "6px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 2 compact. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-dot-3-compact",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.100}",
-    "value": "4px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 3 compact. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-dot-1-ultra-compact",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.200}",
-    "value": "6px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 1 ultra compact. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-dot-2-ultra-compact",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.100}",
-    "value": "4px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 2 ultra compact. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-dot-3-ultra-compact",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{dot-size.100}",
-    "value": "4px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader dot 3 ultra compact. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-gap-standard",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{space.inline.sm}",
-    "value": "8px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader gap standard. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-gap-compact",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{space.inline.xs}",
-    "value": "4px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader gap compact. Use only inside that component."
-  },
-  {
-   "var": "--component-button-loader-gap-ultra-compact",
-   "layer": "component",
-   "type": "dimension",
-   "light": {
-    "ref": "{space.inline.xs}",
-    "value": "4px"
-   },
-   "dark": null,
-   "usage": "Component token: button loader gap ultra compact. Use only inside that component."
-  },
-  {
    "var": "--component-button-focus-ring-offset",
    "layer": "component",
    "type": "dimension",
@@ -6710,7 +6622,139 @@
    "usage": "Component token: button focus ring offset. Use only inside that component."
   },
   {
-   "var": "--component-button-loader-duration",
+   "var": "--component-loading-bubbles-dot-large-standard",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.400}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot large standard. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-dot-medium-standard",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.300}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot medium standard. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-dot-small-standard",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.100}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot small standard. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-dot-large-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.350}",
+    "value": "9px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot large compact. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-dot-medium-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.200}",
+    "value": "6px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot medium compact. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-dot-small-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.75}",
+    "value": "3px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot small compact. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-dot-large-ultra-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.200}",
+    "value": "6px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot large ultra compact. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-dot-medium-ultra-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.100}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot medium ultra compact. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-dot-small-ultra-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.50}",
+    "value": "2px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles dot small ultra compact. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-gap-standard",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.100}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles gap standard. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-gap-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.75}",
+    "value": "3px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles gap compact. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-gap-ultra-compact",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{dot-size.50}",
+    "value": "2px"
+   },
+   "dark": null,
+   "usage": "Component token: loading bubbles gap ultra compact. Use only inside that component."
+  },
+  {
+   "var": "--component-loading-bubbles-duration",
    "layer": "component",
    "type": "dimension",
    "light": {
@@ -6718,10 +6762,10 @@
     "value": "1200ms"
    },
    "dark": null,
-   "usage": "Component token: button loader duration. Use only inside that component."
+   "usage": "Component token: loading bubbles duration. Use only inside that component."
   },
   {
-   "var": "--component-button-loader-easing",
+   "var": "--component-loading-bubbles-easing",
    "layer": "component",
    "type": "dimension",
    "light": {
@@ -6734,7 +6778,100 @@
     ]
    },
    "dark": null,
-   "usage": "Component token: button loader easing. Use only inside that component."
+   "usage": "Component token: loading bubbles easing. Use only inside that component."
+  },
+  {
+   "var": "--component-skeleton-radius-rectangle",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.200}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: skeleton radius rectangle. Use only inside that component."
+  },
+  {
+   "var": "--component-skeleton-radius-text",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.rounded}",
+    "value": "9999px"
+   },
+   "dark": null,
+   "usage": "Component token: skeleton radius text. Use only inside that component."
+  },
+  {
+   "var": "--component-skeleton-text-height-sm",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{font-size.100}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: skeleton text height sm. Use only inside that component."
+  },
+  {
+   "var": "--component-skeleton-text-height-md",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{font-size.200}",
+    "value": "14px"
+   },
+   "dark": null,
+   "usage": "Component token: skeleton text height md. Use only inside that component."
+  },
+  {
+   "var": "--component-skeleton-text-height-lg",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{font-size.300}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: skeleton text height lg. Use only inside that component."
+  },
+  {
+   "var": "--component-skeleton-text-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1-25}",
+    "value": "20px"
+   },
+   "dark": null,
+   "usage": "Component token: skeleton text gap. Use only inside that component."
+  },
+  {
+   "var": "--component-skeleton-duration",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{motion.duration.loop}",
+    "value": "1200ms"
+   },
+   "dark": null,
+   "usage": "Component token: skeleton duration. Use only inside that component."
+  },
+  {
+   "var": "--component-skeleton-easing",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{motion.easing.in-out}",
+    "value": [
+     0.4,
+     0,
+     0.2,
+     1
+    ]
+   },
+   "dark": null,
+   "usage": "Component token: skeleton easing. Use only inside that component."
   },
   {
    "var": "--component-inline-alert-padding-block",
