@@ -1,0 +1,34 @@
+/* Icon Badge. Tokens only. Colours from the shared tone (src/internal/BadgeTone/BadgeTone.css).
+   Sizes measured from one 2x screenshot (no Figma file). Component tokens as --ds-icon-badge-* (sizes confirmed by PJ 2026-12-11).
+   The 1px border sits inside the circle (box-sizing: border-box), like a Figma inside stroke. */
+
+.ds-icon-badge {
+  --ds-icon-badge-size: var(--size-600);       /* 36px (measured) */
+  --ds-icon-badge-icon-size: var(--size-300);  /* 20px (confirmed) */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--ds-icon-badge-size);
+  height: var(--ds-icon-badge-size);
+  border-radius: var(--corner-radius-rounded);
+  vertical-align: middle;
+}
+.ds-icon-badge--compact {
+  --ds-icon-badge-size: var(--size-550);       /* 32px (measured) */
+  --ds-icon-badge-icon-size: var(--size-300);  /* 20px (confirmed) */
+}
+.ds-icon-badge--ultra-compact {
+  --ds-icon-badge-size: var(--size-400);       /* 24px (measured) */
+  --ds-icon-badge-icon-size: var(--size-200);  /* 16px (confirmed) */
+}
+
+.ds-icon-badge__icon {
+  display: inline-flex;
+  width: var(--ds-icon-badge-icon-size);
+  height: var(--ds-icon-badge-icon-size);
+  color: var(--ds-tone-icon);
+}
+.ds-icon-badge__icon svg { width: 100%; height: 100%; }
