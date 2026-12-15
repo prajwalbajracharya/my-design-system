@@ -1,0 +1,116 @@
+/* Field box (internal). The bordered input surface shared by Text Input, Textarea and Search. Tokens only.
+   Measured from PJ's 2x screenshot: 1px border, 4px corners, 40px (standard) / 32px (compact) high, 12px inline padding
+   (Search: 8px), 18px leading icon, 8px gap, text 14/20. Focus adds a 4px halo outside the 1px focus border.
+   Applies to a wrapper around an <input> (Text Input, Search) or directly to a <textarea> (so its native resize grip
+   sits in the box's corner). data-field-state="hover|focused" (set from the components' data-force-state prop) exists only so docs can show states statically. */
+
+.ds-field-box {
+  --ds-field-border: var(--color-border-input-default);
+  --ds-field-halo: var(--component-color-border-field-focus-halo);
+  --ds-field-pad: var(--component-field-padding-inline);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--component-field-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--component-field-height-standard);
+  margin: var(--space-0);
+  padding-block: var(--space-0);
+  padding-inline: var(--ds-field-pad);
+  border: var(--component-field-border-width) solid var(--ds-field-border);
+  border-radius: var(--component-field-corner-radius);
+  background: var(--color-background-input-default);
+  color: var(--color-text-default);
+  font: var(--text-style-text-md-font);
+  letter-spacing: var(--text-style-text-md-letter-spacing);
+  cursor: text;
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.ds-field-box--compact { height: var(--component-field-height-compact); }
+
+/* Multi-line: the <textarea> itself is the box. */
+.ds-field-box--multiline {
+  display: block;
+  height: auto;
+  min-height: var(--component-textarea-min-height);
+  padding-block: var(--component-textarea-padding-block);
+  resize: vertical;
+  overflow: auto;
+  outline: none;
+}
+
+/* Hover */
+.ds-field-box:hover,
+.ds-field-box[data-field-state='hover'] { --ds-field-border: var(--color-border-input-hover); }
+
+/* Focused, Typing (focus anywhere inside the box: the input, the clear X or the submit arrow) */
+.ds-field-box:focus-within,
+.ds-field-box[data-field-state='focused'] {
+  --ds-field-border: var(--color-border-focus);
+  box-shadow: 0 0 0 var(--component-field-focus-halo-width) var(--ds-field-halo);
+}
+
+/* Error, Applied + Error. Focus keeps the danger border and uses a danger halo [needs input: not in the screenshot]. */
+.ds-field-box--error,
+.ds-field-box--error:hover,
+.ds-field-box--error[data-field-state] {
+  --ds-field-border: var(--color-border-danger-strong);
+  --ds-field-halo: var(--component-color-border-field-error-halo);
+}
+
+/* Disabled: border matches the screenshot (neutral-300 light), shared with the selection controls' disabled border. */
+.ds-field-box--disabled,
+.ds-field-box--disabled:hover,
+.ds-field-box:disabled {
+  --ds-field-border: var(--component-color-border-control-disabled);
+  background: var(--color-background-input-disabled);
+  color: var(--color-text-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* The native control inside the box (input), or the box itself (textarea). */
+.ds-field-box__input {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: var(--border-width-none);
+  outline: none;
+  background: var(--color-background-transparent);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+  cursor: inherit;
+}
+.ds-field-box__input::placeholder,
+.ds-field-box--multiline::placeholder { color: var(--color-text-placeholder); opacity: 1; }
+.ds-field-box--disabled .ds-field-box__input::placeholder,
+.ds-field-box--multiline:disabled::placeholder { color: var(--color-text-disabled); }
+.ds-field-box__input:disabled { -webkit-text-fill-color: currentColor; }
+
+/* Leading icon slot (18px). Icon colour is set per component. */
+.ds-field-box__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--component-field-icon-size);
+  height: var(--component-field-icon-size);
+  color: var(--color-icon-subtle);
+}
+.ds-field-box__icon > svg { width: 100%; height: 100%; }
+.ds-field-box--disabled .ds-field-box__icon { color: var(--color-icon-disabled); }
+
+@media (forced-colors: active) {
+  .ds-field-box { border-color: CanvasText; }
+  .ds-field-box:focus-within { outline: var(--border-width-thick) solid Highlight; }
+  .ds-field-box--error { border-style: dashed; }
+  .ds-field-box--disabled, .ds-field-box:disabled { border-color: GrayText; }
+}

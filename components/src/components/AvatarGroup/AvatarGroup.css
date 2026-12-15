@@ -1,0 +1,32 @@
+/* Avatar Group. Tokens only. Measured from one 2x screenshot (no Figma file).
+   Uses Avatar SM / MD / LG (28 / 36 / 40px). Overlap measured 4 / 4 / 6px = the existing component tokens
+   component-avatar-group-overlap-1 / -2. Each avatar has a 2px cut-out ring in the surface colour (color-border-surface),
+   drawn outside the circle so it doesn't change the avatar size. Later avatars sit on top of earlier ones.
+   Overflow chip: component-color-background-avatar-group-overflow fill (#E5EFFF, exact) + color-text-core. */
+
+.ds-avatar-group {
+  --ds-avatar-group-overlap: var(--component-avatar-group-overlap-1);
+  --ds-avatar-group-ring: var(--border-width-thick);
+
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  /* room for the ring on the first avatar */
+  padding-inline-start: var(--ds-avatar-group-ring);
+}
+.ds-avatar-group--lg { --ds-avatar-group-overlap: var(--component-avatar-group-overlap-2); }
+
+.ds-avatar-group__item {
+  position: relative;
+  box-shadow: 0 0 0 var(--ds-avatar-group-ring) var(--color-border-surface);
+}
+.ds-avatar-group__item + .ds-avatar-group__item { margin-inline-start: var(--ds-avatar-group-overlap); }
+
+.ds-avatar-group__overflow {
+  background: var(--component-color-background-avatar-group-overflow);
+  color: var(--color-text-core);
+}
+
+@media (forced-colors: active) {
+  .ds-avatar-group__item { box-shadow: 0 0 0 var(--ds-avatar-group-ring) Canvas; }
+}

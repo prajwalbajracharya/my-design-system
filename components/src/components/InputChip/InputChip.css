@@ -1,0 +1,43 @@
+/* Input Chip. Tokens only. Measured from one 2x screenshot (no Figma file).
+   24px tall pill, grey fill, no border. Candidate component tokens live here as --ds-input-chip-* until PJ confirms them. */
+
+.ds-input-chip {
+  --ds-input-chip-height: var(--size-400);              /* 24px (measured) */
+  --ds-input-chip-padding-start: var(--space-inset-sm); /* 8px (measured) */
+  --ds-input-chip-padding-end: var(--space-inset-sm);   /* 8px (measured 8-9) */
+  --ds-input-chip-gap: var(--space-inline-xs);          /* 4px icon to label (measured) */
+  --ds-input-chip-remove-gap: var(--space-inline-sm);   /* 8px label to X (guess, measured ~10) */
+  --ds-input-chip-icon-size: var(--size-200);           /* 16px (guess, glyph measured ~14px wide) */
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-input-chip-gap);
+  box-sizing: border-box;
+  height: var(--ds-input-chip-height);
+  max-width: 100%;
+  padding-inline: var(--ds-input-chip-padding-start) var(--ds-input-chip-padding-end);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--color-background-neutral-subtle);
+  color: var(--color-text-default);
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ds-input-chip__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--ds-input-chip-icon-size);
+  height: var(--ds-input-chip-icon-size);
+  color: var(--color-icon-default);
+}
+.ds-input-chip__icon > svg { width: 100%; height: 100%; }
+
+.ds-input-chip__label { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.ds-input-chip__remove { margin-inline-start: calc(var(--ds-input-chip-remove-gap) - var(--ds-input-chip-gap)); }
+
+@media (forced-colors: active) {
+  .ds-input-chip { border: var(--border-width-standard) solid CanvasText; }
+}

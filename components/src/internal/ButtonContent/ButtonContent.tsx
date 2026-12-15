@@ -64,24 +64,3 @@ export function ButtonContent({
     </span>
   );
 }
-
-export interface ButtonLoaderProps {
-  size?: ButtonSize;
-  color?: Exclude<ContentColor, 'disabled'>;
-}
-
-/** INTERNAL. Three-dot loader shown in the Loading state. */
-export function ButtonLoader({ size = 'standard', color }: ButtonLoaderProps) {
-  return (
-    <span
-      className={['ds-button-loader', `ds-button-loader--${size}`, color && `ds-button-loader--${color}`]
-        .filter(Boolean)
-        .join(' ')}
-      aria-hidden="true"
-    >
-      <span className="ds-button-loader__dot" />
-      <span className="ds-button-loader__dot" />
-      <span className="ds-button-loader__dot" />
-    </span>
-  );
-}

@@ -1,0 +1,97 @@
+/* Loading Bubbles. Tokens only: no raw values.
+   Three fixed slots, each as wide as the large dot, separated by a gap equal to the small dot, so the dots'
+   centres never move: only their sizes change. Sizes from PJ's screenshot (2x): Standard 12/8/4, Compact 9/6/3,
+   Ultra Compact 6/4/2. */
+
+.ds-loading-bubbles {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  vertical-align: middle;
+  --ds-lb-color: var(--component-color-background-loading-bubble-neutral);
+  --ds-lb-l: var(--component-loading-bubbles-dot-large-standard);
+  --ds-lb-m: var(--component-loading-bubbles-dot-medium-standard);
+  --ds-lb-s: var(--component-loading-bubbles-dot-small-standard);
+  --ds-lb-gap: var(--component-loading-bubbles-gap-standard);
+}
+.ds-loading-bubbles__dots { display: inline-flex; align-items: center; }
+.ds-loading-bubbles,
+.ds-loading-bubbles__dots { gap: var(--ds-lb-gap); }
+
+.ds-loading-bubbles--compact {
+  --ds-lb-l: var(--component-loading-bubbles-dot-large-compact);
+  --ds-lb-m: var(--component-loading-bubbles-dot-medium-compact);
+  --ds-lb-s: var(--component-loading-bubbles-dot-small-compact);
+  --ds-lb-gap: var(--component-loading-bubbles-gap-compact);
+}
+.ds-loading-bubbles--ultra-compact {
+  --ds-lb-l: var(--component-loading-bubbles-dot-large-ultra-compact);
+  --ds-lb-m: var(--component-loading-bubbles-dot-medium-ultra-compact);
+  --ds-lb-s: var(--component-loading-bubbles-dot-small-ultra-compact);
+  --ds-lb-gap: var(--component-loading-bubbles-gap-ultra-compact);
+}
+
+/* Colours */
+.ds-loading-bubbles--inverse { --ds-lb-color: var(--component-color-background-loading-bubble-on-strong); }
+.ds-loading-bubbles--neutral { --ds-lb-color: var(--component-color-background-loading-bubble-neutral); }
+.ds-loading-bubbles--core    { --ds-lb-color: var(--component-color-background-loading-bubble-core); }
+.ds-loading-bubbles--danger  { --ds-lb-color: var(--component-color-background-loading-bubble-danger); }
+.ds-loading-bubbles--ai      { --ds-lb-color: var(--component-color-background-loading-bubble-ai); }
+
+.ds-loading-bubbles__slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-lb-l);
+  height: var(--ds-lb-l);
+}
+.ds-loading-bubbles__dot {
+  flex: none;
+  border-radius: var(--corner-radius-rounded);
+  background: var(--ds-lb-color);
+  /* Phase 1 (also the reduced-motion frame): large, medium, small. */
+  --ds-lb-d1: var(--ds-lb-l);
+  --ds-lb-d2: var(--ds-lb-m);
+  --ds-lb-d3: var(--ds-lb-s);
+  width: var(--ds-lb-d1);
+  height: var(--ds-lb-d1);
+}
+.ds-loading-bubbles__slot:nth-child(2) > .ds-loading-bubbles__dot { width: var(--ds-lb-d2); height: var(--ds-lb-d2); }
+.ds-loading-bubbles__slot:nth-child(3) > .ds-loading-bubbles__dot { width: var(--ds-lb-d3); height: var(--ds-lb-d3); }
+
+/* Frozen phases. Phase 2: small, large, medium. Phase 3: medium, small, large. */
+.ds-loading-bubbles--phase-2 .ds-loading-bubbles__dot { --ds-lb-d1: var(--ds-lb-s); --ds-lb-d2: var(--ds-lb-l); --ds-lb-d3: var(--ds-lb-m); }
+.ds-loading-bubbles--phase-3 .ds-loading-bubbles__dot { --ds-lb-d1: var(--ds-lb-m); --ds-lb-d2: var(--ds-lb-s); --ds-lb-d3: var(--ds-lb-l); }
+
+/* Animation: the large dot travels left to right, one cycle per --component-loading-bubbles-duration.
+   Each dot starts at the keyframe matching its Phase 1 size, so the first frame equals Phase 1.
+   Off under prefers-reduced-motion and when a phase is frozen. */
+@keyframes ds-loading-bubbles-wave {
+  0%, 100% { width: var(--ds-lb-l); height: var(--ds-lb-l); }
+  33.333%  { width: var(--ds-lb-s); height: var(--ds-lb-s); }
+  66.667%  { width: var(--ds-lb-m); height: var(--ds-lb-m); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-loading-bubbles:not([class*='ds-loading-bubbles--phase-']) .ds-loading-bubbles__dot {
+    animation: ds-loading-bubbles-wave var(--component-loading-bubbles-duration) var(--component-loading-bubbles-easing) infinite;
+  }
+  .ds-loading-bubbles__slot:nth-child(2) > .ds-loading-bubbles__dot { animation-delay: calc(var(--component-loading-bubbles-duration) * -2 / 3); }
+  .ds-loading-bubbles__slot:nth-child(3) > .ds-loading-bubbles__dot { animation-delay: calc(var(--component-loading-bubbles-duration) / -3); }
+}
+
+/* Visually hidden status text (standalone use). */
+.ds-loading-bubbles__label {
+  position: absolute;
+  width: var(--border-width-standard);
+  height: var(--border-width-standard);
+  margin: calc(-1 * var(--border-width-standard));
+  padding: var(--space-0);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: var(--border-width-none);
+}
+
+@media (forced-colors: active) {
+  .ds-loading-bubbles__dot { background: CanvasText; }
+}

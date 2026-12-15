@@ -1,0 +1,37 @@
+/* Badge tone: the tinted surface shared by Badge and Icon Badge (internal building block, not published).
+   Each semantic sets four variables from existing alias tokens: background, border, text, icon.
+   Pattern for every role: background = color-background-{role}-subtle (role-50), border = color-border-{role}-subtle
+   (role-100), text = color-text-{role}, icon = color-icon-{role}. These matched the screenshot's sampled colours exactly.
+   AI is the exception: gradient background and border (color-gradient-ai-*-subtle), neutral text and icon. */
+
+.ds-tone {
+  --ds-tone-bg: var(--color-background-neutral-subtle);
+  --ds-tone-border: var(--color-border-neutral-subtle);
+  --ds-tone-text: var(--color-text-default);
+  --ds-tone-icon: var(--color-icon-default);
+
+  color: var(--ds-tone-text);
+  background: var(--ds-tone-bg);
+  border: var(--border-width-standard) solid var(--ds-tone-border);
+}
+
+.ds-tone--positive { --ds-tone-bg: var(--color-background-info-subtle); --ds-tone-border: var(--color-border-info-subtle); --ds-tone-text: var(--color-text-info); --ds-tone-icon: var(--color-icon-info); }
+.ds-tone--critical { --ds-tone-bg: var(--color-background-critical-subtle); --ds-tone-border: var(--color-border-critical-subtle); --ds-tone-text: var(--color-text-critical); --ds-tone-icon: var(--color-icon-critical); }
+.ds-tone--support  { --ds-tone-bg: var(--color-background-support-subtle); --ds-tone-border: var(--color-border-support-subtle); --ds-tone-text: var(--color-text-support); --ds-tone-icon: var(--color-icon-support); }
+.ds-tone--core     { --ds-tone-bg: var(--color-background-core-subtle); --ds-tone-border: var(--color-border-core-subtle); --ds-tone-text: var(--color-text-core); --ds-tone-icon: var(--color-icon-core); }
+.ds-tone--success  { --ds-tone-bg: var(--color-background-success-subtle); --ds-tone-border: var(--color-border-success-subtle); --ds-tone-text: var(--color-text-success); --ds-tone-icon: var(--color-icon-success); }
+.ds-tone--warning  { --ds-tone-bg: var(--color-background-pending-subtle); --ds-tone-border: var(--color-border-pending-subtle); --ds-tone-text: var(--color-text-pending); --ds-tone-icon: var(--color-icon-pending); }
+/* neutral = the defaults above */
+
+/* AI: gradient fill + gradient 1px border (two backgrounds: padding-box fill, border-box border). */
+.ds-tone--ai {
+  border-color: transparent;
+  background:
+    linear-gradient(90deg, var(--color-gradient-ai-background-subtle-start), var(--color-gradient-ai-background-subtle-end)) padding-box,
+    linear-gradient(90deg, var(--color-gradient-ai-border-subtle-start), var(--color-gradient-ai-border-subtle-end)) border-box;
+}
+
+/* Windows High Contrast: the system replaces fills; keep a visible outline (the AI border is transparent otherwise). */
+@media (forced-colors: active) {
+  .ds-tone, .ds-tone--ai { border-color: CanvasText; }
+}
