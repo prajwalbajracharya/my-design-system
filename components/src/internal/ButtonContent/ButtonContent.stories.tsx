@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment, type CSSProperties } from 'react';
-import { ButtonContent, ButtonLoader, type ButtonSize, type ContentColor } from './ButtonContent';
+import { ButtonContent, type ButtonSize, type ContentColor } from './ButtonContent';
 import { StarIcon } from '../../icons/StarIcon';
 
 /** INTERNAL building block. Shown in Storybook for reference only; not exported from the package. */
@@ -52,7 +52,6 @@ export const AllCombinations: Story = {
               <ButtonContent label="Label" size={s} color={c} icon={<StarIcon />} iconLayout="start" />
               <ButtonContent label="Label" size={s} color={c} icon={<StarIcon />} iconLayout="end" />
               <ButtonContent label="Label" size={s} color={c} icon={<StarIcon />} iconLayout="only" />
-              {c !== 'disabled' && <ButtonLoader size={s} color={c} />}
             </div>
           ))}
         </Fragment>

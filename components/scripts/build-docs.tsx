@@ -9,7 +9,9 @@ import { Fragment, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { marked } from 'marked';
 import { Button, type ButtonSize, type ButtonVariant, type IconLayout } from '../src/components/Button/Button';
-import { ButtonContent, ButtonLoader, type ContentColor } from '../src/internal/ButtonContent/ButtonContent';
+import { ButtonContent, type ContentColor } from '../src/internal/ButtonContent/ButtonContent';
+import { LoadingBubbles } from '../src/components/LoadingBubbles/LoadingBubbles';
+const BUBBLES = { inverse: 'inverse', subtle: 'neutral', prominent: 'core', danger: 'danger' } as const;
 import { StarIcon } from '../src/icons/StarIcon';
 
 const here = resolve(process.cwd(), 'scripts');
@@ -80,7 +82,7 @@ function BasePanel() {
               {LAYOUTS.map(([l]) => (
                 <ButtonContent key={l} label="Label" size={s} color={c} icon={<StarIcon />} iconLayout={l} />
               ))}
-              {c !== 'disabled' ? <ButtonLoader size={s} color={c} /> : <span className="base-cell__na">no loader</span>}
+              {c !== 'disabled' ? <LoadingBubbles decorative size={s} color={BUBBLES[c as keyof typeof BUBBLES]} /> : <span className="base-cell__na">no loader</span>}
             </div>
           ))}
         </Fragment>
@@ -250,7 +252,7 @@ const body = renderToStaticMarkup(
 
 const tokensDir = resolve(root, '../tokens');
 const tokenCss = ['tokens.css', 'theme.css', 'alias.css', 'semantic.css'].map((f) => readFileSync(resolve(tokensDir, f), 'utf8')).join('\n');
-const compCss = read('src/internal/ButtonContent/ButtonContent.css') + '\n' + read('src/components/Button/Button.css');
+const compCss = ['src/internal/ButtonContent/ButtonContent.css', 'src/components/LoadingBubbles/LoadingBubbles.css', 'src/components/Button/Button.css'].map(read).join('\n');
 const pageCss = read('scripts/docs-page.css');
 
 const html = `<title>Button Component</title>

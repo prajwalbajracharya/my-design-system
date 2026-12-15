@@ -27,3 +27,7 @@ export { Avatar, getInitials } from './components/Avatar/Avatar';
 export type { AvatarProps, AvatarSize } from './components/Avatar/Avatar';
 export { AvatarGroup } from './components/AvatarGroup/AvatarGroup';
 export type { AvatarGroupProps, AvatarGroupSize, AvatarGroupPerson } from './components/AvatarGroup/AvatarGroup';
+export { LoadingBubbles } from './components/LoadingBubbles/LoadingBubbles';
+export type { LoadingBubblesProps, LoadingBubblesSize, LoadingBubblesColor, LoadingBubblesPhase } from './components/LoadingBubbles/LoadingBubbles';
+export { Skeleton } from './components/Skeleton/Skeleton';
+export type { SkeletonProps, SkeletonShape, SkeletonTextSize } from './components/Skeleton/Skeleton';

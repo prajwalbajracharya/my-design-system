@@ -12,7 +12,7 @@ dims = {
     "font-size": [("100",12),("200",14),("300",16),("400",20),("500",24),("550",26),("600",28),("800",30),("900",36),("1000",42)],
     "line-height": [("lead-000",12),("lead-00",14),("lead-01",16),("lead-02",18),("lead-03",20),("lead-04",22),("lead-05",24),("lead-06",28),("lead-07",32),("lead-08",42),("lead-09",48)],
     "icon-size": [("100",12),("200",18),("300",24),("400",32),("500",48)],
-    "dot-size": [("100",4),("200",6),("300",8)],
+    "dot-size": [("50",2),("75",3),("100",4),("200",6),("300",8),("350",9),("400",12)],
 }
 weights = [("regular",400),("medium",500),("bold",600)]
 families = [("primary","Roboto")]
@@ -46,12 +46,23 @@ component = {
     ("gap-standard","{space.inline.sm}"),("gap-compact","{space.inline.sm}"),("gap-ultra-compact","{space.inline.xs}"),
     ("icon-size-standard","{icon-size.200}"),("icon-size-compact","{icon-size.200}"),("icon-size-ultra-compact","{icon-size.100}"),
     ("icon-only-icon-size-standard","{icon-size.300}"),("icon-only-icon-size-compact","{icon-size.200}"),("icon-only-icon-size-ultra-compact","{icon-size.100}"),
-    ("loader-dot-1-standard","{dot-size.300}"),("loader-dot-2-standard","{dot-size.200}"),("loader-dot-3-standard","{dot-size.100}"),
-    ("loader-dot-1-compact","{dot-size.300}"),("loader-dot-2-compact","{dot-size.200}"),("loader-dot-3-compact","{dot-size.100}"),
-    ("loader-dot-1-ultra-compact","{dot-size.200}"),("loader-dot-2-ultra-compact","{dot-size.100}"),("loader-dot-3-ultra-compact","{dot-size.100}"),
-    ("loader-gap-standard","{space.inline.sm}"),("loader-gap-compact","{space.inline.xs}"),("loader-gap-ultra-compact","{space.inline.xs}"),
     ("focus-ring-offset","{space.0-125}"),
-    ("loader-duration","{motion.duration.loop}"),("loader-easing","{motion.easing.in-out}"),
+  ],
+  # Loading Bubbles (2026-12-11). Measured from PJ's screenshot (2x export). Shared by Button, AI Tag and
+  # any future loader. Dots sit in fixed slots as wide as the large dot; the gap equals the small dot.
+  "loading-bubbles": [
+    ("dot-large-standard","{dot-size.400}"),("dot-medium-standard","{dot-size.300}"),("dot-small-standard","{dot-size.100}"),
+    ("dot-large-compact","{dot-size.350}"),("dot-medium-compact","{dot-size.200}"),("dot-small-compact","{dot-size.75}"),
+    ("dot-large-ultra-compact","{dot-size.200}"),("dot-medium-ultra-compact","{dot-size.100}"),("dot-small-ultra-compact","{dot-size.50}"),
+    ("gap-standard","{dot-size.100}"),("gap-compact","{dot-size.75}"),("gap-ultra-compact","{dot-size.50}"),
+    ("duration","{motion.duration.loop}"),("easing","{motion.easing.in-out}"),
+  ],
+  # Skeleton (2026-12-11). Text bar heights = font sizes SM/MD/LG; line gap 20px [needs input].
+  "skeleton": [
+    ("radius-rectangle","{corner-radius.200}"),("radius-text","{corner-radius.rounded}"),
+    ("text-height-sm","{font-size.100}"),("text-height-md","{font-size.200}"),("text-height-lg","{font-size.300}"),
+    ("text-gap","{space.1-25}"),
+    ("duration","{motion.duration.loop}"),("easing","{motion.easing.in-out}"),
   ],
 }
 
