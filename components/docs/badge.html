@@ -1183,15 +1183,15 @@
 
 /* Badge. Tokens only. Colours come from the shared tone (src/internal/BadgeTone/BadgeTone.css).
    Sizes measured from one 2x screenshot (no Figma file): Standard 26px tall, Compact 20px.
-   Candidate component tokens live here as --ds-badge-* until PJ confirms them (then they move to component.tokens.json).
+   Candidate component tokens live here as --ds-badge-* (sizes confirmed by PJ 2026-12-11; can move to component.tokens.json).
    Figma strokes sit inside the box, so padding subtracts the 1px border to keep Figma's outer size. */
 
 .ds-badge {
   /* Standard (default) */
   --ds-badge-padding-block: var(--space-0-25);       /* 4px: 4 + 18 line + 4 = 26px */
-  --ds-badge-padding-inline: var(--space-inset-sm);  /* 8px (guess, measured ~8) */
-  --ds-badge-gap: var(--space-inline-xs);            /* 4px (guess, measured 6-8 glyph to text) */
-  --ds-badge-icon-size: var(--size-200);             /* 16px (guess, glyph measured 13px) */
+  --ds-badge-padding-inline: var(--space-inset-sm);  /* 8px (confirmed) */
+  --ds-badge-gap: var(--space-inline-xs);            /* 4px (confirmed) */
+  --ds-badge-icon-size: var(--size-200);             /* 16px (confirmed) */
   --ds-badge-radius: var(--corner-radius-200);       /* 4px */
 
   display: inline-flex;
@@ -1211,9 +1211,9 @@
 
 .ds-badge--compact {
   --ds-badge-padding-block: var(--space-0-125);      /* 2px: 2 + 16 line + 2 = 20px */
-  --ds-badge-padding-inline: var(--space-inset-xs);  /* 4px (guess, measured 5-7) */
-  --ds-badge-gap: var(--space-inline-xs);            /* 4px (guess) */
-  --ds-badge-icon-size: var(--icon-size-100);        /* 12px (guess, glyph measured 7.5-8px) */
+  --ds-badge-padding-inline: var(--space-inset-xs);  /* 4px (confirmed) */
+  --ds-badge-gap: var(--space-inline-xs);            /* 4px (confirmed) */
+  --ds-badge-icon-size: var(--icon-size-100);        /* 12px (confirmed) */
 
   font: var(--text-style-label-sm-regular-font);
   letter-spacing: var(--text-style-label-sm-regular-letter-spacing);
@@ -1234,12 +1234,12 @@
 .ds-badge__icon svg { width: 100%; height: 100%; }
 
 /* Icon Badge. Tokens only. Colours from the shared tone (src/internal/BadgeTone/BadgeTone.css).
-   Sizes measured from one 2x screenshot (no Figma file). Candidate component tokens as --ds-icon-badge-*.
+   Sizes measured from one 2x screenshot (no Figma file). Component tokens as --ds-icon-badge-* (sizes confirmed by PJ 2026-12-11).
    The 1px border sits inside the circle (box-sizing: border-box), like a Figma inside stroke. */
 
 .ds-icon-badge {
   --ds-icon-badge-size: var(--size-600);       /* 36px (measured) */
-  --ds-icon-badge-icon-size: var(--size-300);  /* 20px (guess, glyph measured 17px) */
+  --ds-icon-badge-icon-size: var(--size-300);  /* 20px (confirmed) */
 
   display: inline-flex;
   align-items: center;
@@ -1253,11 +1253,11 @@
 }
 .ds-icon-badge--compact {
   --ds-icon-badge-size: var(--size-550);       /* 32px (measured) */
-  --ds-icon-badge-icon-size: var(--size-300);  /* 20px (guess, same glyph as Standard) */
+  --ds-icon-badge-icon-size: var(--size-300);  /* 20px (confirmed) */
 }
 .ds-icon-badge--ultra-compact {
   --ds-icon-badge-size: var(--size-400);       /* 24px (measured) */
-  --ds-icon-badge-icon-size: var(--size-200);  /* 16px (guess, glyph measured 12.5px) */
+  --ds-icon-badge-icon-size: var(--size-200);  /* 16px (confirmed) */
 }
 
 .ds-icon-badge__icon {
@@ -1368,11 +1368,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.1.0</td>
+<td>0.2.0</td>
 </tr>
 <tr>
 <td><strong>Last updated</strong></td>
-<td>2026-12-10</td>
+<td>2026-12-11</td>
 </tr>
 <tr>
 <td><strong>Figma</strong></td>
@@ -1388,7 +1388,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong>Where the sizes came from.</strong> There was no Figma file, only one 2x screenshot of the set (8 semantics × Standard/Compact). Heights (26px and 20px) and colours were measured from it; every fill and border colour matched an existing alias token exactly. Padding, gap and icon size are guesses mapped to the nearest token, marked <em>(guess)</em>. No new tokens were added: candidate component tokens sit in <code>Badge.css</code> as <code>--ds-badge-*</code> until confirmed.</p>
+<p><strong>Where the sizes came from.</strong> There was no Figma file, only one 2x screenshot of the set (8 semantics × Standard/Compact). Heights (26px and 20px) and colours were measured from it; every fill and border colour matched an existing alias token exactly. Padding, gap and icon size were estimated and mapped to the nearest token; PJ confirmed them as final on 2026-12-11. No new tokens were added: candidate component tokens sit in <code>Badge.css</code> as <code>--ds-badge-*</code> (sizes now confirmed; they can move to <code>component.tokens.json</code>).</p>
 </blockquote>
 <h2>01 Purpose / when to use</h2>
 <p>Use a Badge to label an item with a short status or category that a person scans for, in tables, lists, cards and headers.</p>
@@ -1454,17 +1454,17 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 &lt;Badge semantic=&quot;warning&quot; size=&quot;compact&quot; icon={&lt;ClockIcon /&gt;}&gt;Overdue&lt;/Badge&gt;
 &lt;Badge semantic=&quot;ai&quot;&gt;AI generated&lt;/Badge&gt;  {/* sparkle added automatically */}
 </code></pre>
-<p><strong>Semantic names vs token roles.</strong> The API keeps the Figma names. Two map to renamed token roles: <strong>Positive → <code>info</code></strong> and <strong>Warning → <code>pending</code></strong> (see <code>tokens/ALIAS-CHANGELOG.md</code>). [needs input: keep Figma names in code, or rename the props to <code>info</code>/<code>pending</code> to match the tokens?]</p>
+<p><strong>Semantic names vs token roles.</strong> The API keeps the Figma names. Two map to renamed token roles: <strong>Positive → <code>info</code></strong> and <strong>Warning → <code>pending</code></strong> (see <code>tokens/ALIAS-CHANGELOG.md</code>). Decided (PJ, 2026-12-10): props keep the Figma names.</p>
 <table>
 <thead>
 <tr>
 <th>Semantic</th>
-<th>Meaning (suggested)</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Positive</td>
-<td>Informational, neutral-good (&quot;New&quot;, &quot;Updated&quot;)</td>
+<td>Information (&quot;New&quot;, &quot;Updated&quot;, &quot;Info&quot;)</td>
 </tr>
 <tr>
 <td>Critical</td>
@@ -1472,11 +1472,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td>Support</td>
-<td>Secondary category, highlight (&quot;Beta&quot;, &quot;Pro&quot;)</td>
+<td>Anything that doesn&#39;t fall under another semantic (&quot;Beta&quot;, &quot;Pro&quot;, a custom category)</td>
 </tr>
 <tr>
 <td>Core</td>
-<td>Primary/brand-accent category (&quot;Default&quot;, &quot;Selected&quot;)</td>
+<td>The primary colour (&quot;Default&quot;, &quot;Selected&quot;). Can also be used for anything that doesn&#39;t fall under another semantic</td>
 </tr>
 <tr>
 <td>Success</td>
@@ -1495,7 +1495,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <td>Made or suggested by AI</td>
 </tr>
 </tbody></table>
-<p>[needs input: confirm the intended meaning of Positive vs Core vs Support]</p>
+<p>Meanings confirmed by PJ (2026-12-10). For &quot;anything else&quot;, either Support or Core works: use Core when it should read as the app&#39;s primary colour, Support otherwise.</p>
 <h2>04 Behavior &amp; states</h2>
 <p>A Badge is static: no hover, pressed, focus or disabled states (none appear in the Figma set). It never takes focus and does nothing when clicked.</p>
 <ul>
@@ -1527,17 +1527,17 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <td>2px <code>space-0-125</code></td>
 </tr>
 <tr>
-<td>Padding inline <em>(guess)</em></td>
+<td>Padding inline</td>
 <td>8px <code>space-inset-sm</code></td>
 <td>4px <code>space-inset-xs</code></td>
 </tr>
 <tr>
-<td>Icon size <em>(guess)</em></td>
+<td>Icon size</td>
 <td>16px <code>size-200</code></td>
 <td>12px <code>icon-size-100</code></td>
 </tr>
 <tr>
-<td>Icon–label gap <em>(guess)</em></td>
+<td>Icon–label gap</td>
 <td>4px <code>space-inline-xs</code></td>
 <td>4px <code>space-inline-xs</code></td>
 </tr>
@@ -1691,6 +1691,16 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </thead>
 <tbody><tr>
+<td>0.2.0</td>
+<td>2026-12-11</td>
+<td>Padding, gap and icon sizes confirmed as final by PJ.</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>2026-12-10</td>
+<td>Semantic meanings and Figma prop names confirmed by PJ.</td>
+</tr>
+<tr>
 <td>0.1.0</td>
 <td>2026-12-10</td>
 <td>First build in React from one screenshot. New internal <code>.badge-tone</code> and shared <code>AiSparkleIcon</code>. No new tokens.</td>
@@ -1698,8 +1708,8 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tbody></table>
 <h2>Before publishing checklist</h2>
 <ul>
-<li><input disabled="" type="checkbox"> Padding, gap and icon sizes confirmed (guesses).</li>
-<li><input disabled="" type="checkbox"> Semantic meanings and prop names (Positive/Warning vs info/pending) confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> Padding, gap and icon sizes confirmed (PJ, 2026-12-11).</li>
+<li><input checked="" disabled="" type="checkbox"> Semantic meanings and prop names confirmed (Figma names, 2026-12-10).</li>
 <li><input disabled="" type="checkbox"> Dark mode checked against Figma.</li>
 <li><input disabled="" type="checkbox"> Decide whether badges dim inside disabled rows.</li>
 <li><input disabled="" type="checkbox"> Owner and Figma link filled in.</li>
@@ -1725,11 +1735,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.1.0</td>
+<td>0.2.0</td>
 </tr>
 <tr>
 <td><strong>Last updated</strong></td>
-<td>2026-12-10</td>
+<td>2026-12-11</td>
 </tr>
 <tr>
 <td><strong>Figma</strong></td>
@@ -1745,7 +1755,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong>Where the sizes came from.</strong> One 2x screenshot (8 semantics × Standard/Compact/Ultra Compact). Circle sizes 36/32/24px were measured and map to <code>size-600/550/400</code>. Icon sizes are guesses from the glyph size, marked <em>(guess)</em>. Colours are the same <code>.badge-tone</code> as Badge. No new tokens.</p>
+<p><strong>Where the sizes came from.</strong> One 2x screenshot (8 semantics × Standard/Compact/Ultra Compact). Circle sizes 36/32/24px were measured and map to <code>size-600/550/400</code>. Icon sizes were estimated from the glyph size; PJ confirmed them as final on 2026-12-11. Colours are the same <code>.badge-tone</code> as Badge. No new tokens.</p>
 </blockquote>
 <h2>01 Purpose / when to use</h2>
 <p><strong>When to use</strong></p>
@@ -1806,7 +1816,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 &lt;IconBadge semantic=&quot;ai&quot; size=&quot;ultra-compact&quot; label=&quot;AI generated&quot; /&gt;
 &lt;IconBadge semantic=&quot;warning&quot; icon={&lt;ClockIcon /&gt;} /&gt;  {/* decorative: text nearby says &quot;Pending&quot; */}
 </code></pre>
-<p>Semantics, their token roles (Positive → <code>info</code>, Warning → <code>pending</code>) and meanings are the same as Badge.</p>
+<p>Semantics, their token roles (Positive → <code>info</code>, Warning → <code>pending</code>) and meanings are the same as Badge: Positive = information, Support or Core = anything that doesn&#39;t fall under another semantic (Core is the primary colour).</p>
 <h2>04 Behavior &amp; states</h2>
 <p>Static: no hover, pressed, focus or disabled states. Never focusable. If it needs a tooltip, put the tooltip on the item it sits on, not on the badge. [needs input: should Icon Badge support a tooltip?]</p>
 <h2>05 Sizing &amp; tokens</h2>
@@ -1826,7 +1836,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <td>24px <code>size-400</code></td>
 </tr>
 <tr>
-<td>Icon <em>(guess)</em></td>
+<td>Icon</td>
 <td>20px <code>size-300</code></td>
 <td>20px <code>size-300</code></td>
 <td>16px <code>size-200</code></td>
@@ -1902,6 +1912,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </thead>
 <tbody><tr>
+<td>0.2.0</td>
+<td>2026-12-11</td>
+<td>Icon sizes and semantic meanings confirmed by PJ.</td>
+</tr>
+<tr>
 <td>0.1.0</td>
 <td>2026-12-10</td>
 <td>First build in React from one screenshot. Shares <code>.badge-tone</code> and <code>AiSparkleIcon</code> with Badge. No new tokens.</td>
@@ -1909,7 +1924,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tbody></table>
 <h2>Before publishing checklist</h2>
 <ul>
-<li><input disabled="" type="checkbox"> Icon sizes confirmed (guesses).</li>
+<li><input checked="" disabled="" type="checkbox"> Icon sizes confirmed (PJ, 2026-12-11).</li>
 <li><input disabled="" type="checkbox"> Tooltip decision.</li>
 <li><input disabled="" type="checkbox"> Dark mode checked against Figma.</li>
 <li><input disabled="" type="checkbox"> Owner and Figma link filled in.</li>
