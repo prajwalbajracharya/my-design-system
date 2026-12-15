@@ -1,0 +1,85 @@
+/* RadioDot (internal). Tokens only. Measured from PJ's 2x screenshot of the hidden radio set:
+   20px ring, 1px border, 12px dot (3px gap), 28px round halo, 2px focus ring with 1px gap.
+   Selected: the dot is one step darker than the ring on hover / pressed, as in the screenshot. Focused uses the
+   hover step for ring and dot, same as Checkbox (PJ 2026-12-11). */
+
+.ds-radio-dot {
+  --ds-sc-hit-size: var(--component-selection-control-halo-size);
+  --_fill: var(--color-background-input-default);
+  --_border: var(--component-color-border-control);
+  --_dot: var(--color-background-transparent);
+
+  width: var(--component-selection-control-slot-size);
+  height: var(--component-selection-control-slot-size);
+}
+
+.ds-radio-dot__ring {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--component-radio-size);
+  height: var(--component-radio-size);
+  border: var(--component-radio-border-width) solid var(--_border);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--_fill);
+  pointer-events: none;
+}
+.ds-radio-dot__dot {
+  width: var(--component-radio-dot-size);
+  height: var(--component-radio-dot-size);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--_dot);
+}
+
+/* ---------- Selected ---------- */
+.ds-radio-dot:has(> input:checked) {
+  --_border: var(--component-color-border-control-selected);
+  --_dot: var(--component-color-background-control-selected);
+}
+
+/* ---------- Focused ---------- */
+.ds-radio-dot:is(:has(> input:focus-visible), [data-force-state='focused']) .ds-radio-dot__ring {
+  outline: var(--component-selection-control-focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--component-selection-control-focus-ring-offset);
+}
+.ds-radio-dot:has(> input:checked):is(:has(> input:focus-visible), [data-force-state='focused']) {
+  --_border: var(--component-color-border-control-selected-hover);
+  --_dot: var(--component-color-background-control-selected-hover);
+}
+
+/* ---------- Hover ---------- */
+.ds-radio-dot:is(:hover, label:hover > *, [data-force-state='hover']):not(:has(> input:disabled)) {
+  --_halo: var(--color-background-neutral-subtle-hover);
+}
+.ds-radio-dot:has(> input:checked):is(:hover, label:hover > *, [data-force-state='hover']):not(:has(> input:disabled)) {
+  --_border: var(--component-color-border-control-selected-hover);
+  --_dot: var(--component-color-background-control-selected-pressed);
+  --_halo: var(--component-color-background-control-halo-selected-hover);
+}
+
+/* ---------- Pressed (ring and dot as Hover; stronger halo) ---------- */
+.ds-radio-dot:is(:active, label:active > *, [data-force-state='pressed']):not(:has(> input:disabled)) {
+  --_halo: var(--color-background-neutral-subtle-pressed);
+}
+.ds-radio-dot:has(> input:checked):is(:active, label:active > *, [data-force-state='pressed']):not(:has(> input:disabled)) {
+  --_border: var(--component-color-border-control-selected-hover);
+  --_dot: var(--component-color-background-control-selected-pressed);
+  --_halo: var(--component-color-background-control-halo-selected-pressed);
+}
+
+/* ---------- Disabled ---------- */
+.ds-radio-dot:has(> input:disabled) {
+  --_border: var(--component-color-border-control-disabled);
+}
+.ds-radio-dot:has(> input:checked):has(> input:disabled) {
+  --_border: var(--component-color-border-control-selected-disabled);
+  --_dot: var(--component-color-background-control-selected-disabled);
+}
+
+@media (forced-colors: active) {
+  .ds-radio-dot__ring { border-color: ButtonText; background: Canvas; }
+  .ds-radio-dot:has(> input:checked) .ds-radio-dot__ring { border-color: Highlight; }
+  .ds-radio-dot:has(> input:checked) .ds-radio-dot__dot { background: Highlight; }
+  .ds-radio-dot:has(> input:disabled) .ds-radio-dot__ring { border-color: GrayText; }
+  .ds-radio-dot:has(> input:checked):has(> input:disabled) .ds-radio-dot__dot { background: GrayText; }
+}

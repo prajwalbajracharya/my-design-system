@@ -664,13 +664,14 @@
           "$value": "{color.neutral.100}"
         },
         "toggle-off": {
-          "$value": "{color.neutral.400}"
+          "$value": "{color.neutral.500}",
+          "$description": "Light uses neutral-500 (4.2:1 on white) for 3:1 non-text contrast; PJ 2026-12-11. Hover and pressed move one step darker."
         },
         "toggle-off-hover": {
-          "$value": "{color.neutral.500}"
+          "$value": "{color.neutral.600}"
         },
         "toggle-off-pressed": {
-          "$value": "{color.neutral.600}"
+          "$value": "{color.neutral.700}"
         },
         "control-selected": {
           "$value": "{color.core.500}"
@@ -700,6 +701,48 @@
         },
         "control-disabled": {
           "$value": "{color.neutral.300}"
+        },
+        "control-halo-selected-hover": {
+          "$value": "{color.core.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.500}",
+              "alpha": 0.12,
+              "resolved": "#0058DB1F"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.12,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "Soft halo behind a selected checkbox or radio on hover. Unselected uses background.neutral.subtle-hover."
+        },
+        "control-halo-selected-pressed": {
+          "$value": "{color.core.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.500}",
+              "alpha": 0.32,
+              "resolved": "#0058DB52"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.32,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed."
+        },
+        "toggle-thumb": {
+          "$value": "{color.base.white}"
+        },
+        "toggle-thumb-disabled": {
+          "$value": "{color.base.white}"
         },
         "loading-bubble-ai": {
           "$value": "{color.ai.400}"

@@ -267,6 +267,75 @@
       "padding-block": {
         "$value": "{space.inset.sm}"
       }
+    },
+    "selection-control": {
+      "$type": "dimension",
+      "slot-size": {
+        "$value": "{size.400}"
+      },
+      "gap": {
+        "$value": "{space.inline.sm}"
+      },
+      "halo-size": {
+        "$value": "{size.500}"
+      },
+      "focus-ring-width": {
+        "$value": "{border-width.thick}"
+      },
+      "focus-ring-offset": {
+        "$value": "1px"
+      }
+    },
+    "checkbox": {
+      "$type": "dimension",
+      "box-size": {
+        "$value": "{size.300}"
+      },
+      "border-width": {
+        "$value": "{border-width.standard}"
+      },
+      "corner-radius": {
+        "$value": "{corner-radius.100}"
+      },
+      "icon-size": {
+        "$value": "{size.200}"
+      },
+      "halo-corner-radius": {
+        "$value": "{corner-radius.300}"
+      }
+    },
+    "radio": {
+      "$type": "dimension",
+      "size": {
+        "$value": "{size.300}"
+      },
+      "border-width": {
+        "$value": "{border-width.standard}"
+      },
+      "dot-size": {
+        "$value": "{size.150}"
+      }
+    },
+    "toggle": {
+      "$type": "dimension",
+      "track-width": {
+        "$value": "{size.600}"
+      },
+      "track-height": {
+        "$value": "{size.300}"
+      },
+      "thumb-size": {
+        "$value": "{size.200}"
+      },
+      "thumb-inset": {
+        "$value": "{space.0-125}"
+      },
+      "duration": {
+        "$value": "{motion.duration.moderate}"
+      },
+      "easing": {
+        "$value": "{motion.easing.standard}"
+      }
     }
   }
 }

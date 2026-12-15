@@ -1995,22 +1995,22 @@
    "layer": "component",
    "type": "color",
    "light": {
-    "ref": "{color.neutral.400}",
-    "value": "#A3A3A3"
+    "ref": "{color.neutral.500}",
+    "value": "#7C7B7C"
    },
    "dark": {
     "ref": "{color.neutral.500}",
     "value": "#7C7B7C"
    },
-   "usage": "Component token: background toggle off. Use only inside that component."
+   "usage": "Component token: background toggle off. Use only inside that component. Light uses neutral-500 (4.2:1 on white) for 3:1 non-text contrast; PJ 2026-12-11. Hover and pressed move one step darker."
   },
   {
    "var": "--component-color-background-toggle-off-hover",
    "layer": "component",
    "type": "color",
    "light": {
-    "ref": "{color.neutral.500}",
-    "value": "#7C7B7C"
+    "ref": "{color.neutral.600}",
+    "value": "#5D5D5D"
    },
    "dark": {
     "ref": "{color.neutral.400}",
@@ -2023,8 +2023,8 @@
    "layer": "component",
    "type": "color",
    "light": {
-    "ref": "{color.neutral.600}",
-    "value": "#5D5D5D"
+    "ref": "{color.neutral.700}",
+    "value": "#444444"
    },
    "dark": {
     "ref": "{color.neutral.300}",
@@ -2103,6 +2103,66 @@
     "value": "#2E2E2E"
    },
    "usage": "Component token: background control disabled. Use only inside that component."
+  },
+  {
+   "var": "--component-color-background-control-halo-selected-hover",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.core.500}",
+    "alpha": 0.12,
+    "value": "#0058DB1F"
+   },
+   "dark": {
+    "ref": "{color.core.300}",
+    "alpha": 0.16,
+    "value": "#89B9FF29"
+   },
+   "usage": "\u2192 color-core-500 at 12% (light) \u00b7 color-core-300 at 16% (dark). Component token: background control halo selected hover. Use only inside that component. Soft halo behind a selected checkbox or radio on hover. Unselected uses background.neutral.subtle-hover."
+  },
+  {
+   "var": "--component-color-background-control-halo-selected-pressed",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.core.500}",
+    "alpha": 0.32,
+    "value": "#0058DB52"
+   },
+   "dark": {
+    "ref": "{color.core.300}",
+    "alpha": 0.32,
+    "value": "#89B9FF52"
+   },
+   "usage": "\u2192 color-core-500 at 32% (light) \u00b7 color-core-300 at 32% (dark). Component token: background control halo selected pressed. Use only inside that component. Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed."
+  },
+  {
+   "var": "--component-color-background-toggle-thumb",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.base.white}",
+    "value": "#FFFFFF"
+   },
+   "dark": {
+    "ref": "{color.base.white}",
+    "value": "#FFFFFF"
+   },
+   "usage": "Component token: background toggle thumb. Use only inside that component."
+  },
+  {
+   "var": "--component-color-background-toggle-thumb-disabled",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.base.white}",
+    "value": "#FFFFFF"
+   },
+   "dark": {
+    "ref": "{color.neutral.400}",
+    "value": "#A3A3A3"
+   },
+   "usage": "Component token: background toggle thumb disabled. Use only inside that component."
   },
   {
    "var": "--component-color-background-loading-bubble-ai",
@@ -7322,6 +7382,220 @@
    },
    "dark": null,
    "usage": "Component token: textarea padding block. Use only inside that component."
+  },
+  {
+   "var": "--component-selection-control-slot-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.400}",
+    "value": "24px"
+   },
+   "dark": null,
+   "usage": "Component token: selection control slot size. Use only inside that component."
+  },
+  {
+   "var": "--component-selection-control-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inline.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: selection control gap. Use only inside that component."
+  },
+  {
+   "var": "--component-selection-control-halo-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.500}",
+    "value": "28px"
+   },
+   "dark": null,
+   "usage": "Component token: selection control halo size. Use only inside that component."
+  },
+  {
+   "var": "--component-selection-control-focus-ring-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{border-width.thick}",
+    "value": "2px"
+   },
+   "dark": null,
+   "usage": "Component token: selection control focus ring width. Use only inside that component."
+  },
+  {
+   "var": "--component-selection-control-focus-ring-offset",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "1px"
+   },
+   "dark": null,
+   "usage": "Component token: selection control focus ring offset. Use only inside that component."
+  },
+  {
+   "var": "--component-checkbox-box-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.300}",
+    "value": "20px"
+   },
+   "dark": null,
+   "usage": "Component token: checkbox box size. Use only inside that component."
+  },
+  {
+   "var": "--component-checkbox-border-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{border-width.standard}",
+    "value": "1px"
+   },
+   "dark": null,
+   "usage": "Component token: checkbox border width. Use only inside that component."
+  },
+  {
+   "var": "--component-checkbox-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.100}",
+    "value": "2px"
+   },
+   "dark": null,
+   "usage": "Component token: checkbox corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-checkbox-icon-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.200}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: checkbox icon size. Use only inside that component."
+  },
+  {
+   "var": "--component-checkbox-halo-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.300}",
+    "value": "6px"
+   },
+   "dark": null,
+   "usage": "Component token: checkbox halo corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-radio-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.300}",
+    "value": "20px"
+   },
+   "dark": null,
+   "usage": "Component token: radio size. Use only inside that component."
+  },
+  {
+   "var": "--component-radio-border-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{border-width.standard}",
+    "value": "1px"
+   },
+   "dark": null,
+   "usage": "Component token: radio border width. Use only inside that component."
+  },
+  {
+   "var": "--component-radio-dot-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.150}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: radio dot size. Use only inside that component."
+  },
+  {
+   "var": "--component-toggle-track-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.600}",
+    "value": "36px"
+   },
+   "dark": null,
+   "usage": "Component token: toggle track width. Use only inside that component."
+  },
+  {
+   "var": "--component-toggle-track-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.300}",
+    "value": "20px"
+   },
+   "dark": null,
+   "usage": "Component token: toggle track height. Use only inside that component."
+  },
+  {
+   "var": "--component-toggle-thumb-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.200}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: toggle thumb size. Use only inside that component."
+  },
+  {
+   "var": "--component-toggle-thumb-inset",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-125}",
+    "value": "2px"
+   },
+   "dark": null,
+   "usage": "Component token: toggle thumb inset. Use only inside that component."
+  },
+  {
+   "var": "--component-toggle-duration",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{motion.duration.moderate}",
+    "value": "200ms"
+   },
+   "dark": null,
+   "usage": "Component token: toggle duration. Use only inside that component."
+  },
+  {
+   "var": "--component-toggle-easing",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{motion.easing.standard}",
+    "value": [
+     0.2,
+     0,
+     0,
+     1
+    ]
+   },
+   "dark": null,
+   "usage": "Component token: toggle easing. Use only inside that component."
   },
   {
    "var": "--text-style-label-lg-font",

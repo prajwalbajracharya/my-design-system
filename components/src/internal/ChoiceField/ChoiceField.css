@@ -1,0 +1,36 @@
+/* ChoiceField (internal layout for Checkbox, Radio, Toggle). Tokens only.
+   Label 14px Regular (label-md-regular, text-default), secondary text 12px (text-sm, text-subtle), 8px gap to the
+   control. The first text line is centred on the control. Disabled dims label and secondary text to color-text-disabled (PJ 2026-12-11). */
+
+.ds-choice {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--component-selection-control-gap);
+  max-width: 100%;
+  color: var(--color-text-default);
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--color-background-transparent);
+}
+.ds-choice--disabled { cursor: default; }
+.ds-choice--disabled .ds-choice__label,
+.ds-choice--disabled .ds-choice__description { color: var(--color-text-disabled); }
+
+.ds-choice__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* centre the first line (line-height lead-02 = 18px) on the control */
+  padding-block-start: max(0px, calc((var(--ds-choice-control-size) - var(--line-height-lead-02)) / 2));
+}
+.ds-choice__label {
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  color: var(--color-text-default);
+  overflow-wrap: anywhere;
+}
+.ds-choice__description {
+  font: var(--text-style-text-sm-font);
+  letter-spacing: var(--text-style-text-sm-letter-spacing);
+  color: var(--color-text-subtle);
+  overflow-wrap: anywhere;
+}

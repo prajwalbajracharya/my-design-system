@@ -1,0 +1,51 @@
+/* Shared by the internal base parts CheckboxBox, RadioDot and ToggleSwitch.
+   A base part is a root <span class="ds-sc ..."> holding a real, invisible native <input> (for semantics, keyboard
+   and forms) plus the drawn control. State is read from the input with :has(), never from React state, so
+   uncontrolled use works too.
+
+   State conditions used by every base part (same specificity, so order decides: rest, focus, hover, pressed, disabled):
+     hover    .ds-sc:is(:hover, label:hover > *, [data-force-state='hover']):not(:has(> input:disabled))
+     pressed  .ds-sc:is(:active, label:active > *, [data-force-state='pressed']):not(:has(> input:disabled))
+     focused  .ds-sc:is(:has(> input:focus-visible), [data-force-state='focused'])
+   "label:hover > *" makes the whole label row (control + text) hover the control, as in Figma.
+   data-force-state exists only so docs and stories can show states statically. */
+
+.ds-sc {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--color-background-transparent);
+}
+.ds-sc > * { grid-area: 1 / 1; }
+
+/* The real input: invisible, covers the halo (checkbox, radio) or the track (toggle), receives clicks and focus. */
+.ds-sc__input {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  width: var(--ds-sc-hit-size, 100%);
+  height: var(--ds-sc-hit-size, 100%);
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+.ds-sc__input:dir(rtl) { translate: 50% -50%; }
+
+.ds-sc:has(> .ds-sc__input:disabled) { cursor: default; }
+
+/* Soft halo behind checkbox and radio on hover / pressed. Colour comes from --_halo set by each part. */
+.ds-sc--halo::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: var(--component-selection-control-halo-size);
+  height: var(--component-selection-control-halo-size);
+  border-radius: var(--_halo-radius, var(--corner-radius-rounded));
+  background: var(--_halo, var(--color-background-transparent));
+  pointer-events: none;
+}

@@ -177,14 +177,18 @@ skeleton-base             neutral.200 | neutral.800
 skeleton-highlight        neutral.100 | neutral.700
 tag-hover                 neutral.50 | neutral-tint.800
 tag-pressed               neutral.100 | neutral-tint.700
-toggle-off                neutral.400 | neutral.500
-toggle-off-hover          neutral.500 | neutral.400
-toggle-off-pressed        neutral.600 | neutral.300
+toggle-off                neutral.500
+toggle-off-hover          neutral.600 | neutral.400
+toggle-off-pressed        neutral.700 | neutral.300
 control-selected          core.500
 control-selected-hover    core.600
 control-selected-pressed  core.700
 control-selected-disabled mix(core.500,0.3)
 control-disabled          neutral.300 | neutral.800
+control-halo-selected-hover   mix(core.500,0.12) | mix(core.300,0.16)
+control-halo-selected-pressed mix(core.500,0.32) | mix(core.300,0.32)
+toggle-thumb              base/white
+toggle-thumb-disabled     base/white | neutral.400
 loading-bubble-ai         ai.400
 loading-bubble-neutral    neutral-tint.500 | neutral-tint.300
 loading-bubble-core       core.500 | core.300
@@ -221,6 +225,9 @@ DESC = {
  "color.chart.categorical-4": "Orange.", "color.chart.categorical-5": "Purple.", "color.chart.categorical-6": "Sky blue.",
  "component.color.border.field-focus-halo": "4px halo outside a focused Text Input, Textarea or Search (core-500 12%, measured).",
  "component.color.border.field-error-halo": "Focus halo of a field in error. Guess: danger at the same strength as the focus halo.",
+ "component.color.background.control-halo-selected-hover": "Soft halo behind a selected checkbox or radio on hover. Unselected uses background.neutral.subtle-hover.",
+ "component.color.background.control-halo-selected-pressed": "Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed.",
+ "component.color.background.toggle-off": "Light uses neutral-500 (4.2:1 on white) for 3:1 non-text contrast; PJ 2026-12-11. Hover and pressed move one step darker.",
  "component.color.background.toast-stack-overlay": "Surface at 50%. Dark mode follows surface, as in the original.",
 }
 
