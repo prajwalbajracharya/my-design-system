@@ -119,6 +119,8 @@
   "color.chart.categorical-4": "#C15500",
   "color.chart.categorical-5": "#9331DD",
   "color.chart.categorical-6": "#0057AC",
+  "color.shadow.floating": "#00000029",
+  "color.shadow.scroll": "#0000001F",
   "component.color.border.control": "#7C7B7C",
   "component.color.border.control-disabled": "#CFCFCF",
   "component.color.border.control-selected": "#0058DB",
@@ -131,6 +133,7 @@
   "component.color.border.stepper-segment-current": "#C7DDFC",
   "component.color.border.field-focus-halo": "#0058DB1F",
   "component.color.border.field-error-halo": "#DF382E1F",
+  "component.color.border.dropdown": "#CFCFCF",
   "component.color.background.avatar-group-overflow": "#E5EFFF",
   "component.color.background.separator-dot": "#5D5D5D",
   "component.color.background.navlink-active-on-light": "#E6F5FF",
@@ -167,7 +170,8 @@
   "component.color.background.toast-stack-overlay": "#FFFFFF80",
   "component.color.text.navlink-inactive": "#E6E6E6",
   "component.color.text.navlink-active": "#1A2D36",
-  "component.color.text.navlink-header": "#BBE0FF"
+  "component.color.text.navlink-header": "#BBE0FF",
+  "component.color.text.dropdown-item-selected": "#0058DB"
  },
  "dark": {
   "color.background.page": "#162830",
@@ -211,8 +215,8 @@
   "color.background.pending.default": "#E17017",
   "color.background.pending.strong": "#B04D00",
   "color.background.selected.default": "#324D5A",
-  "color.background.selected.hover": "#233A45",
-  "color.background.selected.pressed": "#1A2D36",
+  "color.background.selected.hover": "#456372",
+  "color.background.selected.pressed": "#5B7A89",
   "color.background.accent.1": "#1B0DA1",
   "color.background.accent.2": "#782A25",
   "color.background.accent.3": "#003B3B",
@@ -289,6 +293,8 @@
   "color.chart.categorical-4": "#FA8E39",
   "color.chart.categorical-5": "#D194FF",
   "color.chart.categorical-6": "#58B1F9",
+  "color.shadow.floating": "#00000080",
+  "color.shadow.scroll": "#00000066",
   "component.color.border.control": "#A3A3A3",
   "component.color.border.control-disabled": "#444444",
   "component.color.border.control-selected": "#0058DB",
@@ -301,6 +307,7 @@
   "component.color.border.stepper-segment-current": "#002E73",
   "component.color.border.field-focus-halo": "#89B9FF3D",
   "component.color.border.field-error-halo": "#FA898B3D",
+  "component.color.border.dropdown": "#444444",
   "component.color.background.avatar-group-overflow": "#00265F",
   "component.color.background.separator-dot": "#A3A3A3",
   "component.color.background.navlink-active-on-light": "#193E60",
@@ -337,6 +344,7 @@
   "component.color.background.toast-stack-overlay": "#1A2D3680",
   "component.color.text.navlink-inactive": "#E6E6E6",
   "component.color.text.navlink-active": "#1A2D36",
-  "component.color.text.navlink-header": "#BBE0FF"
+  "component.color.text.navlink-header": "#BBE0FF",
+  "component.color.text.dropdown-item-selected": "#C7DDFC"
  }
 }

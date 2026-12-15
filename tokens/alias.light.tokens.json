@@ -264,10 +264,12 @@
           "$value": "{color.core.50}"
         },
         "hover": {
-          "$value": "{color.core.100}"
+          "$value": "{color.core.100}",
+          "$description": "Dark steps lighter than selected.default (was darker; pressed matched the surface). PJ 2026-12-15."
         },
         "pressed": {
-          "$value": "{color.core.200}"
+          "$value": "{color.core.200}",
+          "$description": "Dark steps lighter than selected.hover. PJ 2026-12-15."
         }
       },
       "accent": {
@@ -547,6 +549,45 @@
         "$value": "{color.skyblue.800}",
         "$description": "Sky blue."
       }
+    },
+    "shadow": {
+      "$type": "color",
+      "floating": {
+        "$value": "{color.base.black}",
+        "$extensions": {
+          "mix": {
+            "color": "{color.base.black}",
+            "alpha": 0.16,
+            "resolved": "#00000029"
+          },
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": 0.16,
+              "space": "srgb"
+            }
+          }
+        },
+        "$description": "Shadow colour for floating surfaces (dropdowns, menus, popovers). Geometry: component.elevation.floating-*. Guess [needs input]."
+      },
+      "scroll": {
+        "$value": "{color.base.black}",
+        "$extensions": {
+          "mix": {
+            "color": "{color.base.black}",
+            "alpha": 0.12,
+            "resolved": "#0000001F"
+          },
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": 0.12,
+              "space": "srgb"
+            }
+          }
+        },
+        "$description": "Edge shadow on a pinned region when content scrolls under it (dropdown footer Overflow=Yes). Geometry: component.elevation.scroll-*."
+      }
     }
   },
   "component": {
@@ -632,6 +673,10 @@
             }
           },
           "$description": "Focus halo of a field in error. Guess: danger at the same strength as the focus halo."
+        },
+        "dropdown": {
+          "$value": "{color.neutral.300}",
+          "$description": "1px inside border of the dropdown panel. Same step as border.neutral.subtle [needs input: exact Figma value]."
         }
       },
       "background": {
@@ -809,6 +854,10 @@
         },
         "navlink-header": {
           "$value": "{color.info.200}"
+        },
+        "dropdown-item-selected": {
+          "$value": "{color.core.500}",
+          "$description": "Selected row text. Light = text.core. Dark uses core-200 so it keeps 4.5:1 on the lighter dark selected hover (core-300 would drop to 3.2:1)."
         }
       }
     }

@@ -1,6 +1,6 @@
 import json, os, re
 
-OUT = "/mnt/project-files/tokens/"
+OUT = os.environ.get("TOKENS_OUT", "/mnt/project-files/tokens/")
 os.makedirs(OUT, exist_ok=True)
 
 # ---- Source data, transcribed from Figma screenshots ----
@@ -108,6 +108,24 @@ component = {
   "toggle": [
     ("track-width","{size.600}"),("track-height","{size.300}"),("thumb-size","{size.200}"),("thumb-inset","{space.0-125}"),
     ("duration","{motion.duration.moderate}"),("easing","{motion.easing.standard}"),
+  ],
+  # Elevation geometry (2026-12-11, Dropdown). Figma effect styles Shadow/Floating and Shadow/Scroll/Bottom.
+  # Colours live in alias color.shadow.*. Values are guesses from the screenshot [needs input].
+  "elevation": [
+    ("floating-offset-y","{space.0-25}"),("floating-blur","{space.1-5}"),
+    ("scroll-offset-y","{space.0-125}"),("scroll-blur","{space.0-5}"),
+  ],
+  # Dropdown panel (2026-12-11). From PJ's spec sheet (anatomy + redlines); refs follow the spec's own token names.
+  "dropdown": [
+    ("min-width",160),("max-width",320),("max-height",400),
+    ("corner-radius","{corner-radius.400}"),("border-width","{border-width.standard}"),
+    ("search-padding-block","{space.0-75}"),("search-padding-inline","{space.1}"),
+    ("list-padding-block","{space.0-5}"),
+    ("item-height","{size.700}"),("item-height-standard","{size.800}"),
+    ("item-padding-block","{space.0-5}"),("item-padding-inline","{space.1}"),
+    ("item-gap","{space.1}"),("item-control-gap","{space.inline.sm}"),
+    ("empty-padding-block","{space.1-5}"),
+    ("footer-min-width",284),("footer-padding-block","{space.0-75}"),("footer-padding-inline","{space.1}"),("footer-gap","{space.0-5}"),
   ],
 }
 

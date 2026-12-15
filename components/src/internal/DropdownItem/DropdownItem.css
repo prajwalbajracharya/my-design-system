@@ -1,0 +1,94 @@
+/* DropdownItem (internal list row). Tokens only.
+   From the spec: 40px rows at density -2 ("compact"), padding 8 / 16, Label/MD, one line, truncates with an ellipsis.
+   Selected rows: tinted background + core text. Control slot 24px, 8px to the label (measured from the spec sheet);
+   16px between the text block and the right-aligned meta ("content gap 16"). Density 0 ("standard") rows are at
+   least 48px and may show a second line of secondary text [needs input: exact density 0 height]. */
+
+.ds-dd-item {
+  --_bg: var(--color-background-transparent);
+  --_text: var(--color-text-default);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--component-dropdown-item-control-gap);
+  width: 100%;
+  min-height: var(--component-dropdown-item-height);
+  padding: var(--component-dropdown-item-padding-block) var(--component-dropdown-item-padding-inline);
+  background: var(--_bg);
+  color: var(--_text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: var(--color-background-transparent);
+}
+.ds-dd-item--standard { min-height: var(--component-dropdown-item-height-standard); }
+
+.ds-dd-item__control { display: inline-flex; flex: none; pointer-events: none; }
+.ds-dd-item__icon { display: inline-grid; flex: none; color: var(--color-icon-default); }
+.ds-dd-item__icon svg { width: var(--icon-size-200); height: var(--icon-size-200); }
+
+.ds-dd-item__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ds-dd-item__label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+}
+.ds-dd-item__description {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--text-style-text-sm-font);
+  letter-spacing: var(--text-style-text-sm-letter-spacing);
+  color: var(--color-text-subtle);
+}
+.ds-dd-item__meta {
+  flex: none;
+  margin-inline-start: calc(var(--component-dropdown-item-gap) - var(--component-dropdown-item-control-gap));
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- States (order: rest, selected, active/hover, pressed, disabled) ---------- */
+.ds-dd-item[data-selected] {
+  --_bg: var(--color-background-selected-default);
+  --_text: var(--component-color-text-dropdown-item-selected);
+}
+.ds-dd-item:is([data-active], [data-force-state='hover']):not([data-disabled]) {
+  --_bg: var(--color-background-neutral-transparent-hover);
+}
+.ds-dd-item[data-selected]:is([data-active], [data-force-state='hover']):not([data-disabled]) {
+  --_bg: var(--color-background-selected-hover);
+}
+.ds-dd-item:is(:active, [data-force-state='pressed']):not([data-disabled]) {
+  --_bg: var(--color-background-neutral-transparent-pressed);
+}
+.ds-dd-item[data-selected]:is(:active, [data-force-state='pressed']):not([data-disabled]) {
+  --_bg: var(--color-background-selected-pressed);
+}
+.ds-dd-item[data-disabled] {
+  --_text: var(--color-text-disabled);
+  cursor: default;
+}
+.ds-dd-item[data-disabled] .ds-dd-item__description,
+.ds-dd-item[data-disabled] .ds-dd-item__meta,
+.ds-dd-item[data-disabled] .ds-dd-item__icon { color: var(--color-text-disabled); }
+
+/* Keyboard highlight: inset focus ring on the active row (focus stays in the search field or the list). */
+:is(.ds-dropdown[data-keyboard], [data-keyboard]) .ds-dd-item[data-active],
+.ds-dd-item[data-force-state='focused'] {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-thick));
+}
+
+@media (forced-colors: active) {
+  .ds-dd-item[data-selected] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .ds-dd-item[data-active] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ds-dd-item[data-disabled] { color: GrayText; }
+}

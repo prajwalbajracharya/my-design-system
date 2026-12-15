@@ -336,6 +336,81 @@
       "easing": {
         "$value": "{motion.easing.standard}"
       }
+    },
+    "elevation": {
+      "$type": "dimension",
+      "floating-offset-y": {
+        "$value": "{space.0-25}"
+      },
+      "floating-blur": {
+        "$value": "{space.1-5}"
+      },
+      "scroll-offset-y": {
+        "$value": "{space.0-125}"
+      },
+      "scroll-blur": {
+        "$value": "{space.0-5}"
+      }
+    },
+    "dropdown": {
+      "$type": "dimension",
+      "min-width": {
+        "$value": "160px"
+      },
+      "max-width": {
+        "$value": "320px"
+      },
+      "max-height": {
+        "$value": "400px"
+      },
+      "corner-radius": {
+        "$value": "{corner-radius.400}"
+      },
+      "border-width": {
+        "$value": "{border-width.standard}"
+      },
+      "search-padding-block": {
+        "$value": "{space.0-75}"
+      },
+      "search-padding-inline": {
+        "$value": "{space.1}"
+      },
+      "list-padding-block": {
+        "$value": "{space.0-5}"
+      },
+      "item-height": {
+        "$value": "{size.700}"
+      },
+      "item-height-standard": {
+        "$value": "{size.800}"
+      },
+      "item-padding-block": {
+        "$value": "{space.0-5}"
+      },
+      "item-padding-inline": {
+        "$value": "{space.1}"
+      },
+      "item-gap": {
+        "$value": "{space.1}"
+      },
+      "item-control-gap": {
+        "$value": "{space.inline.sm}"
+      },
+      "empty-padding-block": {
+        "$value": "{space.1-5}"
+      },
+      "footer-min-width": {
+        "$value": "284px"
+      },
+      "footer-padding-block": {
+        "$value": "{space.0-75}"
+      },
+      "footer-padding-inline": {
+        "$value": "{space.1}"
+      },
+      "footer-gap": {
+        "$value": "{space.0-5}"
+      }
     }
   }
 }

@@ -135,6 +135,10 @@
   --color-chart-categorical-5: var(--color-purple-600);
   --color-chart-categorical-6: var(--color-skyblue-800);
 
+  /* color.shadow */
+  --color-shadow-floating: color-mix(in srgb, var(--color-base-black) 16%, transparent);
+  --color-shadow-scroll: color-mix(in srgb, var(--color-base-black) 12%, transparent);
+
   /* component.color.border */
   --component-color-border-control: var(--color-neutral-500);
   --component-color-border-control-disabled: var(--color-neutral-300);
@@ -148,6 +152,7 @@
   --component-color-border-stepper-segment-current: var(--color-core-200);
   --component-color-border-field-focus-halo: color-mix(in srgb, var(--color-core-500) 12%, transparent);
   --component-color-border-field-error-halo: color-mix(in srgb, var(--color-danger-500) 12%, transparent);
+  --component-color-border-dropdown: var(--color-neutral-300);
 
   /* component.color.background */
   --component-color-background-avatar-group-overflow: var(--color-core-100);
@@ -189,6 +194,7 @@
   --component-color-text-navlink-inactive: var(--color-neutral-200);
   --component-color-text-navlink-active: var(--color-neutral-tint-900);
   --component-color-text-navlink-header: var(--color-info-200);
+  --component-color-text-dropdown-item-selected: var(--color-core-500);
 }
 
 :root[data-theme="dark"], [data-theme="dark"] {
@@ -234,8 +240,8 @@
   --color-background-pending-default: var(--color-pending-400);
   --color-background-pending-strong: var(--color-pending-600);
   --color-background-selected-default: var(--color-neutral-tint-700);
-  --color-background-selected-hover: var(--color-neutral-tint-800);
-  --color-background-selected-pressed: var(--color-neutral-tint-900);
+  --color-background-selected-hover: var(--color-neutral-tint-600);
+  --color-background-selected-pressed: var(--color-neutral-tint-500);
   --color-background-accent-1: var(--color-lavender-900);
   --color-background-accent-2: var(--color-blush-900);
   --color-background-accent-3: var(--color-teal-900);
@@ -323,6 +329,10 @@
   --color-chart-categorical-5: var(--color-purple-300);
   --color-chart-categorical-6: var(--color-skyblue-400);
 
+  /* color.shadow */
+  --color-shadow-floating: color-mix(in srgb, var(--color-base-black) 50%, transparent);
+  --color-shadow-scroll: color-mix(in srgb, var(--color-base-black) 40%, transparent);
+
   /* component.color.border */
   --component-color-border-control: var(--color-neutral-400);
   --component-color-border-control-disabled: var(--color-neutral-700);
@@ -336,6 +346,7 @@
   --component-color-border-stepper-segment-current: var(--color-core-800);
   --component-color-border-field-focus-halo: color-mix(in srgb, var(--color-core-300) 24%, transparent);
   --component-color-border-field-error-halo: color-mix(in srgb, var(--color-danger-300) 24%, transparent);
+  --component-color-border-dropdown: var(--color-neutral-700);
 
   /* component.color.background */
   --component-color-background-avatar-group-overflow: var(--color-core-900);
@@ -377,6 +388,7 @@
   --component-color-text-navlink-inactive: var(--color-neutral-200);
   --component-color-text-navlink-active: var(--color-neutral-tint-900);
   --component-color-text-navlink-header: var(--color-info-200);
+  --component-color-text-dropdown-item-selected: var(--color-core-200);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -423,8 +435,8 @@
     --color-background-pending-default: var(--color-pending-400);
     --color-background-pending-strong: var(--color-pending-600);
     --color-background-selected-default: var(--color-neutral-tint-700);
-    --color-background-selected-hover: var(--color-neutral-tint-800);
-    --color-background-selected-pressed: var(--color-neutral-tint-900);
+    --color-background-selected-hover: var(--color-neutral-tint-600);
+    --color-background-selected-pressed: var(--color-neutral-tint-500);
     --color-background-accent-1: var(--color-lavender-900);
     --color-background-accent-2: var(--color-blush-900);
     --color-background-accent-3: var(--color-teal-900);
@@ -512,6 +524,10 @@
     --color-chart-categorical-5: var(--color-purple-300);
     --color-chart-categorical-6: var(--color-skyblue-400);
 
+    /* color.shadow */
+    --color-shadow-floating: color-mix(in srgb, var(--color-base-black) 50%, transparent);
+    --color-shadow-scroll: color-mix(in srgb, var(--color-base-black) 40%, transparent);
+
     /* component.color.border */
     --component-color-border-control: var(--color-neutral-400);
     --component-color-border-control-disabled: var(--color-neutral-700);
@@ -525,6 +541,7 @@
     --component-color-border-stepper-segment-current: var(--color-core-800);
     --component-color-border-field-focus-halo: color-mix(in srgb, var(--color-core-300) 24%, transparent);
     --component-color-border-field-error-halo: color-mix(in srgb, var(--color-danger-300) 24%, transparent);
+    --component-color-border-dropdown: var(--color-neutral-700);
 
     /* component.color.background */
     --component-color-background-avatar-group-overflow: var(--color-core-900);
@@ -566,5 +583,6 @@
     --component-color-text-navlink-inactive: var(--color-neutral-200);
     --component-color-text-navlink-active: var(--color-neutral-tint-900);
     --component-color-text-navlink-header: var(--color-info-200);
+    --component-color-text-dropdown-item-selected: var(--color-core-200);
   }
 }

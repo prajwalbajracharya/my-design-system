@@ -3,8 +3,8 @@ Value syntax in SPEC:  grey/500 = global palette   core.500 = theme role ramp
   @background.surface.default = another alias       (no raw colours: every value references a token)
   mix(<ref>,0.08) = <ref> at 8% opacity            L|D = light|dark (one value = both modes)
 """
-import json, re
-T = "/mnt/project-files/tokens/"
+import json, os, re
+T = os.environ.get("TOKENS_OUT", "/mnt/project-files/tokens/")
 G = json.load(open(T + "global.tokens.json"))
 STEPS = ["50","100","200","300","400","500","600","700","800","900","1000"]
 
@@ -64,8 +64,8 @@ pending.subtle            pending.50 | pending.1000
 pending.default           pending.400
 pending.strong            pending.600
 selected.default          core.50 | neutral-tint.700
-selected.hover            core.100 | neutral-tint.800
-selected.pressed          core.200 | neutral-tint.900
+selected.hover            core.100 | neutral-tint.600
+selected.pressed          core.200 | neutral-tint.500
 accent.1                  lavender/200 | lavender/900
 accent.2                  blush/200 | blush/900
 accent.3                  teal/200 | teal/900
@@ -153,6 +153,10 @@ categorical-4             orange/500 | orange/300
 categorical-5             purple/600 | purple/300
 categorical-6             skyblue/800 | skyblue/400
 """,
+"color.shadow": """
+floating                  mix(base/black,0.16) | mix(base/black,0.5)
+scroll                    mix(base/black,0.12) | mix(base/black,0.4)
+""",
 "component.color.border": """
 control                   neutral.500 | neutral.400
 control-disabled          neutral.300 | neutral.700
@@ -166,6 +170,7 @@ divider-ai                ai.100 | ai.600
 stepper-segment-current   core.200 | core.800
 field-focus-halo          mix(core.500,0.12) | mix(core.300,0.24)
 field-error-halo          mix(danger.500,0.12) | mix(danger.300,0.24)
+dropdown                  neutral.300 | neutral.700
 """,
 "component.color.background": """
 avatar-group-overflow     core.100 | core.900
@@ -207,6 +212,7 @@ toast-stack-overlay       mix(@background.surface.default,0.5)
 navlink-inactive          neutral.200
 navlink-active            neutral-tint.900
 navlink-header            info.200
+dropdown-item-selected    core.500 | core.200
 """,
 }
 DESC = {
@@ -228,6 +234,12 @@ DESC = {
  "component.color.background.control-halo-selected-hover": "Soft halo behind a selected checkbox or radio on hover. Unselected uses background.neutral.subtle-hover.",
  "component.color.background.control-halo-selected-pressed": "Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed.",
  "component.color.background.toggle-off": "Light uses neutral-500 (4.2:1 on white) for 3:1 non-text contrast; PJ 2026-12-11. Hover and pressed move one step darker.",
+ "color.shadow.floating": "Shadow colour for floating surfaces (dropdowns, menus, popovers). Geometry: component.elevation.floating-*. Guess [needs input].",
+ "color.shadow.scroll": "Edge shadow on a pinned region when content scrolls under it (dropdown footer Overflow=Yes). Geometry: component.elevation.scroll-*.",
+ "color.background.selected.hover": "Dark steps lighter than selected.default (was darker; pressed matched the surface). PJ 2026-12-15.",
+ "color.background.selected.pressed": "Dark steps lighter than selected.hover. PJ 2026-12-15.",
+ "component.color.text.dropdown-item-selected": "Selected row text. Light = text.core. Dark uses core-200 so it keeps 4.5:1 on the lighter dark selected hover (core-300 would drop to 3.2:1).",
+ "component.color.border.dropdown": "1px inside border of the dropdown panel. Same step as border.neutral.subtle [needs input: exact Figma value].",
  "component.color.background.toast-stack-overlay": "Surface at 50%. Dark mode follows surface, as in the original.",
 }
 

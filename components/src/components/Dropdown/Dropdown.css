@@ -1,0 +1,94 @@
+/* Dropdown panel + footer. Tokens only. From PJ's spec sheet (anatomy, redlines, width/height, footer).
+   Container: surface fill, 1px inside border (component-color-border-dropdown), 8px corners, Shadow/Floating, clips,
+   max 400 high. Width hugs content: min 160 (286 with a footer), max max(320, trigger width), at least the trigger width.
+   Search wrapper 12/16 padding + 1px divider (57). List: only scrolling part, 8px vertical padding.
+   Footer: 57 high, 12/16 padding, gap 8, min 284, 1px top border (component-color-border-divider). */
+
+.ds-dropdown {
+  --ds-dropdown-trigger-width: 0px;
+  --_min: var(--component-dropdown-min-width);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: max(var(--_min), var(--ds-dropdown-trigger-width));
+  max-width: max(var(--component-dropdown-max-width), var(--ds-dropdown-trigger-width));
+  max-height: var(--component-dropdown-max-height);
+  overflow: hidden;
+  border: var(--component-dropdown-border-width) solid var(--component-color-border-dropdown);
+  border-radius: var(--component-dropdown-corner-radius);
+  background: var(--color-background-surface-default);
+  color: var(--color-text-default);
+  box-shadow: 0 var(--component-elevation-floating-offset-y) var(--component-elevation-floating-blur) var(--color-shadow-floating);
+}
+.ds-dropdown[data-has-footer] {
+  --_min: calc(var(--component-dropdown-footer-min-width) + 2 * var(--component-dropdown-border-width));
+}
+
+.ds-dropdown__search {
+  flex: none;
+  padding: var(--component-dropdown-search-padding-block) var(--component-dropdown-search-padding-inline);
+  border-block-end: var(--border-width-standard) solid var(--component-color-border-divider);
+}
+
+.ds-dropdown__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--component-dropdown-list-padding-block);
+}
+.ds-dropdown__body:focus-visible { outline: none; }
+
+/* Empty state ("No results"). 24px above and below one line of text. */
+.ds-dropdown__empty {
+  margin: 0;
+  padding: var(--component-dropdown-empty-padding-block) var(--component-dropdown-item-padding-inline);
+  text-align: center;
+  font: var(--text-style-text-md-font);
+  letter-spacing: var(--text-style-text-md-letter-spacing);
+  color: var(--color-text-subtle);
+}
+.ds-dropdown__body:has(> .ds-dropdown__empty) { padding-block: 0; }
+
+/* Optional row dividers (off by default). */
+.ds-dropdown__list[data-dividers] > .ds-dd-item + .ds-dd-item {
+  border-block-start: var(--border-width-standard) solid var(--component-color-border-divider);
+}
+.ds-dropdown__list:focus { outline: none; }
+
+/* ---------- Footer ---------- */
+.ds-dropdown-footer {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--component-dropdown-footer-gap);
+  width: 100%;
+  min-width: var(--component-dropdown-footer-min-width);
+  padding: var(--component-dropdown-footer-padding-block) var(--component-dropdown-footer-padding-inline);
+  border-block-start: var(--border-width-standard) solid var(--component-color-border-divider);
+  background: var(--color-background-surface-default);
+}
+.ds-dropdown-footer__leading { display: flex; flex: 1 1 auto; min-width: 0; }
+.ds-dropdown-footer__actions { display: flex; flex: none; gap: var(--component-dropdown-footer-gap); margin-inline-start: auto; }
+.ds-dropdown-footer__leading:empty { display: none; }
+
+/* Stacked: Save as default above, Clear + Apply right-aligned below. Fixed 284 wide, 97 high. */
+.ds-dropdown-footer--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  width: var(--component-dropdown-footer-min-width);
+}
+
+/* Overflow = Yes: a shadow above the footer while more list content is below. */
+.ds-dropdown[data-more-below] > .ds-dropdown-footer,
+.ds-dropdown-footer[data-overflow] {
+  box-shadow: 0 calc(-1 * var(--component-elevation-scroll-offset-y)) var(--component-elevation-scroll-blur) var(--color-shadow-scroll);
+}
+
+@media (forced-colors: active) {
+  .ds-dropdown { border-color: CanvasText; }
+}

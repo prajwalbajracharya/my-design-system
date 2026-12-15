@@ -607,8 +607,8 @@
     "value": "#E5EFFF"
    },
    "dark": {
-    "ref": "{color.neutral-tint.800}",
-    "value": "#233A45"
+    "ref": "{color.neutral-tint.600}",
+    "value": "#456372"
    },
    "usage": "Hover on a selected item."
   },
@@ -621,8 +621,8 @@
     "value": "#C7DDFC"
    },
    "dark": {
-    "ref": "{color.neutral-tint.900}",
-    "value": "#1A2D36"
+    "ref": "{color.neutral-tint.500}",
+    "value": "#5B7A89"
    },
    "usage": "Pressed on a selected item."
   },
@@ -1691,6 +1691,38 @@
    "usage": "Data series 6 in charts, in this order. Never for UI or status. Sky blue."
   },
   {
+   "var": "--color-shadow-floating",
+   "layer": "alias",
+   "type": "color",
+   "light": {
+    "ref": "{color.base.black}",
+    "alpha": 0.16,
+    "value": "#00000029"
+   },
+   "dark": {
+    "ref": "{color.base.black}",
+    "alpha": 0.5,
+    "value": "#00000080"
+   },
+   "usage": "\u2192 color-base-black at 16% (light) \u00b7 color-base-black at 50% (dark). Shadow colour for floating surfaces (dropdowns, menus, popovers). Geometry: component.elevation.floating-*. Guess [needs input]."
+  },
+  {
+   "var": "--color-shadow-scroll",
+   "layer": "alias",
+   "type": "color",
+   "light": {
+    "ref": "{color.base.black}",
+    "alpha": 0.12,
+    "value": "#0000001F"
+   },
+   "dark": {
+    "ref": "{color.base.black}",
+    "alpha": 0.4,
+    "value": "#00000066"
+   },
+   "usage": "\u2192 color-base-black at 12% (light) \u00b7 color-base-black at 40% (dark). Edge shadow on a pinned region when content scrolls under it (dropdown footer Overflow=Yes). Geometry: component.elevation.scroll-*."
+  },
+  {
    "var": "--component-color-border-control",
    "layer": "component",
    "type": "color",
@@ -1863,6 +1895,20 @@
     "value": "#FA898B3D"
    },
    "usage": "\u2192 color-danger-500 at 12% (light) \u00b7 color-danger-300 at 24% (dark). Component token: border field error halo. Use only inside that component. Focus halo of a field in error. Guess: danger at the same strength as the focus halo."
+  },
+  {
+   "var": "--component-color-border-dropdown",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.neutral.300}",
+    "value": "#CFCFCF"
+   },
+   "dark": {
+    "ref": "{color.neutral.700}",
+    "value": "#444444"
+   },
+   "usage": "Component token: border dropdown. Use only inside that component. 1px inside border of the dropdown panel. Same step as border.neutral.subtle [needs input: exact Figma value]."
   },
   {
    "var": "--component-color-background-avatar-group-overflow",
@@ -2389,6 +2435,20 @@
     "value": "#BBE0FF"
    },
    "usage": "Component token: text navlink header. Use only inside that component. Navlinks assume a dark sidebar (background-surface-inverse family)."
+  },
+  {
+   "var": "--component-color-text-dropdown-item-selected",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.core.500}",
+    "value": "#0058DB"
+   },
+   "dark": {
+    "ref": "{color.core.200}",
+    "value": "#C7DDFC"
+   },
+   "usage": "Component token: text dropdown item selected. Use only inside that component. Selected row text. Light = text.core. Dark uses core-200 so it keeps 4.5:1 on the lighter dark selected hover (core-300 would drop to 3.2:1)."
   },
   {
    "var": "--color-core-50",
@@ -7596,6 +7656,259 @@
    },
    "dark": null,
    "usage": "Component token: toggle easing. Use only inside that component."
+  },
+  {
+   "var": "--component-elevation-floating-offset-y",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-25}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: elevation floating offset y. Use only inside that component."
+  },
+  {
+   "var": "--component-elevation-floating-blur",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1-5}",
+    "value": "24px"
+   },
+   "dark": null,
+   "usage": "Component token: elevation floating blur. Use only inside that component."
+  },
+  {
+   "var": "--component-elevation-scroll-offset-y",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-125}",
+    "value": "2px"
+   },
+   "dark": null,
+   "usage": "Component token: elevation scroll offset y. Use only inside that component."
+  },
+  {
+   "var": "--component-elevation-scroll-blur",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: elevation scroll blur. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-min-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "160px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown min width. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-max-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "320px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown max width. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-max-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "400px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown max height. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.400}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-border-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{border-width.standard}",
+    "value": "1px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown border width. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-search-padding-block",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-75}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown search padding block. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-search-padding-inline",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown search padding inline. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-list-padding-block",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown list padding block. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-item-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.700}",
+    "value": "40px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown item height. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-item-height-standard",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.800}",
+    "value": "48px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown item height standard. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-item-padding-block",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown item padding block. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-item-padding-inline",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown item padding inline. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-item-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown item gap. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-item-control-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inline.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown item control gap. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-empty-padding-block",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1-5}",
+    "value": "24px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown empty padding block. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-footer-min-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "284px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown footer min width. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-footer-padding-block",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-75}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown footer padding block. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-footer-padding-inline",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown footer padding inline. Use only inside that component."
+  },
+  {
+   "var": "--component-dropdown-footer-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: dropdown footer gap. Use only inside that component."
   },
   {
    "var": "--text-style-label-lg-font",
