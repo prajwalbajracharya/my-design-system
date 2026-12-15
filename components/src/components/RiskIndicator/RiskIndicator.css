@@ -1,0 +1,61 @@
+/* Risk Indicator. Tokens only. Measured from one 2x screenshot (no Figma file).
+   Circle 16 / 20 / 24 / 28 / 36px (SM to 2XL, measured). Letter sizes from measured cap heights; NA is smaller (guess).
+   Ring 1px at SM/MD, 2px from LG up (measured).
+   Colours: Subtle = ring color-border-{role}-strong (matches exactly) + letter color-text-{role}, no fill.
+   Prominent = color-background-{role}-strong + text-on-strong (one step darker than the screenshot for High,
+   Moderate and Low, so white letters pass 4.5:1; same rule as Counter Prominent).
+   Candidate component tokens live here as --ds-risk-* (values accepted by PJ 2026-12-11; may move to component.tokens.json). */
+
+.ds-risk {
+  --ds-risk-size: var(--size-300);
+  --ds-risk-ring: var(--border-width-standard);
+  --ds-risk-font-size: var(--font-size-100);
+  --ds-risk-na-scale: 0.7;                       /* NA letters are ~70% of H/M/L (guess) */
+
+  --ds-risk-bg: transparent;
+  --ds-risk-border: var(--color-border-neutral-subtle);
+  --ds-risk-fg: var(--color-text-subtle);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--ds-risk-size);
+  height: var(--ds-risk-size);
+  border: var(--ds-risk-ring) solid var(--ds-risk-border);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--ds-risk-bg);
+  color: var(--ds-risk-fg);
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--ds-risk-font-size);
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+}
+.ds-risk--na .ds-risk__letter { font-size: calc(var(--ds-risk-font-size) * var(--ds-risk-na-scale)); }
+
+/* Sizes */
+.ds-risk--sm  { --ds-risk-size: var(--size-200); --ds-risk-font-size: calc(var(--font-size-100) - var(--space-0-125)); } /* 16px, 10px letter (no 10px font token) */
+.ds-risk--md  { --ds-risk-size: var(--size-300); --ds-risk-font-size: var(--font-size-100); }  /* 20px, 12px */
+.ds-risk--lg  { --ds-risk-size: var(--size-400); --ds-risk-font-size: var(--font-size-200); --ds-risk-ring: var(--border-width-thick); } /* 24px, 14px */
+.ds-risk--xl  { --ds-risk-size: var(--size-500); --ds-risk-font-size: var(--font-size-300); --ds-risk-ring: var(--border-width-thick); } /* 28px, 16px */
+.ds-risk--2xl { --ds-risk-size: var(--size-600); --ds-risk-font-size: var(--font-size-500); --ds-risk-ring: var(--border-width-thick); } /* 36px, 24px */
+
+/* Subtle: ring + coloured letter */
+.ds-risk--subtle.ds-risk--high     { --ds-risk-border: var(--color-border-critical-strong); --ds-risk-fg: var(--color-text-critical); }
+.ds-risk--subtle.ds-risk--moderate { --ds-risk-border: var(--color-border-pending-strong);  --ds-risk-fg: var(--color-text-pending); }
+.ds-risk--subtle.ds-risk--low      { --ds-risk-border: var(--color-border-success-strong);  --ds-risk-fg: var(--color-text-success); }
+/* subtle NA = the defaults above (border-neutral-subtle ring, text-subtle letters) */
+
+/* Prominent: filled circle, white letter. The ring takes the fill colour so the size stays the same. */
+.ds-risk--prominent { --ds-risk-fg: var(--color-text-on-strong); }
+.ds-risk--prominent.ds-risk--high     { --ds-risk-bg: var(--color-background-critical-strong); --ds-risk-border: var(--color-background-critical-strong); }
+.ds-risk--prominent.ds-risk--moderate { --ds-risk-bg: var(--color-background-pending-strong);  --ds-risk-border: var(--color-background-pending-strong); }
+.ds-risk--prominent.ds-risk--low      { --ds-risk-bg: var(--color-background-success-strong);  --ds-risk-border: var(--color-background-success-strong); }
+.ds-risk--prominent.ds-risk--na       { --ds-risk-bg: var(--color-background-neutral-strong);  --ds-risk-border: var(--color-background-neutral-strong); }
+
+@media (forced-colors: active) {
+  .ds-risk { border-color: CanvasText; }
+}
