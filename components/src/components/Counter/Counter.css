@@ -1,0 +1,58 @@
+/* Counter. Tokens only. Measured from one 2x screenshot (no Figma file): 20px tall pill, 33px wide with one digit.
+   Candidate component tokens live here as --ds-counter-* (values accepted by PJ 2026-12-11; may move to component.tokens.json).
+   Colours: Prominent = color-background-{role}-strong + text/icon-on-strong (same fill in light and dark).
+   Subtle = color-background-{role}-subtle + color-text-{role} / color-icon-{role}. Warning = pending role. */
+
+.ds-counter {
+  --ds-counter-height: var(--size-300);                                       /* 20px (measured) */
+  --ds-counter-padding-inline: calc(var(--space-0-25) + var(--space-0-125));  /* 6px (measured ~6; no 6px space token) */
+  --ds-counter-gap: var(--space-0-125);                                       /* 2px (guess, glyph-to-digit measured ~4.5) */
+  --ds-counter-icon-size: var(--icon-size-100);                               /* 12px (guess, glyph measured ~8px) */
+
+  --ds-counter-bg: var(--color-background-neutral-subtle);
+  --ds-counter-fg: var(--color-text-default);
+  --ds-counter-icon: var(--color-icon-default);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-counter-gap);
+  box-sizing: border-box;
+  height: var(--ds-counter-height);
+  min-width: var(--ds-counter-height);
+  padding-inline: var(--ds-counter-padding-inline);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--ds-counter-bg);
+  color: var(--ds-counter-fg);
+  font: var(--text-style-label-md-regular-font);                              /* 14px (guess, digit cap measured ~9.5px) */
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ds-counter--subtle.ds-counter--success  { --ds-counter-bg: var(--color-background-success-subtle);  --ds-counter-fg: var(--color-text-success);  --ds-counter-icon: var(--color-icon-success); }
+.ds-counter--subtle.ds-counter--warning  { --ds-counter-bg: var(--color-background-pending-subtle);  --ds-counter-fg: var(--color-text-pending);  --ds-counter-icon: var(--color-icon-pending); }
+.ds-counter--subtle.ds-counter--critical { --ds-counter-bg: var(--color-background-critical-subtle); --ds-counter-fg: var(--color-text-critical); --ds-counter-icon: var(--color-icon-critical); }
+.ds-counter--subtle.ds-counter--core     { --ds-counter-bg: var(--color-background-core-subtle);     --ds-counter-fg: var(--color-text-core);     --ds-counter-icon: var(--color-icon-core); }
+/* subtle neutral = the defaults above */
+
+.ds-counter--prominent { --ds-counter-fg: var(--color-text-on-strong); --ds-counter-icon: var(--color-icon-on-strong); }
+.ds-counter--prominent.ds-counter--success  { --ds-counter-bg: var(--color-background-success-strong); }
+.ds-counter--prominent.ds-counter--warning  { --ds-counter-bg: var(--color-background-pending-strong); }
+.ds-counter--prominent.ds-counter--critical { --ds-counter-bg: var(--color-background-critical-strong); }
+.ds-counter--prominent.ds-counter--core     { --ds-counter-bg: var(--color-background-core-strong); }
+.ds-counter--prominent.ds-counter--neutral  { --ds-counter-bg: var(--color-background-neutral-strong); }
+
+.ds-counter__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--ds-counter-icon-size);
+  height: var(--ds-counter-icon-size);
+  color: var(--ds-counter-icon);
+}
+.ds-counter__icon > svg { width: 100%; height: 100%; }
+
+@media (forced-colors: active) {
+  .ds-counter { border: var(--border-width-standard) solid CanvasText; }
+}

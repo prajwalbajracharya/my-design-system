@@ -359,6 +359,28 @@
   --component-skeleton-duration: var(--motion-duration-loop);
   --component-skeleton-easing: var(--motion-easing-in-out);
 
+  /* component/inline-alert */
+  --component-inline-alert-padding-block: var(--space-inset-sm);
+  --component-inline-alert-padding-inline: var(--space-inset-md);
+  --component-inline-alert-padding-inline-stacked: var(--space-inset-sm);
+  --component-inline-alert-gap: var(--space-inline-sm);
+  --component-inline-alert-action-gap: var(--space-inline-lg);
+  --component-inline-alert-stack-gap: var(--space-stack-sm);
+  --component-inline-alert-icon-size: var(--size-200);
+  --component-inline-alert-corner-radius: var(--corner-radius-200);
+
+  /* component/toast */
+  --component-toast-max-width: 480px;
+  --component-toast-padding-block: var(--space-inset-lg);
+  --component-toast-padding-inline: var(--space-inset-md);
+  --component-toast-accent-bar-width: var(--space-0-25);
+  --component-toast-gap: var(--space-inline-sm);
+  --component-toast-actions-gap: var(--space-inline-md);
+  --component-toast-icon-size: var(--icon-size-300);
+  --component-toast-corner-radius: var(--corner-radius-200);
+  --component-toast-region-offset: var(--space-layout-gutter);
+  --component-toast-region-gap: var(--space-stack-sm);
+
   /* component/field */
   --component-field-height-standard: var(--size-700);
   --component-field-height-compact: var(--size-550);
