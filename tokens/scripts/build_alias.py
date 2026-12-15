@@ -173,6 +173,8 @@ navlink-active-on-dark    info.200
 navlink-hover-on-dark     neutral-tint.700
 skeleton-base             neutral.200 | neutral.800
 skeleton-highlight        neutral.100 | neutral.700
+tag-hover                 neutral.50 | neutral-tint.800
+tag-pressed               neutral.100 | neutral-tint.700
 toggle-off                neutral.400 | neutral.500
 toggle-off-hover          neutral.500 | neutral.400
 toggle-off-pressed        neutral.600 | neutral.300

@@ -1,0 +1,69 @@
+/* Icon action (internal). Tokens only.
+   Measured from the Input Chip screenshot: hover/pressed circle 16px, focus ring 2px core blue hugging the circle.
+   data-force-state="hover|pressed|focused" on the button or any ancestor exists only so docs can show states statically. */
+
+.ds-icon-action {
+  --ds-icon-action-size: var(--size-200);        /* 16px circle (measured ~16-17) */
+  --ds-icon-action-glyph: var(--size-200);       /* 16px icon box: the X glyph inside is ~8-9px (measured) */
+  --ds-icon-action-hover: var(--color-background-neutral-subtle-hover);
+  --ds-icon-action-pressed: var(--color-background-neutral-subtle-pressed);
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--ds-icon-action-size);
+  height: var(--ds-icon-action-size);
+  padding: var(--space-0);
+  margin: var(--space-0);
+  border: var(--border-width-none);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--color-background-transparent);
+  color: var(--ds-icon-action-color, var(--color-icon-default));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-icon-action--md {
+  --ds-icon-action-size: var(--size-300);        /* 20px (guess: 16px icon + 2px around; matches the 24px centre spacing) */
+  --ds-icon-action-glyph: var(--size-200);       /* 16px outlined circle icon */
+}
+.ds-icon-action--transparent {
+  --ds-icon-action-hover: var(--color-background-neutral-transparent-hover);
+  --ds-icon-action-pressed: var(--color-background-neutral-transparent-pressed);
+}
+
+/* Touch: the visible circle stays small, the hit area grows to 24px (WCAG 2.5.8 minimum) without changing layout. */
+.ds-icon-action::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, var(--size-400));
+  height: max(100%, var(--size-400));
+  transform: translate(-50%, -50%);
+}
+
+.ds-icon-action__icon { display: inline-flex; width: var(--ds-icon-action-glyph); height: var(--ds-icon-action-glyph); }
+.ds-icon-action__icon > svg { width: 100%; height: 100%; }
+
+.ds-icon-action:hover,
+[data-force-state='hover'] .ds-icon-action,
+.ds-icon-action[data-force-state='hover'] { background: var(--ds-icon-action-hover); }
+
+.ds-icon-action:active,
+[data-force-state='pressed'] .ds-icon-action,
+.ds-icon-action[data-force-state='pressed'] { background: var(--ds-icon-action-pressed); }
+
+.ds-icon-action:focus { outline: none; }
+.ds-icon-action:focus-visible,
+[data-force-state='focused'] .ds-icon-action,
+.ds-icon-action[data-force-state='focused'] {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: var(--space-0);
+}
+
+.ds-icon-action:disabled { cursor: not-allowed; background: var(--color-background-transparent); color: var(--color-icon-disabled); }
+
+@media (forced-colors: active) {
+  .ds-icon-action:focus-visible { outline-color: Highlight; }
+}

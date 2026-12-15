@@ -67,7 +67,8 @@ export function ButtonContent({
 
 export interface ButtonLoaderProps {
   size?: ButtonSize;
-  color?: Exclude<ContentColor, 'disabled'>;
+  /** `ai` is loader-only (AI Tag Loading): component-color-background-loading-bubble-ai. */
+  color?: Exclude<ContentColor, 'disabled'> | 'ai';
 }
 
 /** INTERNAL. Three-dot loader shown in the Loading state. */
