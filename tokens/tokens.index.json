@@ -6874,6 +6874,204 @@
    "usage": "Component token: skeleton easing. Use only inside that component."
   },
   {
+   "var": "--component-inline-alert-padding-block",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inset.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: inline alert padding block. Use only inside that component."
+  },
+  {
+   "var": "--component-inline-alert-padding-inline",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inset.md}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: inline alert padding inline. Use only inside that component."
+  },
+  {
+   "var": "--component-inline-alert-padding-inline-stacked",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inset.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: inline alert padding inline stacked. Use only inside that component."
+  },
+  {
+   "var": "--component-inline-alert-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inline.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: inline alert gap. Use only inside that component."
+  },
+  {
+   "var": "--component-inline-alert-action-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inline.lg}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: inline alert action gap. Use only inside that component."
+  },
+  {
+   "var": "--component-inline-alert-stack-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.stack.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: inline alert stack gap. Use only inside that component."
+  },
+  {
+   "var": "--component-inline-alert-icon-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.200}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: inline alert icon size. Use only inside that component."
+  },
+  {
+   "var": "--component-inline-alert-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.200}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: inline alert corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-max-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "480px"
+   },
+   "dark": null,
+   "usage": "Component token: toast max width. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-padding-block",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inset.lg}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: toast padding block. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-padding-inline",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inset.md}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: toast padding inline. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-accent-bar-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-25}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: toast accent bar width. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inline.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: toast gap. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-actions-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.inline.md}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: toast actions gap. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-icon-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{icon-size.300}",
+    "value": "24px"
+   },
+   "dark": null,
+   "usage": "Component token: toast icon size. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.200}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: toast corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-region-offset",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.layout.gutter}",
+    "value": "24px"
+   },
+   "dark": null,
+   "usage": "Component token: toast region offset. Use only inside that component."
+  },
+  {
+   "var": "--component-toast-region-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.stack.sm}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: toast region gap. Use only inside that component."
+  },
+  {
    "var": "--text-style-label-lg-font",
    "layer": "semantic",
    "type": "typography",

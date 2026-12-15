@@ -64,6 +64,19 @@ component = {
     ("text-gap","{space.1-25}"),
     ("duration","{motion.duration.loop}"),("easing","{motion.easing.in-out}"),
   ],
+  # Inline Alert (2026-12-11). Measured from one screenshot; mapped to existing tokens.
+  "inline-alert": [
+    ("padding-block","{space.inset.sm}"),("padding-inline","{space.inset.md}"),("padding-inline-stacked","{space.inset.sm}"),
+    ("gap","{space.inline.sm}"),("action-gap","{space.inline.lg}"),("stack-gap","{space.stack.sm}"),
+    ("icon-size","{size.200}"),("corner-radius","{corner-radius.200}"),
+  ],
+  # Toast (2026-12-11). max-width 480 measured; no global size is that large.
+  "toast": [
+    ("max-width",480),
+    ("padding-block","{space.inset.lg}"),("padding-inline","{space.inset.md}"),("accent-bar-width","{space.0-25}"),
+    ("gap","{space.inline.sm}"),("actions-gap","{space.inline.md}"),("icon-size","{icon-size.300}"),
+    ("corner-radius","{corner-radius.200}"),("region-offset","{space.layout.gutter}"),("region-gap","{space.stack.sm}"),
+  ],
 }
 
 def num(v):

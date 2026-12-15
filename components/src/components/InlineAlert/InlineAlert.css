@@ -1,0 +1,94 @@
+/* Inline Alert. Tokens only: sizes come from component.inline-alert.* (tokens/component.tokens.json), colours
+   from the shared feedback tone (src/internal/FeedbackTone).
+   Measured from one 2x screenshot (no Figma file): Stacked Off 48px tall with one line (8 + 32 button + 8);
+   Stacked On 100px with two lines (8 + 44 text + 8 gap + 32 button + 8). Text 14/22. Button = Button compact.
+   Figma strokes sit inside the box, so padding subtracts the 1px border to keep Figma's outer size. */
+
+.ds-inline-alert {
+  --ds-inline-alert-padding-block: var(--component-inline-alert-padding-block);    /* 8px */
+  --ds-inline-alert-padding-inline: var(--component-inline-alert-padding-inline);  /* 12px */
+  --ds-inline-alert-gap: var(--component-inline-alert-gap);                        /* 8px icon–text */
+  --ds-inline-alert-action-gap: var(--component-inline-alert-action-gap);          /* 16px min text–action */
+  --ds-inline-alert-icon-size: var(--component-inline-alert-icon-size);            /* 16px */
+  --ds-inline-alert-radius: var(--component-inline-alert-corner-radius);           /* 4px */
+  --ds-inline-alert-line: var(--line-height-lead-04);       /* 22px, line height of text-md */
+  /* Row height the text and icon centre in: the compact button height, so one-line alerts are 48px with or without
+     an action. */
+  --ds-inline-alert-row: var(--component-button-height-compact);
+
+  display: block;
+}
+
+.ds-inline-alert__box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'icon text action';
+  align-items: start;
+  column-gap: var(--ds-inline-alert-gap);
+  box-sizing: border-box;
+  padding:
+    calc(var(--ds-inline-alert-padding-block) - var(--border-width-standard))
+    calc(var(--ds-inline-alert-padding-inline) - var(--border-width-standard));
+  border: var(--border-width-standard) solid var(--ds-feedback-border);
+  border-radius: var(--ds-inline-alert-radius);
+}
+/* No icon: text starts the row. */
+.ds-inline-alert__box:not(:has(.ds-inline-alert__icon)) { grid-template-areas: 'text text action'; }
+
+.ds-inline-alert__icon {
+  grid-area: icon;
+  width: var(--ds-inline-alert-icon-size);
+  height: var(--ds-inline-alert-icon-size);
+  /* centre the icon on the first text line, which is centred in the row */
+  margin-block-start: calc((var(--ds-inline-alert-row) - var(--ds-inline-alert-icon-size)) / 2);
+}
+
+.ds-inline-alert__text {
+  grid-area: text;
+  margin: var(--space-0);
+  padding-block: calc((var(--ds-inline-alert-row) - var(--ds-inline-alert-line)) / 2);
+  font: var(--text-style-text-md-font);
+  letter-spacing: var(--text-style-text-md-letter-spacing);
+  color: var(--ds-feedback-text);
+  overflow-wrap: anywhere;
+}
+.ds-inline-alert__title {
+  font: var(--text-style-text-md-strong-font);
+  letter-spacing: var(--text-style-text-md-strong-letter-spacing);
+}
+
+.ds-inline-alert__action {
+  grid-area: action;
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-sm);
+  margin-inline-start: calc(var(--ds-inline-alert-action-gap) - var(--ds-inline-alert-gap));
+}
+
+/* ---------- Stacked: On ----------
+   Measured: 8px padding all round, text starts at the top (no row centring), action drops below, right-aligned,
+   8px under the text. Duplicated in the container query below for stacked="auto". */
+.ds-inline-alert--stacked .ds-inline-alert__box {
+  --ds-inline-alert-padding-inline: var(--component-inline-alert-padding-inline-stacked);  /* 8px */
+  --ds-inline-alert-row: var(--ds-inline-alert-line);
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'icon text' 'action action';
+  row-gap: var(--component-inline-alert-stack-gap);        /* 8px */
+}
+.ds-inline-alert--stacked .ds-inline-alert__box:not(:has(.ds-inline-alert__icon)) { grid-template-areas: 'text text' 'action action'; }
+.ds-inline-alert--stacked .ds-inline-alert__action { justify-self: end; margin-inline-start: var(--space-0); }
+
+/* stacked="auto": the alert is its own size container, so it stacks below 400px of its own width.
+   Inline-size containment means it no longer sizes from its content: give it a width (it fills a block by default). */
+.ds-inline-alert--auto { container: ds-inline-alert / inline-size; }
+@container ds-inline-alert (max-width: 399.98px) {
+  .ds-inline-alert--auto .ds-inline-alert__box {
+    --ds-inline-alert-padding-inline: var(--component-inline-alert-padding-inline-stacked);
+    --ds-inline-alert-row: var(--ds-inline-alert-line);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'icon text' 'action action';
+    row-gap: var(--component-inline-alert-stack-gap);
+  }
+  .ds-inline-alert--auto .ds-inline-alert__box:not(:has(.ds-inline-alert__icon)) { grid-template-areas: 'text text' 'action action'; }
+  .ds-inline-alert--auto .ds-inline-alert__action { justify-self: end; margin-inline-start: var(--space-0); }
+}

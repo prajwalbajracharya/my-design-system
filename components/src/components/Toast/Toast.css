@@ -1,0 +1,74 @@
+/* Toast and Toast Region. Tokens only: sizes come from component.toast.* (tokens/component.tokens.json), colours from
+   the shared feedback tone (src/internal/FeedbackTone).
+   Measured from one 2x screenshot (no Figma file): 480px wide (now the max width), 64px tall with one line
+   (16 + 32 button + 16), 4px accent bar on the start edge, no border, 24px filled icon, text 14/22,
+   close = Button compact icon-only. No shadow for now (PJ, 2026-12-11; no shadow tokens yet). */
+
+.ds-toast {
+  --ds-toast-line: var(--line-height-lead-04);              /* 22px */
+  --ds-toast-row: var(--component-button-height-compact);   /* 32px: text and icon centre on the button row */
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--component-toast-gap);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--component-toast-max-width);
+  padding-block: var(--component-toast-padding-block);
+  padding-inline: var(--component-toast-padding-inline);
+  border-inline-start: var(--component-toast-accent-bar-width) solid var(--ds-feedback-accent);
+  border-radius: var(--component-toast-corner-radius);
+}
+
+.ds-toast__icon {
+  /* The filled icon's inner mark is cut out in the toast's own fill: white-ish in light (as in Figma), dark in dark
+     mode, where the icon colours are light and a white mark would disappear. */
+  --ds-status-mark: var(--ds-feedback-bg);
+  width: var(--component-toast-icon-size);
+  height: var(--component-toast-icon-size);
+  margin-block-start: calc((var(--ds-toast-row) - var(--component-toast-icon-size)) / 2);
+}
+
+.ds-toast__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: var(--space-0);
+  padding-block: calc((var(--ds-toast-row) - var(--ds-toast-line)) / 2);
+  font: var(--text-style-text-md-font);
+  letter-spacing: var(--text-style-text-md-letter-spacing);
+  color: var(--ds-feedback-text);
+  overflow-wrap: anywhere;
+}
+
+.ds-toast__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--component-toast-actions-gap);
+  margin-inline-start: calc(var(--component-toast-actions-gap) - var(--component-toast-gap));
+}
+.ds-toast__action { display: flex; gap: var(--space-inline-sm); }
+
+/* ---------- Toast Region: top right (top end in right-to-left) ---------- */
+.ds-toast-region {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-toast-region-gap);
+  box-sizing: border-box;
+  width: min(var(--component-toast-max-width), 100%);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+.ds-toast-region--fixed {
+  position: fixed;
+  inset-block-start: var(--component-toast-region-offset);
+  inset-inline-end: var(--component-toast-region-offset);
+  width: min(var(--component-toast-max-width), calc(100vw - 2 * var(--component-toast-region-offset)));
+  /* [needs input] no z-index tokens exist; above page content and below modal dialogs. */
+  z-index: var(--ds-toast-region-z, 1000);
+}
+
+@media (forced-colors: active) {
+  .ds-toast { border: var(--border-width-standard) solid CanvasText; border-inline-start-width: var(--component-toast-accent-bar-width); }
+}

@@ -31,3 +31,7 @@ export { LoadingBubbles } from './components/LoadingBubbles/LoadingBubbles';
 export type { LoadingBubblesProps, LoadingBubblesSize, LoadingBubblesColor, LoadingBubblesPhase } from './components/LoadingBubbles/LoadingBubbles';
 export { Skeleton } from './components/Skeleton/Skeleton';
 export type { SkeletonProps, SkeletonShape, SkeletonTextSize } from './components/Skeleton/Skeleton';
+export { InlineAlert } from './components/InlineAlert/InlineAlert';
+export type { InlineAlertProps, InlineAlertSemantic, InlineAlertStacked } from './components/InlineAlert/InlineAlert';
+export { Toast, ToastRegion } from './components/Toast/Toast';
+export type { ToastProps, ToastSemantic, ToastRegionProps } from './components/Toast/Toast';
