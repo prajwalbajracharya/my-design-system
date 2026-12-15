@@ -3,7 +3,7 @@ import {
   type CSSProperties, type KeyboardEvent, type ReactNode,
 } from 'react';
 import { DropdownItem, type DropdownDensity } from '../../internal/DropdownItem/DropdownItem';
-import { DropdownSearchField } from '../../internal/DropdownSearchField/DropdownSearchField';
+import { Search } from '../Search/Search';
 import { DropdownPanel } from './DropdownPanel';
 import { DropdownFooter, type DropdownFooterLayout } from './DropdownFooter';
 
@@ -255,7 +255,9 @@ export function Dropdown(props: DropdownProps) {
       data-keyboard={keyboard ? '' : undefined}
       onPointerMove={() => keyboard && setKeyboard(false)}
       search={search && (
-        <DropdownSearchField
+        <Search
+          compact
+          showSubmit={false}
           ref={searchRef}
           role="combobox"
           aria-expanded="true"
@@ -266,7 +268,7 @@ export function Dropdown(props: DropdownProps) {
           placeholder={labels.search ?? 'Search'}
           clearLabel={labels.clearSearch}
           value={query}
-          onValueChange={setQuery}
+          onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onKeyDown}
         />
       )}

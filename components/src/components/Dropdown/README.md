@@ -6,13 +6,13 @@ A Dropdown is a floating panel that lets a person pick one or more options from 
 |---|---|
 | **Owner** | [needs input: owner name or team] |
 | **Status** | Draft (built from PJ's spec sheet, 2026-12-11; PJ decisions 2026-12-15; remaining guesses marked) |
-| **Version** | 0.2.0 |
+| **Version** | 0.3.0 |
 | **Last updated** | 2026-12-15 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Dropdown. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Dropdown/` · import `{ Dropdown, DropdownPanel, DropdownFooter }` from the package |
 
-> **Where the sizes came from.** PJ's spec sheet (anatomy, redlines, type variants, width and height behaviour, footer layouts). Every size in the redlines is used as given. Guesses: shadow geometry and colour, the dropdown border colour, the control-to-label gap (8px, measured), density 0 row height, the search field (a temporary stand-in until the Search component lands) and dark-mode values.
+> **Where the sizes came from.** PJ's spec sheet (anatomy, redlines, type variants, width and height behaviour, footer layouts). Every size in the redlines is used as given. Guesses: shadow geometry and colour, the dropdown border colour, the control-to-label gap (8px, measured), density 0 row height and dark-mode values. The search field is the public **Search** component (Compact, no submit button).
 
 ## 01 Purpose / when to use
 
@@ -30,7 +30,7 @@ A Dropdown is a floating panel that lets a person pick one or more options from 
 ## 02 Anatomy
 
 1. **Container**: surface fill, 1px inside border (`component-color-border-dropdown`), 8px corners, Shadow/Floating, clips content, max 400 high.
-2. **Search** (optional, Has Search): compact search field (32 high) in a wrapper with 12 / 16 padding.
+2. **Search** (optional, Has Search): Search component, Compact (32 high), no submit button, in a wrapper with 12 / 16 padding.
 3. **Divider**: 1px under the search wrapper (search block = 57).
 4. **List (slot)**: full width, fills the height, 8px vertical padding. The only part that scrolls.
 5. **List item**: 40 high at density -2, padding 8 / 16. Optional control (radio or checkbox), label (Label/MD, one line, ellipsis), optional right-aligned meta.
@@ -155,7 +155,7 @@ New tokens in this build: `component.dropdown.*`, `component.elevation.*` (shado
 
 ## Variants
 
-**Menus & Overlays → Dropdown** [needs input: family page name]: 9 instances (Single, Radio, Checkbox, Empty state, Min width, Truncation, Wider trigger, At max height, Density 0). Supporting components: `.list-item` (30: control × selected × 5 states), `.dropdown-footer` (6 layouts), `.search` (2, temporary). Live tables with light and dark previews: review page `components/docs/dropdown.html` (`npm run build-docs:dropdown`) and Storybook.
+**Menus & Overlays → Dropdown** [needs input: family page name]: 9 instances (Single, Radio, Checkbox, Empty state, Min width, Truncation, Wider trigger, At max height, Density 0). Supporting components: `.list-item` (30: control × selected × 5 states), `.dropdown-footer` (6 layouts), Search, Compact (2). Live tables with light and dark previews: review page `components/docs/dropdown.html` (`npm run build-docs:dropdown`) and Storybook.
 
 ## 08 Accessibility
 
@@ -180,7 +180,7 @@ New tokens in this build: `component.dropdown.*`, `component.elevation.*` (shado
 
 - **Checkbox / Radio**: the row controls reuse their internal base parts (`.CheckboxBox`, `.RadioDot`).
 - **Button**: footer buttons (Compact Tertiary Prominent, Tertiary Subtle, Primary).
-- **Search / Text Input**: the compact search field. [being built; a stand-in is used until then]
+- **Search**: the search field (`compact`, `showSubmit={false}`); it passes the combobox ARIA and key handling through to its input.
 - **Select, Combobox, Menu, Filter chip**: will use this panel. [not built yet]
 - **Tooltip**: full text of truncated labels. [not built yet]
 
@@ -188,6 +188,7 @@ New tokens in this build: `component.dropdown.*`, `component.elevation.*` (shado
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.0 | 2026-12-15 | The search field is now the public Search component (Compact, no submit); the internal stand-in is removed. |
 | 0.2.0 | 2026-12-15 | PJ decisions: dark selected hover / pressed step lighter (alias change) with core-200 selected text (new `component.color.text.dropdown-item-selected`); Clear stays draft-only. |
 | 0.1.0 | 2026-12-11 | First build from PJ's spec sheet. Public `Dropdown`, `DropdownPanel`, `DropdownFooter`; internal list item and temporary search field. New dropdown, elevation and shadow tokens. |
 
@@ -197,7 +198,7 @@ New tokens in this build: `component.dropdown.*`, `component.elevation.*` (shado
 - [x] Clear behaviour confirmed (draft only).
 - [x] Dark selected hover / pressed fixed.
 - [ ] Density 0 row height confirmed.
-- [ ] Search stand-in replaced by the Search component.
+- [x] Search stand-in replaced by the Search component.
 - [ ] Tooltip for truncated labels.
 - [ ] Placement / flip rules and open-close motion decided (for Select / Combobox).
 - [ ] Dark-mode values reviewed.
