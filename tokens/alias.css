@@ -145,7 +145,9 @@
   --component-color-border-divider: var(--color-neutral-200);
   --component-color-border-divider-inverse: var(--color-neutral-500);
   --component-color-border-divider-ai: var(--color-ai-100);
-  --component-color-border-stepper-segment-current: var(--color-core-300);
+  --component-color-border-stepper-segment-current: var(--color-core-200);
+  --component-color-border-field-focus-halo: color-mix(in srgb, var(--color-core-500) 12%, transparent);
+  --component-color-border-field-error-halo: color-mix(in srgb, var(--color-danger-500) 12%, transparent);
 
   /* component.color.background */
   --component-color-background-avatar-group-overflow: var(--color-core-100);
@@ -155,6 +157,8 @@
   --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
   --component-color-background-skeleton-base: var(--color-neutral-200);
   --component-color-background-skeleton-highlight: var(--color-neutral-100);
+  --component-color-background-tag-hover: var(--color-neutral-50);
+  --component-color-background-tag-pressed: var(--color-neutral-100);
   --component-color-background-toggle-off: var(--color-neutral-500);
   --component-color-background-toggle-off-hover: var(--color-neutral-600);
   --component-color-background-toggle-off-pressed: var(--color-neutral-700);
@@ -329,7 +333,9 @@
   --component-color-border-divider: var(--color-neutral-700);
   --component-color-border-divider-inverse: var(--color-neutral-500);
   --component-color-border-divider-ai: var(--color-ai-600);
-  --component-color-border-stepper-segment-current: var(--color-core-300);
+  --component-color-border-stepper-segment-current: var(--color-core-800);
+  --component-color-border-field-focus-halo: color-mix(in srgb, var(--color-core-300) 24%, transparent);
+  --component-color-border-field-error-halo: color-mix(in srgb, var(--color-danger-300) 24%, transparent);
 
   /* component.color.background */
   --component-color-background-avatar-group-overflow: var(--color-core-900);
@@ -339,6 +345,8 @@
   --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
   --component-color-background-skeleton-base: var(--color-neutral-800);
   --component-color-background-skeleton-highlight: var(--color-neutral-700);
+  --component-color-background-tag-hover: var(--color-neutral-tint-800);
+  --component-color-background-tag-pressed: var(--color-neutral-tint-700);
   --component-color-background-toggle-off: var(--color-neutral-500);
   --component-color-background-toggle-off-hover: var(--color-neutral-400);
   --component-color-background-toggle-off-pressed: var(--color-neutral-300);
@@ -356,13 +364,13 @@
   --component-color-background-loading-bubble-core: var(--color-core-300);
   --component-color-background-loading-bubble-danger: var(--color-danger-300);
   --component-color-background-loading-bubble-on-strong: var(--color-base-white);
-  --component-color-background-progress-bar-track: var(--color-neutral-200);
-  --component-color-background-progress-bar-fill: var(--color-core-500);
-  --component-color-background-stepper-segment-current: var(--color-core-200);
-  --component-color-background-stepper-segment-fill: var(--color-core-500);
-  --component-color-background-stepper-segment-upcoming: var(--color-neutral-200);
-  --component-color-background-step-indicator-current: var(--color-core-100);
-  --component-color-background-step-indicator-upcoming: var(--color-neutral-100);
+  --component-color-background-progress-bar-track: var(--color-neutral-700);
+  --component-color-background-progress-bar-fill: var(--color-core-300);
+  --component-color-background-stepper-segment-current: var(--color-core-800);
+  --component-color-background-stepper-segment-fill: var(--color-core-300);
+  --component-color-background-stepper-segment-upcoming: var(--color-neutral-700);
+  --component-color-background-step-indicator-current: var(--color-core-900);
+  --component-color-background-step-indicator-upcoming: var(--color-neutral-800);
   --component-color-background-toast-stack-overlay: color-mix(in srgb, var(--color-background-surface-default) 50%, transparent);
 
   /* component.color.text */
@@ -514,7 +522,9 @@
     --component-color-border-divider: var(--color-neutral-700);
     --component-color-border-divider-inverse: var(--color-neutral-500);
     --component-color-border-divider-ai: var(--color-ai-600);
-    --component-color-border-stepper-segment-current: var(--color-core-300);
+    --component-color-border-stepper-segment-current: var(--color-core-800);
+    --component-color-border-field-focus-halo: color-mix(in srgb, var(--color-core-300) 24%, transparent);
+    --component-color-border-field-error-halo: color-mix(in srgb, var(--color-danger-300) 24%, transparent);
 
     /* component.color.background */
     --component-color-background-avatar-group-overflow: var(--color-core-900);
@@ -524,6 +534,8 @@
     --component-color-background-navlink-hover-on-dark: var(--color-neutral-tint-700);
     --component-color-background-skeleton-base: var(--color-neutral-800);
     --component-color-background-skeleton-highlight: var(--color-neutral-700);
+    --component-color-background-tag-hover: var(--color-neutral-tint-800);
+    --component-color-background-tag-pressed: var(--color-neutral-tint-700);
     --component-color-background-toggle-off: var(--color-neutral-500);
     --component-color-background-toggle-off-hover: var(--color-neutral-400);
     --component-color-background-toggle-off-pressed: var(--color-neutral-300);
@@ -541,13 +553,13 @@
     --component-color-background-loading-bubble-core: var(--color-core-300);
     --component-color-background-loading-bubble-danger: var(--color-danger-300);
     --component-color-background-loading-bubble-on-strong: var(--color-base-white);
-    --component-color-background-progress-bar-track: var(--color-neutral-200);
-    --component-color-background-progress-bar-fill: var(--color-core-500);
-    --component-color-background-stepper-segment-current: var(--color-core-200);
-    --component-color-background-stepper-segment-fill: var(--color-core-500);
-    --component-color-background-stepper-segment-upcoming: var(--color-neutral-200);
-    --component-color-background-step-indicator-current: var(--color-core-100);
-    --component-color-background-step-indicator-upcoming: var(--color-neutral-100);
+    --component-color-background-progress-bar-track: var(--color-neutral-700);
+    --component-color-background-progress-bar-fill: var(--color-core-300);
+    --component-color-background-stepper-segment-current: var(--color-core-800);
+    --component-color-background-stepper-segment-fill: var(--color-core-300);
+    --component-color-background-stepper-segment-upcoming: var(--color-neutral-700);
+    --component-color-background-step-indicator-current: var(--color-core-900);
+    --component-color-background-step-indicator-upcoming: var(--color-neutral-800);
     --component-color-background-toast-stack-overlay: color-mix(in srgb, var(--color-background-surface-default) 50%, transparent);
 
     /* component.color.text */

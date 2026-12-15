@@ -595,7 +595,43 @@
           "$value": "{color.ai.100}"
         },
         "stepper-segment-current": {
-          "$value": "{color.core.300}"
+          "$value": "{color.core.200}"
+        },
+        "field-focus-halo": {
+          "$value": "{color.core.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.500}",
+              "alpha": 0.12,
+              "resolved": "#0058DB1F"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.12,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "4px halo outside a focused Text Input, Textarea or Search (core-500 12%, measured)."
+        },
+        "field-error-halo": {
+          "$value": "{color.danger.500}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.danger.500}",
+              "alpha": 0.12,
+              "resolved": "#DF382E1F"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.12,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "Focus halo of a field in error. Guess: danger at the same strength as the focus halo."
         }
       },
       "background": {
@@ -619,6 +655,12 @@
           "$value": "{color.neutral.200}"
         },
         "skeleton-highlight": {
+          "$value": "{color.neutral.100}"
+        },
+        "tag-hover": {
+          "$value": "{color.neutral.50}"
+        },
+        "tag-pressed": {
           "$value": "{color.neutral.100}"
         },
         "toggle-off": {

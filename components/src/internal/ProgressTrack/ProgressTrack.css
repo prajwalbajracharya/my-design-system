@@ -1,0 +1,62 @@
+/* ProgressTrack (internal). Tokens only.
+   Candidate component tokens (kept local until confirmed, to avoid editing generated token files):
+   --ds-progress-track-height-standard (8px, size-100) and -compact (4px, size-50). Segment uses the existing
+   component-size-stepper-segment-height (6px). */
+.ds-progress-track {
+  --ds-progress-track-height-standard: var(--size-100);
+  --ds-progress-track-height-compact: var(--size-50);
+  --ds-progress-track-bg: var(--component-color-background-progress-bar-track);
+  --ds-progress-track-fill: var(--component-color-background-progress-bar-fill);
+
+  position: relative;
+  width: 100%;
+  height: var(--ds-progress-track-height-standard);
+  overflow: hidden;
+  border-radius: var(--corner-radius-rounded);
+  background: var(--ds-progress-track-bg);
+}
+.ds-progress-track--compact { height: var(--ds-progress-track-height-compact); }
+.ds-progress-track--segment { height: var(--component-size-stepper-segment-height); }
+
+.ds-progress-track__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ds-progress-track-fill);
+  transition: width var(--motion-duration-moderate) var(--motion-easing-standard);
+}
+
+/* Tones. Info = core role (PJ decision). Warning/Error/Success use the role's icon colour, which is the 500 step
+   in light (matches the screenshot exactly) and the 300 step in dark. */
+.ds-progress-track--pending { --ds-progress-track-fill: var(--color-icon-pending); }
+.ds-progress-track--danger { --ds-progress-track-fill: var(--color-icon-danger); }
+.ds-progress-track--success { --ds-progress-track-fill: var(--color-icon-success); }
+.ds-progress-track--stepper {
+  --ds-progress-track-bg: var(--component-color-background-stepper-segment-upcoming);
+  --ds-progress-track-fill: var(--component-color-background-stepper-segment-fill);
+}
+.ds-progress-track--stepper.ds-progress-track--emphasis {
+  --ds-progress-track-bg: var(--component-color-background-stepper-segment-current);
+}
+
+/* Indeterminate: a fill of 30% of the track slides from before the start edge to past the end, on a loop.
+   Width 30% and the loop timing are guesses (not in Figma). */
+.ds-progress-track--indeterminate .ds-progress-track__fill {
+  width: 30%;
+  animation: ds-progress-track-slide var(--motion-duration-loop) var(--motion-easing-in-out) infinite;
+}
+.ds-progress-track--indeterminate { --ds-progress-track-dir: 1; }
+.ds-progress-track--indeterminate:dir(rtl) { --ds-progress-track-dir: -1; }
+@keyframes ds-progress-track-slide {
+  from { transform: translateX(calc(-100% * var(--ds-progress-track-dir))); }
+  to { transform: translateX(calc(100% / 0.3 * var(--ds-progress-track-dir))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress-track__fill { transition: none; }
+  /* No sliding: a static short fill at the start edge; the helper text carries the status. */
+  .ds-progress-track--indeterminate .ds-progress-track__fill { animation: none; }
+}
+@media (forced-colors: active) {
+  .ds-progress-track { border: var(--border-width-standard) solid CanvasText; }
+  .ds-progress-track__fill { background: Highlight; forced-color-adjust: none; }
+}

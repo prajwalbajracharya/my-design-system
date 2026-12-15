@@ -595,7 +595,43 @@
           "$value": "{color.ai.600}"
         },
         "stepper-segment-current": {
-          "$value": "{color.core.300}"
+          "$value": "{color.core.800}"
+        },
+        "field-focus-halo": {
+          "$value": "{color.core.300}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.core.300}",
+              "alpha": 0.24,
+              "resolved": "#89B9FF3D"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.24,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "4px halo outside a focused Text Input, Textarea or Search (core-500 12%, measured)."
+        },
+        "field-error-halo": {
+          "$value": "{color.danger.300}",
+          "$extensions": {
+            "mix": {
+              "color": "{color.danger.300}",
+              "alpha": 0.24,
+              "resolved": "#FA898B3D"
+            },
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": 0.24,
+                "space": "srgb"
+              }
+            }
+          },
+          "$description": "Focus halo of a field in error. Guess: danger at the same strength as the focus halo."
         }
       },
       "background": {
@@ -620,6 +656,12 @@
         },
         "skeleton-highlight": {
           "$value": "{color.neutral.700}"
+        },
+        "tag-hover": {
+          "$value": "{color.neutral-tint.800}"
+        },
+        "tag-pressed": {
+          "$value": "{color.neutral-tint.700}"
         },
         "toggle-off": {
           "$value": "{color.neutral.500}",
@@ -718,25 +760,25 @@
           "$value": "{color.base.white}"
         },
         "progress-bar-track": {
-          "$value": "{color.neutral.200}"
+          "$value": "{color.neutral.700}"
         },
         "progress-bar-fill": {
-          "$value": "{color.core.500}"
+          "$value": "{color.core.300}"
         },
         "stepper-segment-current": {
-          "$value": "{color.core.200}"
+          "$value": "{color.core.800}"
         },
         "stepper-segment-fill": {
-          "$value": "{color.core.500}"
+          "$value": "{color.core.300}"
         },
         "stepper-segment-upcoming": {
-          "$value": "{color.neutral.200}"
+          "$value": "{color.neutral.700}"
         },
         "step-indicator-current": {
-          "$value": "{color.core.100}"
+          "$value": "{color.core.900}"
         },
         "step-indicator-upcoming": {
-          "$value": "{color.neutral.100}"
+          "$value": "{color.neutral.800}"
         },
         "toast-stack-overlay": {
           "$value": "{color.background.surface.default}",

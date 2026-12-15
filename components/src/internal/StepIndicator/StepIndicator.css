@@ -1,0 +1,37 @@
+/* StepIndicator (internal). Tokens only. Size 20px (size-300), ring 1px.
+   Current ring: component-color-border-stepper-segment-current (core-200 light / core-800 dark, matching the
+   screenshot). Upcoming ring: the upcoming segment colour (neutral-200), as in the screenshot. */
+.ds-step-indicator {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-300);
+  height: var(--size-300);
+  border-radius: var(--corner-radius-rounded);
+  border: var(--border-width-standard) solid transparent;
+  font: var(--text-style-label-sm-font);
+  letter-spacing: var(--text-style-label-sm-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+.ds-step-indicator--complete {
+  background: var(--color-background-core-strong);
+  border-color: var(--color-background-core-strong);
+  color: var(--color-icon-on-strong);
+}
+.ds-step-indicator--complete svg { width: var(--icon-size-100); height: var(--icon-size-100); stroke-width: 3; }
+.ds-step-indicator--current {
+  background: var(--component-color-background-step-indicator-current);
+  border-color: var(--component-color-border-stepper-segment-current);
+  color: var(--color-text-core-strong);
+}
+.ds-step-indicator--upcoming {
+  background: var(--component-color-background-step-indicator-upcoming);
+  border-color: var(--component-color-background-stepper-segment-upcoming);
+  color: var(--color-text-subtle);
+}
+@media (forced-colors: active) {
+  .ds-step-indicator { border-color: CanvasText; }
+  .ds-step-indicator--complete { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}

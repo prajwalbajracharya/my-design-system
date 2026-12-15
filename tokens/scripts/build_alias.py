@@ -163,7 +163,9 @@ control-selected-disabled mix(core.500,0.3)
 divider                   neutral.200 | neutral.700
 divider-inverse           neutral.500
 divider-ai                ai.100 | ai.600
-stepper-segment-current   core.300
+stepper-segment-current   core.200 | core.800
+field-focus-halo          mix(core.500,0.12) | mix(core.300,0.24)
+field-error-halo          mix(danger.500,0.12) | mix(danger.300,0.24)
 """,
 "component.color.background": """
 avatar-group-overflow     core.100 | core.900
@@ -173,6 +175,8 @@ navlink-active-on-dark    info.200
 navlink-hover-on-dark     neutral-tint.700
 skeleton-base             neutral.200 | neutral.800
 skeleton-highlight        neutral.100 | neutral.700
+tag-hover                 neutral.50 | neutral-tint.800
+tag-pressed               neutral.100 | neutral-tint.700
 toggle-off                neutral.500
 toggle-off-hover          neutral.600 | neutral.400
 toggle-off-pressed        neutral.700 | neutral.300
@@ -190,13 +194,13 @@ loading-bubble-neutral    neutral-tint.500 | neutral-tint.300
 loading-bubble-core       core.500 | core.300
 loading-bubble-danger     danger.600 | danger.300
 loading-bubble-on-strong  base/white
-progress-bar-track        neutral.200
-progress-bar-fill         core.500
-stepper-segment-current   core.200
-stepper-segment-fill      core.500
-stepper-segment-upcoming  neutral.200
-step-indicator-current    core.100
-step-indicator-upcoming   neutral.100
+progress-bar-track        neutral.200 | neutral.700
+progress-bar-fill         core.500 | core.300
+stepper-segment-current   core.200 | core.800
+stepper-segment-fill      core.500 | core.300
+stepper-segment-upcoming  neutral.200 | neutral.700
+step-indicator-current    core.100 | core.900
+step-indicator-upcoming   neutral.100 | neutral.800
 toast-stack-overlay       mix(@background.surface.default,0.5)
 """,
 "component.color.text": """
@@ -219,6 +223,8 @@ DESC = {
  "color.chart.categorical-1": "Blue.", "color.chart.categorical-2": "Green.",
  "color.chart.categorical-3": "Rose. Replaces the deprecated maroon palette.",
  "color.chart.categorical-4": "Orange.", "color.chart.categorical-5": "Purple.", "color.chart.categorical-6": "Sky blue.",
+ "component.color.border.field-focus-halo": "4px halo outside a focused Text Input, Textarea or Search (core-500 12%, measured).",
+ "component.color.border.field-error-halo": "Focus halo of a field in error. Guess: danger at the same strength as the focus halo.",
  "component.color.background.control-halo-selected-hover": "Soft halo behind a selected checkbox or radio on hover. Unselected uses background.neutral.subtle-hover.",
  "component.color.background.control-halo-selected-pressed": "Soft halo behind a selected checkbox or radio when pressed. Unselected uses background.neutral.subtle-pressed.",
  "component.color.background.toggle-off": "Light uses neutral-500 (4.2:1 on white) for 3:1 non-text contrast; PJ 2026-12-11. Hover and pressed move one step darker.",

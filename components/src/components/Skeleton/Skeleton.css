@@ -1,0 +1,51 @@
+/* Skeleton. Tokens only: no raw values.
+   From PJ's screenshot (2x): Rectangle 80x40 radius 4px, Circle 24px, Text bars as tall as the font size
+   (SM 12, MD 14, LG 16), fully rounded, 20px apart. Fill = component-color-background-skeleton-base. */
+
+.ds-skeleton {
+  display: block;
+  flex: none;
+  background: var(--component-color-background-skeleton-base);
+}
+.ds-skeleton--rectangle {
+  /* Screenshot default 80x40. 80px has no size token: twice size-700. */
+  width: calc(var(--size-700) * 2);
+  height: var(--size-700);
+  border-radius: var(--component-skeleton-radius-rectangle);
+}
+.ds-skeleton--circle {
+  width: var(--size-400);
+  height: var(--size-400);
+  border-radius: var(--corner-radius-rounded);
+}
+
+.ds-skeleton-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-skeleton-text-gap);
+  width: 100%;
+}
+.ds-skeleton--text {
+  width: 100%;
+  border-radius: var(--component-skeleton-radius-text);
+}
+.ds-skeleton--text-sm { height: var(--component-skeleton-text-height-sm); }
+.ds-skeleton--text-md { height: var(--component-skeleton-text-height-md); }
+.ds-skeleton--text-lg { height: var(--component-skeleton-text-height-lg); }
+/* Last of several lines is shorter, like a paragraph's last line. [needs input: 60%] */
+.ds-skeleton--last { width: 60%; }
+
+/* Pulse between the base and highlight fills. [needs input: pulse vs. shimmer sweep] */
+@keyframes ds-skeleton-pulse {
+  0%, 100% { background-color: var(--component-color-background-skeleton-base); }
+  50%      { background-color: var(--component-color-background-skeleton-highlight); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-skeleton:not(.ds-skeleton--static) {
+    animation: ds-skeleton-pulse var(--component-skeleton-duration) var(--component-skeleton-easing) infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-skeleton { background: GrayText; animation: none; }
+}

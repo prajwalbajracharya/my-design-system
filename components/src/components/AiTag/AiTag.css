@@ -1,0 +1,64 @@
+/* AI Tag. Tokens only. Measured from one 2x screenshot (no Figma file).
+   24px tall pill on the subtle AI gradient (no border). Divider and loader dots use the existing AI component tokens.
+   Candidate component tokens live here as --ds-ai-tag-* until PJ confirms them. */
+
+.ds-ai-tag {
+  --ds-ai-tag-height: var(--size-400);              /* 24px (measured) */
+  --ds-ai-tag-padding-start: var(--space-inset-sm); /* 8px (measured) */
+  --ds-ai-tag-padding-end: var(--space-inset-sm);   /* 8px (measured ~8); Choice uses 4px, see below */
+  --ds-ai-tag-gap: var(--space-inline-xs);          /* 4px icon to label, label to sparkle (measured) */
+  --ds-ai-tag-icon-size: var(--size-200);           /* 16px (guess, glyph measured ~14px) */
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-ai-tag-gap);
+  box-sizing: border-box;
+  height: var(--ds-ai-tag-height);
+  max-width: 100%;
+  margin: var(--space-0);
+  padding-block: var(--space-0);
+  padding-inline: var(--ds-ai-tag-padding-start) var(--ds-ai-tag-padding-end);
+  border: var(--border-width-none);
+  border-radius: var(--corner-radius-rounded);
+  background: linear-gradient(90deg, var(--color-gradient-ai-background-subtle-start), var(--color-gradient-ai-background-subtle-end));
+  color: var(--color-text-default);
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ds-ai-tag__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--ds-ai-tag-icon-size);
+  height: var(--ds-ai-tag-icon-size);
+  color: var(--color-icon-default);
+}
+.ds-ai-tag__icon > svg { width: 100%; height: 100%; }
+.ds-ai-tag__label { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* Divider: 1px, full content height minus 4px top/bottom (guess, measured ~16px tall). */
+.ds-ai-tag__divider {
+  flex: none;
+  align-self: stretch;
+  width: var(--border-width-standard);
+  margin-block: var(--space-0-25);
+  margin-inline: calc(var(--space-inline-sm) - var(--ds-ai-tag-gap)) var(--space-0);  /* 8px after the label (measured) */
+  background: var(--component-color-border-divider-ai);
+}
+
+/* Choice: two 20px round buttons, 4px apart, 4px from the divider and the end (measured centres 24px apart). */
+.ds-ai-tag--choice { --ds-ai-tag-padding-end: var(--space-inset-2xs); }  /* 2px + 2px inside the 20px button = 4px to the circle edge (guess) */
+.ds-ai-tag__actions { display: inline-flex; gap: var(--space-inline-xs); }
+.ds-ai-tag__action { --ds-icon-action-color: var(--color-icon-subtle); }
+/* Hover, pressed and focus live on these buttons only, same as the Input Chip X: solid neutral circle, 2px focus ring.
+   The tag itself has no hover or focus state (PJ, 2026-12-11). */
+
+/* Loading: the shared Loading Bubbles, Ultra Compact, AI colour (dots 6/4/2px). */
+.ds-ai-tag__loader { display: inline-flex; align-items: center; }
+
+@media (forced-colors: active) {
+  .ds-ai-tag { border: var(--border-width-standard) solid CanvasText; }
+  .ds-ai-tag__divider { background: CanvasText; }
+}
