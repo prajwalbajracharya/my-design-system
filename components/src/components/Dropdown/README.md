@@ -5,9 +5,9 @@ A Dropdown is a floating panel that lets a person pick one or more options from 
 | | |
 |---|---|
 | **Owner** | [needs input: owner name or team] |
-| **Status** | Draft (built from PJ's spec sheet, 2026-12-11; guesses marked) |
-| **Version** | 0.1.0 |
-| **Last updated** | 2026-12-11 |
+| **Status** | Draft (built from PJ's spec sheet, 2026-12-11; PJ decisions 2026-12-15; remaining guesses marked) |
+| **Version** | 0.2.0 |
+| **Last updated** | 2026-12-15 |
 | **Figma** | [needs input: Figma link] |
 | **Storybook** | Components / Dropdown. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Dropdown/` · import `{ Dropdown, DropdownPanel, DropdownFooter }` from the package |
@@ -91,8 +91,8 @@ The trigger owns open state, positioning (below the trigger, 4px gap [needs inpu
 | Checkbox | checkbox | toggles the option in the pending set | on **Apply** | Save as default · Clear · Apply |
 | Empty state | — | "No results" | — | buttons disabled (Radio / Checkbox) |
 
-- **Pending selection**: Radio and Checkbox edit a draft; **Apply** commits it (`onValueChange`) and asks to close; **Clear** empties the draft (not committed until Apply) [needs input: should Clear commit immediately?]; **Save as default** passes the draft to `onSaveAsDefault`. Escape discards the draft.
-- **Rows**: hover / keyboard highlight = `background-neutral-transparent-hover`; pressed = `-pressed`. Selected = `background-selected-default` + `text-core` (hover `selected-hover`, pressed `selected-pressed`). Disabled = `text-disabled`, skipped by the keyboard.
+- **Pending selection**: Radio and Checkbox edit a draft; **Apply** commits it (`onValueChange`) and asks to close; **Clear** empties the draft; nothing changes until Apply (PJ, 2026-12-15); **Save as default** passes the draft to `onSaveAsDefault`. Escape discards the draft.
+- **Rows**: hover / keyboard highlight = `background-neutral-transparent-hover`; pressed = `-pressed`. Selected = `background-selected-default` + `component-color-text-dropdown-item-selected` (hover `selected-hover`, pressed `selected-pressed`). In dark mode hover and pressed step lighter (neutral-tint 600 / 500) and the selected text is core-200 (PJ, 2026-12-15). Disabled = `text-disabled`, skipped by the keyboard.
 - **Keyboard highlight** shows a 2px inset focus ring on the active row (pointer use shows the hover fill only).
 - **Width**: hugs content. Min 160, or 286 with a footer; never narrower than the trigger. Max is the larger of 320 and the trigger width; long labels truncate with an ellipsis and show the full text in a tooltip (native `title` for now [needs input: swap for the Tooltip component]).
 - **Height**: hugs content up to 400 (about 170 at the smallest with search). Beyond that only the list scrolls; search and footer stay pinned. While a list item is hidden below the footer, the footer shows a shadow (Overflow=Yes).
@@ -164,7 +164,7 @@ New tokens in this build: `component.dropdown.*`, `component.elevation.*` (shado
 - **Keyboard**: ↓ / ↑ move (skipping disabled rows), PageDown / PageUp jump 10, Home / End go to the first / last (list focus; in the search field they move the caret), typing letters jumps to matching options (list focus), Enter picks (Single) or selects / toggles (Radio / Checkbox), Space does the same in the list, Escape asks to close, Tab reaches the footer buttons.
 - **Empty state** "No results" is a `role="status"` message.
 - **Focus on open** moves to the search field (or list); the trigger returns focus on close.
-- **Contrast**: selected text `text-core` on `background-selected-default` 5.8:1 light; footer buttons follow Button. Border is decorative (shadow + border define the edge).
+- **Contrast**: selected text on `background-selected-default` 5.8:1 light; dark core-200 on neutral-tint-700 6.5:1, on hover (600) 4.6:1, on pressed (500) 3.3:1 (momentary); footer buttons follow Button. Border is decorative (shadow + border define the edge).
 - **Forced colours**: selected row uses Highlight, border CanvasText.
 - Tested in Storybook with the a11y addon set to fail on violations.
 
@@ -188,12 +188,14 @@ New tokens in this build: `component.dropdown.*`, `component.elevation.*` (shado
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-12-15 | PJ decisions: dark selected hover / pressed step lighter (alias change) with core-200 selected text (new `component.color.text.dropdown-item-selected`); Clear stays draft-only. |
 | 0.1.0 | 2026-12-11 | First build from PJ's spec sheet. Public `Dropdown`, `DropdownPanel`, `DropdownFooter`; internal list item and temporary search field. New dropdown, elevation and shadow tokens. |
 
 ## Before publishing checklist
 
 - [ ] Shadow (Shadow/Floating, Shadow/Scroll/Bottom) and border colour confirmed.
-- [ ] Clear behaviour confirmed (draft only, or commit).
+- [x] Clear behaviour confirmed (draft only).
+- [x] Dark selected hover / pressed fixed.
 - [ ] Density 0 row height confirmed.
 - [ ] Search stand-in replaced by the Search component.
 - [ ] Tooltip for truncated labels.

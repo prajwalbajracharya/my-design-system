@@ -58,7 +58,7 @@
 /* ---------- States (order: rest, selected, active/hover, pressed, disabled) ---------- */
 .ds-dd-item[data-selected] {
   --_bg: var(--color-background-selected-default);
-  --_text: var(--color-text-core);
+  --_text: var(--component-color-text-dropdown-item-selected);
 }
 .ds-dd-item:is([data-active], [data-force-state='hover']):not([data-disabled]) {
   --_bg: var(--color-background-neutral-transparent-hover);

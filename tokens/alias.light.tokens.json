@@ -264,10 +264,12 @@
           "$value": "{color.core.50}"
         },
         "hover": {
-          "$value": "{color.core.100}"
+          "$value": "{color.core.100}",
+          "$description": "Dark steps lighter than selected.default (was darker; pressed matched the surface). PJ 2026-12-15."
         },
         "pressed": {
-          "$value": "{color.core.200}"
+          "$value": "{color.core.200}",
+          "$description": "Dark steps lighter than selected.hover. PJ 2026-12-15."
         }
       },
       "accent": {
@@ -810,6 +812,10 @@
         },
         "navlink-header": {
           "$value": "{color.info.200}"
+        },
+        "dropdown-item-selected": {
+          "$value": "{color.core.500}",
+          "$description": "Selected row text. Light = text.core. Dark uses core-200 so it keeps 4.5:1 on the lighter dark selected hover (core-300 would drop to 3.2:1)."
         }
       }
     }

@@ -166,7 +166,8 @@
   "component.color.background.toast-stack-overlay": "#FFFFFF80",
   "component.color.text.navlink-inactive": "#E6E6E6",
   "component.color.text.navlink-active": "#1A2D36",
-  "component.color.text.navlink-header": "#BBE0FF"
+  "component.color.text.navlink-header": "#BBE0FF",
+  "component.color.text.dropdown-item-selected": "#0058DB"
  },
  "dark": {
   "color.background.page": "#162830",
@@ -210,8 +211,8 @@
   "color.background.pending.default": "#E17017",
   "color.background.pending.strong": "#B04D00",
   "color.background.selected.default": "#324D5A",
-  "color.background.selected.hover": "#233A45",
-  "color.background.selected.pressed": "#1A2D36",
+  "color.background.selected.hover": "#456372",
+  "color.background.selected.pressed": "#5B7A89",
   "color.background.accent.1": "#1B0DA1",
   "color.background.accent.2": "#782A25",
   "color.background.accent.3": "#003B3B",
@@ -335,6 +336,7 @@
   "component.color.background.toast-stack-overlay": "#1A2D3680",
   "component.color.text.navlink-inactive": "#E6E6E6",
   "component.color.text.navlink-active": "#1A2D36",
-  "component.color.text.navlink-header": "#BBE0FF"
+  "component.color.text.navlink-header": "#BBE0FF",
+  "component.color.text.dropdown-item-selected": "#C7DDFC"
  }
 }

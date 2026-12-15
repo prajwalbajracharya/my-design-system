@@ -734,6 +734,7 @@
   --component-color-text-navlink-inactive: var(--color-neutral-200);
   --component-color-text-navlink-active: var(--color-neutral-tint-900);
   --component-color-text-navlink-header: var(--color-info-200);
+  --component-color-text-dropdown-item-selected: var(--color-core-500);
 }
 
 :root[data-theme="dark"], [data-theme="dark"] {
@@ -779,8 +780,8 @@
   --color-background-pending-default: var(--color-pending-400);
   --color-background-pending-strong: var(--color-pending-600);
   --color-background-selected-default: var(--color-neutral-tint-700);
-  --color-background-selected-hover: var(--color-neutral-tint-800);
-  --color-background-selected-pressed: var(--color-neutral-tint-900);
+  --color-background-selected-hover: var(--color-neutral-tint-600);
+  --color-background-selected-pressed: var(--color-neutral-tint-500);
   --color-background-accent-1: var(--color-lavender-900);
   --color-background-accent-2: var(--color-blush-900);
   --color-background-accent-3: var(--color-teal-900);
@@ -923,6 +924,7 @@
   --component-color-text-navlink-inactive: var(--color-neutral-200);
   --component-color-text-navlink-active: var(--color-neutral-tint-900);
   --component-color-text-navlink-header: var(--color-info-200);
+  --component-color-text-dropdown-item-selected: var(--color-core-200);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -969,8 +971,8 @@
     --color-background-pending-default: var(--color-pending-400);
     --color-background-pending-strong: var(--color-pending-600);
     --color-background-selected-default: var(--color-neutral-tint-700);
-    --color-background-selected-hover: var(--color-neutral-tint-800);
-    --color-background-selected-pressed: var(--color-neutral-tint-900);
+    --color-background-selected-hover: var(--color-neutral-tint-600);
+    --color-background-selected-pressed: var(--color-neutral-tint-500);
     --color-background-accent-1: var(--color-lavender-900);
     --color-background-accent-2: var(--color-blush-900);
     --color-background-accent-3: var(--color-teal-900);
@@ -1113,6 +1115,7 @@
     --component-color-text-navlink-inactive: var(--color-neutral-200);
     --component-color-text-navlink-active: var(--color-neutral-tint-900);
     --component-color-text-navlink-header: var(--color-info-200);
+    --component-color-text-dropdown-item-selected: var(--color-core-200);
   }
 }
 
@@ -1907,7 +1910,7 @@
 /* ---------- States (order: rest, selected, active/hover, pressed, disabled) ---------- */
 .ds-dd-item[data-selected] {
   --_bg: var(--color-background-selected-default);
-  --_text: var(--color-text-core);
+  --_text: var(--component-color-text-dropdown-item-selected);
 }
 .ds-dd-item:is([data-active], [data-force-state='hover']):not([data-disabled]) {
   --_bg: var(--color-background-neutral-transparent-hover);
@@ -2131,15 +2134,15 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 <tr>
 <td><strong>Status</strong></td>
-<td>Draft (built from PJ&#39;s spec sheet, 2026-12-11; guesses marked)</td>
+<td>Draft (built from PJ&#39;s spec sheet, 2026-12-11; PJ decisions 2026-12-15; remaining guesses marked)</td>
 </tr>
 <tr>
 <td><strong>Version</strong></td>
-<td>0.1.0</td>
+<td>0.2.0</td>
 </tr>
 <tr>
 <td><strong>Last updated</strong></td>
-<td>2026-12-11</td>
+<td>2026-12-15</td>
 </tr>
 <tr>
 <td><strong>Figma</strong></td>
@@ -2347,8 +2350,8 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </tbody></table>
 <ul>
-<li><strong>Pending selection</strong>: Radio and Checkbox edit a draft; <strong>Apply</strong> commits it (<code>onValueChange</code>) and asks to close; <strong>Clear</strong> empties the draft (not committed until Apply) [needs input: should Clear commit immediately?]; <strong>Save as default</strong> passes the draft to <code>onSaveAsDefault</code>. Escape discards the draft.</li>
-<li><strong>Rows</strong>: hover / keyboard highlight = <code>background-neutral-transparent-hover</code>; pressed = <code>-pressed</code>. Selected = <code>background-selected-default</code> + <code>text-core</code> (hover <code>selected-hover</code>, pressed <code>selected-pressed</code>). Disabled = <code>text-disabled</code>, skipped by the keyboard.</li>
+<li><strong>Pending selection</strong>: Radio and Checkbox edit a draft; <strong>Apply</strong> commits it (<code>onValueChange</code>) and asks to close; <strong>Clear</strong> empties the draft; nothing changes until Apply (PJ, 2026-12-15); <strong>Save as default</strong> passes the draft to <code>onSaveAsDefault</code>. Escape discards the draft.</li>
+<li><strong>Rows</strong>: hover / keyboard highlight = <code>background-neutral-transparent-hover</code>; pressed = <code>-pressed</code>. Selected = <code>background-selected-default</code> + <code>component-color-text-dropdown-item-selected</code> (hover <code>selected-hover</code>, pressed <code>selected-pressed</code>). In dark mode hover and pressed step lighter (neutral-tint 600 / 500) and the selected text is core-200 (PJ, 2026-12-15). Disabled = <code>text-disabled</code>, skipped by the keyboard.</li>
 <li><strong>Keyboard highlight</strong> shows a 2px inset focus ring on the active row (pointer use shows the hover fill only).</li>
 <li><strong>Width</strong>: hugs content. Min 160, or 286 with a footer; never narrower than the trigger. Max is the larger of 320 and the trigger width; long labels truncate with an ellipsis and show the full text in a tooltip (native <code>title</code> for now [needs input: swap for the Tooltip component]).</li>
 <li><strong>Height</strong>: hugs content up to 400 (about 170 at the smallest with search). Beyond that only the list scrolls; search and footer stay pinned. While a list item is hidden below the footer, the footer shows a shadow (Overflow=Yes).</li>
@@ -2518,7 +2521,7 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <li><strong>Keyboard</strong>: ↓ / ↑ move (skipping disabled rows), PageDown / PageUp jump 10, Home / End go to the first / last (list focus; in the search field they move the caret), typing letters jumps to matching options (list focus), Enter picks (Single) or selects / toggles (Radio / Checkbox), Space does the same in the list, Escape asks to close, Tab reaches the footer buttons.</li>
 <li><strong>Empty state</strong> &quot;No results&quot; is a <code>role=&quot;status&quot;</code> message.</li>
 <li><strong>Focus on open</strong> moves to the search field (or list); the trigger returns focus on close.</li>
-<li><strong>Contrast</strong>: selected text <code>text-core</code> on <code>background-selected-default</code> 5.8:1 light; footer buttons follow Button. Border is decorative (shadow + border define the edge).</li>
+<li><strong>Contrast</strong>: selected text on <code>background-selected-default</code> 5.8:1 light; dark core-200 on neutral-tint-700 6.5:1, on hover (600) 4.6:1, on pressed (500) 3.3:1 (momentary); footer buttons follow Button. Border is decorative (shadow + border define the edge).</li>
 <li><strong>Forced colours</strong>: selected row uses Highlight, border CanvasText.</li>
 <li>Tested in Storybook with the a11y addon set to fail on violations.</li>
 </ul>
@@ -2548,6 +2551,11 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 </tr>
 </thead>
 <tbody><tr>
+<td>0.2.0</td>
+<td>2026-12-15</td>
+<td>PJ decisions: dark selected hover / pressed step lighter (alias change) with core-200 selected text (new <code>component.color.text.dropdown-item-selected</code>); Clear stays draft-only.</td>
+</tr>
+<tr>
 <td>0.1.0</td>
 <td>2026-12-11</td>
 <td>First build from PJ&#39;s spec sheet. Public <code>Dropdown</code>, <code>DropdownPanel</code>, <code>DropdownFooter</code>; internal list item and temporary search field. New dropdown, elevation and shadow tokens.</td>
@@ -2556,7 +2564,8 @@ h3 { font: var(--text-style-titling-title-sm-font); margin: var(--space-stack-xl
 <h3>Before publishing checklist</h3>
 <ul>
 <li><input disabled="" type="checkbox"> Shadow (Shadow/Floating, Shadow/Scroll/Bottom) and border colour confirmed.</li>
-<li><input disabled="" type="checkbox"> Clear behaviour confirmed (draft only, or commit).</li>
+<li><input checked="" disabled="" type="checkbox"> Clear behaviour confirmed (draft only).</li>
+<li><input checked="" disabled="" type="checkbox"> Dark selected hover / pressed fixed.</li>
 <li><input disabled="" type="checkbox"> Density 0 row height confirmed.</li>
 <li><input disabled="" type="checkbox"> Search stand-in replaced by the Search component.</li>
 <li><input disabled="" type="checkbox"> Tooltip for truncated labels.</li>

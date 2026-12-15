@@ -190,6 +190,7 @@
   --component-color-text-navlink-inactive: var(--color-neutral-200);
   --component-color-text-navlink-active: var(--color-neutral-tint-900);
   --component-color-text-navlink-header: var(--color-info-200);
+  --component-color-text-dropdown-item-selected: var(--color-core-500);
 }
 
 :root[data-theme="dark"], [data-theme="dark"] {
@@ -235,8 +236,8 @@
   --color-background-pending-default: var(--color-pending-400);
   --color-background-pending-strong: var(--color-pending-600);
   --color-background-selected-default: var(--color-neutral-tint-700);
-  --color-background-selected-hover: var(--color-neutral-tint-800);
-  --color-background-selected-pressed: var(--color-neutral-tint-900);
+  --color-background-selected-hover: var(--color-neutral-tint-600);
+  --color-background-selected-pressed: var(--color-neutral-tint-500);
   --color-background-accent-1: var(--color-lavender-900);
   --color-background-accent-2: var(--color-blush-900);
   --color-background-accent-3: var(--color-teal-900);
@@ -379,6 +380,7 @@
   --component-color-text-navlink-inactive: var(--color-neutral-200);
   --component-color-text-navlink-active: var(--color-neutral-tint-900);
   --component-color-text-navlink-header: var(--color-info-200);
+  --component-color-text-dropdown-item-selected: var(--color-core-200);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -425,8 +427,8 @@
     --color-background-pending-default: var(--color-pending-400);
     --color-background-pending-strong: var(--color-pending-600);
     --color-background-selected-default: var(--color-neutral-tint-700);
-    --color-background-selected-hover: var(--color-neutral-tint-800);
-    --color-background-selected-pressed: var(--color-neutral-tint-900);
+    --color-background-selected-hover: var(--color-neutral-tint-600);
+    --color-background-selected-pressed: var(--color-neutral-tint-500);
     --color-background-accent-1: var(--color-lavender-900);
     --color-background-accent-2: var(--color-blush-900);
     --color-background-accent-3: var(--color-teal-900);
@@ -569,5 +571,6 @@
     --component-color-text-navlink-inactive: var(--color-neutral-200);
     --component-color-text-navlink-active: var(--color-neutral-tint-900);
     --component-color-text-navlink-header: var(--color-info-200);
+    --component-color-text-dropdown-item-selected: var(--color-core-200);
   }
 }
