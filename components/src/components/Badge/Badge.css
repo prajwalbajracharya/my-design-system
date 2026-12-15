@@ -1,14 +1,14 @@
 /* Badge. Tokens only. Colours come from the shared tone (src/internal/BadgeTone/BadgeTone.css).
    Sizes measured from one 2x screenshot (no Figma file): Standard 26px tall, Compact 20px.
-   Candidate component tokens live here as --ds-badge-* until PJ confirms them (then they move to component.tokens.json).
+   Candidate component tokens live here as --ds-badge-* (sizes confirmed by PJ 2026-12-11; can move to component.tokens.json).
    Figma strokes sit inside the box, so padding subtracts the 1px border to keep Figma's outer size. */
 
 .ds-badge {
   /* Standard (default) */
   --ds-badge-padding-block: var(--space-0-25);       /* 4px: 4 + 18 line + 4 = 26px */
-  --ds-badge-padding-inline: var(--space-inset-sm);  /* 8px (guess, measured ~8) */
-  --ds-badge-gap: var(--space-inline-xs);            /* 4px (guess, measured 6-8 glyph to text) */
-  --ds-badge-icon-size: var(--size-200);             /* 16px (guess, glyph measured 13px) */
+  --ds-badge-padding-inline: var(--space-inset-sm);  /* 8px (confirmed) */
+  --ds-badge-gap: var(--space-inline-xs);            /* 4px (confirmed) */
+  --ds-badge-icon-size: var(--size-200);             /* 16px (confirmed) */
   --ds-badge-radius: var(--corner-radius-200);       /* 4px */
 
   display: inline-flex;
@@ -28,9 +28,9 @@
 
 .ds-badge--compact {
   --ds-badge-padding-block: var(--space-0-125);      /* 2px: 2 + 16 line + 2 = 20px */
-  --ds-badge-padding-inline: var(--space-inset-xs);  /* 4px (guess, measured 5-7) */
-  --ds-badge-gap: var(--space-inline-xs);            /* 4px (guess) */
-  --ds-badge-icon-size: var(--icon-size-100);        /* 12px (guess, glyph measured 7.5-8px) */
+  --ds-badge-padding-inline: var(--space-inset-xs);  /* 4px (confirmed) */
+  --ds-badge-gap: var(--space-inline-xs);            /* 4px (confirmed) */
+  --ds-badge-icon-size: var(--icon-size-100);        /* 12px (confirmed) */
 
   font: var(--text-style-label-sm-regular-font);
   letter-spacing: var(--text-style-label-sm-regular-letter-spacing);
