@@ -41,3 +41,7 @@ export { TextInput } from './components/TextInput/TextInput';
 export type { TextInputProps } from './components/TextInput/TextInput';
 export { Textarea } from './components/Textarea/Textarea';
 export type { TextareaProps } from './components/Textarea/Textarea';
+export { ProgressBar } from './components/ProgressBar/ProgressBar';
+export type { ProgressBarProps, ProgressBarSemantic, ProgressBarSize, ProgressBarLabelLayout, ProgressBarAction } from './components/ProgressBar/ProgressBar';
+export { Stepper } from './components/Stepper/Stepper';
+export type { StepperProps, StepperStep, StepperStatusLabels } from './components/Stepper/Stepper';

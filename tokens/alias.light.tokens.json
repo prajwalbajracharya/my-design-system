@@ -595,7 +595,7 @@
           "$value": "{color.ai.100}"
         },
         "stepper-segment-current": {
-          "$value": "{color.core.300}"
+          "$value": "{color.core.200}"
         },
         "field-focus-halo": {
           "$value": "{color.core.500}",
