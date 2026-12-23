@@ -2379,6 +2379,20 @@
    "usage": "Component token: background step indicator upcoming. Use only inside that component. Same light grey in dark mode for now (open question)."
   },
   {
+   "var": "--component-color-background-date-range",
+   "layer": "component",
+   "type": "color",
+   "light": {
+    "ref": "{color.core.100}",
+    "value": "#E5EFFF"
+   },
+   "dark": {
+    "ref": "{color.core.900}",
+    "value": "#00265F"
+   },
+   "usage": "Component token: background date range. Use only inside that component. Band behind the days between the start and end of a date range. Light measured (core-100); dark is a guess."
+  },
+  {
    "var": "--component-color-background-toast-stack-overlay",
    "layer": "component",
    "type": "color",
@@ -7909,6 +7923,314 @@
    },
    "dark": null,
    "usage": "Component token: dropdown footer gap. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-cell-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.750}",
+    "value": "44px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker cell size. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-day-size",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.700}",
+    "value": "40px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker day size. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-range-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.200}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker range corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-header-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.700}",
+    "value": "40px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker header height. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-weekday-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.750}",
+    "value": "44px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker weekday height. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-panel-padding",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker panel padding. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-panel-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker panel gap. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-panel-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.400}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker panel corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-title-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-75}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker title gap. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-entry-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-75}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker entry gap. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-calendar-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-75}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker calendar gap. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-presets-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "284px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker presets width. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-presets-width-integrated",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "188px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker presets width integrated. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-presets-calendar-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1-5}",
+    "value": "24px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker presets calendar gap. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-footer-padding",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker footer padding. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-footer-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-75}",
+    "value": "12px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker footer gap. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-trigger-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.550}",
+    "value": "32px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker trigger height. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-trigger-padding-inline",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker trigger padding inline. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-trigger-gap",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker trigger gap. Use only inside that component."
+  },
+  {
+   "var": "--component-date-picker-modal-margin",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.1}",
+    "value": "16px"
+   },
+   "dark": null,
+   "usage": "Component token: date picker modal margin. Use only inside that component."
+  },
+  {
+   "var": "--component-time-picker-column-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "80px"
+   },
+   "dark": null,
+   "usage": "Component token: time picker column width. Use only inside that component."
+  },
+  {
+   "var": "--component-time-picker-list-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": null,
+    "value": "288px"
+   },
+   "dark": null,
+   "usage": "Component token: time picker list height. Use only inside that component."
+  },
+  {
+   "var": "--component-time-picker-item-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.600}",
+    "value": "36px"
+   },
+   "dark": null,
+   "usage": "Component token: time picker item height. Use only inside that component."
+  },
+  {
+   "var": "--component-time-picker-item-inset",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: time picker item inset. Use only inside that component."
+  },
+  {
+   "var": "--component-time-picker-item-corner-radius",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{corner-radius.200}",
+    "value": "4px"
+   },
+   "dark": null,
+   "usage": "Component token: time picker item corner radius. Use only inside that component."
+  },
+  {
+   "var": "--component-time-picker-footer-padding",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{space.0-5}",
+    "value": "8px"
+   },
+   "dark": null,
+   "usage": "Component token: time picker footer padding. Use only inside that component."
+  },
+  {
+   "var": "--component-time-picker-toggle-width",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.600}",
+    "value": "36px"
+   },
+   "dark": null,
+   "usage": "Component token: time picker toggle width. Use only inside that component."
+  },
+  {
+   "var": "--component-time-picker-toggle-divider-height",
+   "layer": "component",
+   "type": "dimension",
+   "light": {
+    "ref": "{size.300}",
+    "value": "20px"
+   },
+   "dark": null,
+   "usage": "Component token: time picker toggle divider height. Use only inside that component."
   },
   {
    "var": "--text-style-label-lg-font",

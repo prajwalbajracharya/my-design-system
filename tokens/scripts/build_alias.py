@@ -206,6 +206,7 @@ stepper-segment-fill      core.500 | core.300
 stepper-segment-upcoming  neutral.200 | neutral.700
 step-indicator-current    core.100 | core.900
 step-indicator-upcoming   neutral.100 | neutral.800
+date-range                core.100 | core.900
 toast-stack-overlay       mix(@background.surface.default,0.5)
 """,
 "component.color.text": """
@@ -240,6 +241,7 @@ DESC = {
  "color.background.selected.pressed": "Dark steps lighter than selected.hover. PJ 2026-12-15.",
  "component.color.text.dropdown-item-selected": "Selected row text. Light = text.core. Dark uses core-200 so it keeps 4.5:1 on the lighter dark selected hover (core-300 would drop to 3.2:1).",
  "component.color.border.dropdown": "1px inside border of the dropdown panel. Same step as border.neutral.subtle [needs input: exact Figma value].",
+ "component.color.background.date-range": "Band behind the days between the start and end of a date range. Light measured (core-100); dark is a guess.",
  "component.color.background.toast-stack-overlay": "Surface at 50%. Dark mode follows surface, as in the original.",
 }
 

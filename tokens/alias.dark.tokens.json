@@ -825,6 +825,10 @@
         "step-indicator-upcoming": {
           "$value": "{color.neutral.800}"
         },
+        "date-range": {
+          "$value": "{color.core.900}",
+          "$description": "Band behind the days between the start and end of a date range. Light measured (core-100); dark is a guess."
+        },
         "toast-stack-overlay": {
           "$value": "{color.background.surface.default}",
           "$extensions": {

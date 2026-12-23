@@ -461,4 +461,36 @@
   --component-dropdown-footer-padding-inline: var(--space-1);
   --component-dropdown-footer-gap: var(--space-0-5);
 
+  /* component/date-picker */
+  --component-date-picker-cell-size: var(--size-750);
+  --component-date-picker-day-size: var(--size-700);
+  --component-date-picker-range-corner-radius: var(--corner-radius-200);
+  --component-date-picker-header-height: var(--size-700);
+  --component-date-picker-weekday-height: var(--size-750);
+  --component-date-picker-panel-padding: var(--space-1);
+  --component-date-picker-panel-gap: var(--space-0-5);
+  --component-date-picker-panel-corner-radius: var(--corner-radius-400);
+  --component-date-picker-title-gap: var(--space-0-75);
+  --component-date-picker-entry-gap: var(--space-0-75);
+  --component-date-picker-calendar-gap: var(--space-0-75);
+  --component-date-picker-presets-width: 284px;
+  --component-date-picker-presets-width-integrated: 188px;
+  --component-date-picker-presets-calendar-gap: var(--space-1-5);
+  --component-date-picker-footer-padding: var(--space-1);
+  --component-date-picker-footer-gap: var(--space-0-75);
+  --component-date-picker-trigger-height: var(--size-550);
+  --component-date-picker-trigger-padding-inline: var(--space-0-5);
+  --component-date-picker-trigger-gap: var(--space-0-5);
+  --component-date-picker-modal-margin: var(--space-1);
+
+  /* component/time-picker */
+  --component-time-picker-column-width: 80px;
+  --component-time-picker-list-height: 288px;
+  --component-time-picker-item-height: var(--size-600);
+  --component-time-picker-item-inset: var(--space-0-5);
+  --component-time-picker-item-corner-radius: var(--corner-radius-200);
+  --component-time-picker-footer-padding: var(--space-0-5);
+  --component-time-picker-toggle-width: var(--size-600);
+  --component-time-picker-toggle-divider-height: var(--size-300);
+
 }

@@ -1,0 +1,54 @@
+/* Date Range Picker trigger. Tokens only. Measured from PJ's 2x screenshots: 32px high, 1px neutral-500 border, 4px corners,
+   8px padding and gaps, 18px calendar icon and chevron, text 14. Quiet grey fill while open. */
+
+.ds-date-range-picker { display: inline-block; max-width: 100%; }
+
+.ds-date-range-picker__trigger {
+  --_tint: var(--color-background-transparent);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--component-date-picker-trigger-gap);
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--component-date-picker-trigger-height);
+  margin: var(--space-0);
+  padding-block: var(--space-0);
+  padding-inline: var(--component-date-picker-trigger-padding-inline);
+  border: var(--border-width-standard) solid var(--color-border-input-default);
+  border-radius: var(--corner-radius-200);
+  /* The state tint sits on top of the solid field colour, so the button also works on a grey page. */
+  background: linear-gradient(var(--_tint), var(--_tint)) var(--color-background-input-default);
+  color: var(--color-text-default);
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-date-range-picker__text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ds-date-range-picker__icon { display: inline-flex; flex: none; color: var(--color-icon-default); }
+.ds-date-range-picker__icon svg { width: var(--icon-size-200); height: var(--icon-size-200); }
+
+.ds-date-range-picker__trigger:hover,
+.ds-date-range-picker__trigger[data-force-state='hover'] { border-color: var(--color-border-input-hover); --_tint: var(--color-background-neutral-transparent-hover); }
+.ds-date-range-picker__trigger[aria-expanded='true'],
+.ds-date-range-picker__trigger[data-force-state='open'] { --_tint: var(--color-background-neutral-transparent-hover); }
+.ds-date-range-picker__trigger:active,
+.ds-date-range-picker__trigger[data-force-state='pressed'] { --_tint: var(--color-background-neutral-transparent-pressed); }
+.ds-date-range-picker__trigger:focus { outline: none; }
+.ds-date-range-picker__trigger:focus-visible,
+.ds-date-range-picker__trigger[data-force-state='focused'] {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: var(--component-button-focus-ring-offset);
+}
+.ds-date-range-picker__trigger:disabled {
+  border-color: var(--component-color-border-control-disabled);
+  background: var(--color-background-input-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.ds-date-range-picker__trigger:disabled .ds-date-range-picker__icon { color: var(--color-icon-disabled); }
+
+@media (forced-colors: active) {
+  .ds-date-range-picker__trigger { border-color: ButtonText; }
+  .ds-date-range-picker__trigger:disabled { border-color: GrayText; }
+}

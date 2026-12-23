@@ -1,0 +1,63 @@
+/* Calendar panel (internal). Tokens only. Measured from PJ's 2x screenshots: 16px padding, title 16/20, 40px fields
+   (32px in the integrated layout) with a "-" between, calendar, then a 72px footer with Cancel and Apply. */
+
+.ds-calendar-panel { width: max-content; max-width: 100%; }
+.ds-calendar-panel:focus { outline: none; }
+.ds-calendar-panel__main { display: flex; }
+.ds-calendar-panel__body {
+  box-sizing: border-box;
+  width: calc(7 * var(--component-date-picker-cell-size) + 2 * var(--component-date-picker-panel-padding));
+  max-width: 100%;
+  padding-block-start: var(--component-date-picker-panel-padding);
+  padding-inline: var(--component-date-picker-panel-padding);
+}
+.ds-calendar-panel__body[data-entries='none'] { padding-block-start: var(--space-0); }
+
+.ds-calendar-panel__title {
+  margin: var(--space-0);
+  margin-block-end: var(--component-date-picker-title-gap);
+  font: var(--text-style-label-lg-font);
+  letter-spacing: var(--text-style-label-lg-letter-spacing);
+  color: var(--color-text-default);
+}
+.ds-calendar-panel__entries {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--component-date-picker-entry-gap);
+  margin-block-end: var(--component-date-picker-calendar-gap);
+}
+/* The dash lines up with the middle of the box, below the label. */
+.ds-calendar-panel__dash {
+  display: grid;
+  align-items: center;
+  height: var(--component-field-height-standard);
+  margin-block-start: calc(var(--line-height-lead-02) + var(--component-field-label-gap));
+  font: var(--text-style-text-md-font);
+}
+[data-entries='compact'] .ds-calendar-panel__dash { height: var(--component-field-height-compact); margin-block-start: var(--space-0); }
+
+/* Integrated presets: column on the start side with a divider. */
+.ds-calendar-panel__presets {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--component-date-picker-presets-width-integrated);
+  border-inline-end: var(--border-width-standard) solid var(--component-color-border-divider);
+}
+.ds-calendar-panel__presets + .ds-calendar-panel__body {
+  width: calc(7 * var(--component-date-picker-cell-size) + var(--component-date-picker-presets-calendar-gap) + var(--component-date-picker-panel-padding));
+  padding-block-start: var(--space-0-75);
+  padding-inline-start: var(--component-date-picker-presets-calendar-gap);
+}
+
+.ds-calendar-panel__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--component-date-picker-footer-gap);
+  padding: var(--component-date-picker-footer-padding);
+  border-block-start: var(--border-width-standard) solid var(--component-color-border-divider);
+}
+
+/* In a centred modal a taller month would move the arrows under the finger, so room for six weeks is kept. */
+.ds-picker-modal .ds-calendar {
+  min-height: calc(var(--component-date-picker-header-height) + var(--component-date-picker-weekday-height) + 6 * var(--component-date-picker-cell-size));
+}

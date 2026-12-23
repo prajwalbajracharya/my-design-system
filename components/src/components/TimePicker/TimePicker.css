@@ -1,0 +1,4 @@
+/* Time Picker. The field box, Dropdown rows and time columns do the work. Tokens only. */
+.ds-time-picker .ds-time-picker__clear { color: var(--color-icon-subtle); --ds-icon-action-glyph: var(--icon-size-200); }
+/* About seven times at once, as drawn; the rest scrolls. */
+.ds-time-picker .ds-dropdown { max-height: calc(7 * var(--component-dropdown-item-height) + 2 * var(--component-dropdown-list-padding-block)); }

@@ -1,0 +1,97 @@
+/* Calendar (internal). Tokens only. Measured from PJ's 2x screenshots: 44px cells (7 = 308 wide), 40px day circles,
+   40px range band with 4px corners at the row ends, 14px subtle weekday names, 16px day numbers. */
+
+.ds-calendar { width: calc(7 * var(--component-date-picker-cell-size)); max-width: 100%; }
+
+.ds-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--component-date-picker-header-height);
+}
+.ds-calendar__month {
+  font: var(--text-style-label-lg-font);
+  letter-spacing: var(--text-style-label-lg-letter-spacing);
+  color: var(--color-text-default);
+}
+.ds-calendar__prev svg { transform: scaleX(-1); }
+[dir='rtl'] .ds-calendar__prev svg { transform: none; }
+[dir='rtl'] .ds-calendar__next svg { transform: scaleX(-1); }
+
+.ds-calendar__grid { width: 100%; table-layout: fixed; border-collapse: collapse; border-spacing: 0; }
+.ds-calendar__grid th {
+  height: var(--component-date-picker-weekday-height);
+  padding: var(--space-0);
+  text-align: center;
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  color: var(--color-text-subtle);
+}
+.ds-calendar__grid td {
+  position: relative;
+  height: var(--component-date-picker-cell-size);
+  padding: var(--space-0);
+  text-align: center;
+}
+
+/* Range band: behind the circles, continuous between days, rounded where a row (or the month) starts and ends. */
+.ds-calendar__grid td[data-band]::before {
+  content: '';
+  position: absolute;
+  inset-block: calc((var(--component-date-picker-cell-size) - var(--component-date-picker-day-size)) / 2);
+  inset-inline: var(--space-0);
+  background: var(--component-color-background-date-range);
+}
+.ds-calendar__grid td[data-band-first]::before {
+  border-start-start-radius: var(--component-date-picker-range-corner-radius);
+  border-end-start-radius: var(--component-date-picker-range-corner-radius);
+}
+.ds-calendar__grid td[data-band-last]::before {
+  border-start-end-radius: var(--component-date-picker-range-corner-radius);
+  border-end-end-radius: var(--component-date-picker-range-corner-radius);
+}
+.ds-calendar__grid td[data-band='start']::before { inset-inline-start: 50%; }
+.ds-calendar__grid td[data-band='end']::before { inset-inline-end: 50%; }
+
+.ds-calendar__day {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--component-date-picker-day-size);
+  max-width: 100%;
+  height: var(--component-date-picker-day-size);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: var(--border-width-none);
+  border-radius: var(--corner-radius-rounded);
+  background: var(--color-background-transparent);
+  color: var(--color-text-default);
+  font: var(--text-style-label-lg-regular-font);
+  letter-spacing: var(--text-style-label-lg-regular-letter-spacing);
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The whole 44px cell is the target, so there are no dead gaps between days. */
+.ds-calendar__day::after { content: ''; position: absolute; inset: calc(-1 * var(--space-0-125)); }
+
+.ds-calendar__day:hover, .ds-calendar__day[data-force-state='hover'] { background: var(--color-background-neutral-transparent-hover); }
+.ds-calendar__day:active, .ds-calendar__day[data-force-state='pressed'] { background: var(--color-background-neutral-transparent-pressed); }
+.ds-calendar__day[data-selected] { background: var(--color-background-core-strong); color: var(--color-text-on-strong); }
+.ds-calendar__day[data-selected]:hover, .ds-calendar__day[data-selected][data-force-state='hover'] { background: var(--color-background-core-strong-hover); }
+.ds-calendar__day[data-selected]:active, .ds-calendar__day[data-selected][data-force-state='pressed'] { background: var(--color-background-core-strong-pressed); }
+.ds-calendar__day[aria-disabled='true']:not([data-selected]) { background: var(--color-background-transparent); color: var(--color-text-disabled); cursor: not-allowed; }
+.ds-calendar__day:focus { outline: none; }
+.ds-calendar__day:focus-visible, .ds-calendar__day[data-force-state='focused'] {
+  z-index: 1;
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: var(--space-0);
+}
+.ds-calendar__day[data-selected]:focus-visible { outline-offset: var(--space-0-125); }
+
+@media (forced-colors: active) {
+  .ds-calendar__day[data-selected] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .ds-calendar__day[aria-disabled='true'] { color: GrayText; }
+  .ds-calendar__grid td[data-band]::before { border-block: var(--border-width-standard) solid Highlight; }
+}

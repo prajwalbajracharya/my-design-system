@@ -1,0 +1,61 @@
+/* Time columns (internal). Tokens only. Measured from PJ's screenshot: 80px columns with 1px dividers, 36px rows,
+   selected cell inset 8px with 4px corners, selected row centred, quiet grey footer with a compact Apply. */
+
+.ds-time-columns { width: max-content; }
+.ds-time-columns__columns { display: flex; }
+.ds-time-columns__column {
+  /* Space above the first and below the last row, so any row can sit in the middle. */
+  --_edge: calc((var(--component-time-picker-list-height) - var(--component-time-picker-item-height)) / 2);
+  position: relative;
+  box-sizing: border-box;
+  width: var(--component-time-picker-column-width);
+  height: var(--component-time-picker-list-height);
+  padding-block: var(--_edge);
+  padding-inline: var(--component-time-picker-item-inset);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.ds-time-columns__column::-webkit-scrollbar { display: none; }
+.ds-time-columns__column + .ds-time-columns__column { border-inline-start: var(--border-width-standard) solid var(--component-color-border-divider); }
+.ds-time-columns__column:focus { outline: none; }
+.ds-time-columns__column:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-thick));
+}
+
+.ds-time-columns__name {
+  position: absolute;
+  inset-block-start: var(--space-0-5);
+  inset-inline: var(--space-0);
+  text-align: center;
+  font: var(--text-style-text-sm-font);
+  letter-spacing: var(--text-style-text-sm-letter-spacing);
+  color: var(--color-text-subtle);
+}
+.ds-time-columns__item {
+  display: grid;
+  place-items: center;
+  height: var(--component-time-picker-item-height);
+  border-radius: var(--component-time-picker-item-corner-radius);
+  font: var(--text-style-label-md-regular-font);
+  letter-spacing: var(--text-style-label-md-regular-letter-spacing);
+  color: var(--color-text-default);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-time-columns__item:hover { background: var(--color-background-neutral-transparent-hover); }
+.ds-time-columns__item:active { background: var(--color-background-neutral-transparent-pressed); }
+.ds-time-columns__item[aria-selected='true'] { background: var(--color-background-selected-default); color: var(--component-color-text-dropdown-item-selected); }
+.ds-time-columns__item[aria-selected='true']:hover { background: var(--color-background-selected-hover); }
+
+.ds-time-columns .ds-time-columns__footer {
+  min-width: 0;
+  padding: var(--component-time-picker-footer-padding);
+  background: var(--color-background-neutral-transparent-hover);
+}
+
+@media (forced-colors: active) {
+  .ds-time-columns__item[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

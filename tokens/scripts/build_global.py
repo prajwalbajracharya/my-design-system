@@ -127,6 +127,24 @@ component = {
     ("empty-padding-block","{space.1-5}"),
     ("footer-min-width",284),("footer-padding-block","{space.0-75}"),("footer-padding-inline","{space.1}"),("footer-gap","{space.0-5}"),
   ],
+  # Date Picker / Date Range Picker (2026-12-23). Measured from PJ's 2x screenshots (desktop + responsive).
+  # A calendar is 7 cells of 44 = 308 wide. presets widths are raw: no global size is that large.
+  "date-picker": [
+    ("cell-size","{size.750}"),("day-size","{size.700}"),("range-corner-radius","{corner-radius.200}"),
+    ("header-height","{size.700}"),("weekday-height","{size.750}"),
+    ("panel-padding","{space.1}"),("panel-gap","{space.0-5}"),("panel-corner-radius","{corner-radius.400}"),
+    ("title-gap","{space.0-75}"),("entry-gap","{space.0-75}"),("calendar-gap","{space.0-75}"),
+    ("presets-width",284),("presets-width-integrated",188),("presets-calendar-gap","{space.1-5}"),
+    ("footer-padding","{space.1}"),("footer-gap","{space.0-75}"),
+    ("trigger-height","{size.550}"),("trigger-padding-inline","{space.0-5}"),("trigger-gap","{space.0-5}"),
+    ("modal-margin","{space.1}"),
+  ],
+  # Time Picker (2026-12-23). Column width and list height are raw: measured (81 x 286) and rounded to the grid.
+  "time-picker": [
+    ("column-width",80),("list-height",288),("item-height","{size.600}"),("item-inset","{space.0-5}"),
+    ("item-corner-radius","{corner-radius.200}"),("footer-padding","{space.0-5}"),
+    ("toggle-width","{size.600}"),("toggle-divider-height","{size.300}"),
+  ],
 }
 
 def num(v):

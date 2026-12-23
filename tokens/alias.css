@@ -188,6 +188,7 @@
   --component-color-background-stepper-segment-upcoming: var(--color-neutral-200);
   --component-color-background-step-indicator-current: var(--color-core-100);
   --component-color-background-step-indicator-upcoming: var(--color-neutral-100);
+  --component-color-background-date-range: var(--color-core-100);
   --component-color-background-toast-stack-overlay: color-mix(in srgb, var(--color-background-surface-default) 50%, transparent);
 
   /* component.color.text */
@@ -382,6 +383,7 @@
   --component-color-background-stepper-segment-upcoming: var(--color-neutral-700);
   --component-color-background-step-indicator-current: var(--color-core-900);
   --component-color-background-step-indicator-upcoming: var(--color-neutral-800);
+  --component-color-background-date-range: var(--color-core-900);
   --component-color-background-toast-stack-overlay: color-mix(in srgb, var(--color-background-surface-default) 50%, transparent);
 
   /* component.color.text */
@@ -577,6 +579,7 @@
     --component-color-background-stepper-segment-upcoming: var(--color-neutral-700);
     --component-color-background-step-indicator-current: var(--color-core-900);
     --component-color-background-step-indicator-upcoming: var(--color-neutral-800);
+    --component-color-background-date-range: var(--color-core-900);
     --component-color-background-toast-stack-overlay: color-mix(in srgb, var(--color-background-surface-default) 50%, transparent);
 
     /* component.color.text */

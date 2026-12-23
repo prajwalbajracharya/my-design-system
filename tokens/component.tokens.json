@@ -411,6 +411,96 @@
       "footer-gap": {
         "$value": "{space.0-5}"
       }
+    },
+    "date-picker": {
+      "$type": "dimension",
+      "cell-size": {
+        "$value": "{size.750}"
+      },
+      "day-size": {
+        "$value": "{size.700}"
+      },
+      "range-corner-radius": {
+        "$value": "{corner-radius.200}"
+      },
+      "header-height": {
+        "$value": "{size.700}"
+      },
+      "weekday-height": {
+        "$value": "{size.750}"
+      },
+      "panel-padding": {
+        "$value": "{space.1}"
+      },
+      "panel-gap": {
+        "$value": "{space.0-5}"
+      },
+      "panel-corner-radius": {
+        "$value": "{corner-radius.400}"
+      },
+      "title-gap": {
+        "$value": "{space.0-75}"
+      },
+      "entry-gap": {
+        "$value": "{space.0-75}"
+      },
+      "calendar-gap": {
+        "$value": "{space.0-75}"
+      },
+      "presets-width": {
+        "$value": "284px"
+      },
+      "presets-width-integrated": {
+        "$value": "188px"
+      },
+      "presets-calendar-gap": {
+        "$value": "{space.1-5}"
+      },
+      "footer-padding": {
+        "$value": "{space.1}"
+      },
+      "footer-gap": {
+        "$value": "{space.0-75}"
+      },
+      "trigger-height": {
+        "$value": "{size.550}"
+      },
+      "trigger-padding-inline": {
+        "$value": "{space.0-5}"
+      },
+      "trigger-gap": {
+        "$value": "{space.0-5}"
+      },
+      "modal-margin": {
+        "$value": "{space.1}"
+      }
+    },
+    "time-picker": {
+      "$type": "dimension",
+      "column-width": {
+        "$value": "80px"
+      },
+      "list-height": {
+        "$value": "288px"
+      },
+      "item-height": {
+        "$value": "{size.600}"
+      },
+      "item-inset": {
+        "$value": "{space.0-5}"
+      },
+      "item-corner-radius": {
+        "$value": "{corner-radius.200}"
+      },
+      "footer-padding": {
+        "$value": "{space.0-5}"
+      },
+      "toggle-width": {
+        "$value": "{size.600}"
+      },
+      "toggle-divider-height": {
+        "$value": "{size.300}"
+      }
     }
   }
 }
