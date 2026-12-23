@@ -1,0 +1,4 @@
+/* Date entry (internal). A field box plus a clear X that steps aside while the person types. Tokens only. */
+.ds-date-entry { flex: 1 1 0; }
+.ds-date-entry__clear { --ds-icon-action-glyph: var(--icon-size-200); }
+.ds-field-box:has(.ds-field-box__input:focus) .ds-date-entry__clear { display: none; }

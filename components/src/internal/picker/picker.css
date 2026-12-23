@@ -1,0 +1,79 @@
+/* Shared by Date Picker, Date Range Picker and Time Picker. Tokens only. */
+
+.ds-picker { position: relative; min-width: 0; }
+
+/* The popover is only a positioner: the panel inside draws the surface. */
+.ds-picker-popover {
+  position: fixed;
+  inset: auto;
+  width: max-content;
+  height: auto;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: var(--border-width-none);
+  overflow: visible;
+  background: var(--color-background-transparent);
+  color: inherit;
+}
+
+.ds-picker-modal {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--component-date-picker-modal-margin));
+  max-height: calc(100dvh - 2 * var(--component-date-picker-modal-margin));
+  margin: auto;
+  padding: var(--space-0);
+  border: var(--border-width-none);
+  border-radius: var(--component-date-picker-panel-corner-radius);
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* raised, not overlay: in dark mode the subtle text and dividers in a calendar are too faint on surface-overlay. */
+  background: var(--color-background-surface-raised);
+  color: var(--color-text-default);
+}
+.ds-picker-modal::backdrop { background: var(--color-background-overlay); }
+
+/* Floating surface shared by the calendar, preset and time panels (same look as Dropdown). */
+.ds-picker-surface {
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--component-dropdown-border-width) solid var(--component-color-border-dropdown);
+  border-radius: var(--component-date-picker-panel-corner-radius);
+  background: var(--color-background-surface-default);
+  color: var(--color-text-default);
+  box-shadow: 0 var(--component-elevation-floating-offset-y) var(--component-elevation-floating-blur) var(--color-shadow-floating);
+}
+.ds-picker-modal .ds-picker-surface { border: var(--border-width-none); box-shadow: none; background: var(--color-background-transparent); }
+
+/* Chevron at the end of a field (Date Picker, Time Picker list). Opens the panel by mouse; the field itself has the keyboard path. */
+.ds-picker-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: var(--component-time-picker-toggle-width);
+  margin: var(--space-0);
+  margin-inline-end: calc(-1 * var(--component-field-padding-inline));
+  padding: var(--space-0);
+  border: var(--border-width-none);
+  background: var(--color-background-transparent);
+  color: var(--color-icon-default);
+  cursor: pointer;
+}
+.ds-picker-toggle > svg { width: var(--icon-size-200); height: var(--icon-size-200); }
+.ds-picker-toggle:disabled { color: var(--color-icon-disabled); cursor: not-allowed; }
+.ds-picker-toggle--divided::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: var(--space-0);
+  width: var(--border-width-standard);
+  height: var(--component-time-picker-toggle-divider-height);
+  background: var(--component-color-border-divider);
+}
+
+@media (forced-colors: active) {
+  .ds-picker-surface { border-color: CanvasText; }
+  .ds-picker-toggle--divided::before { background: CanvasText; }
+}

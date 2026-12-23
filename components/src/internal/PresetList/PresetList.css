@@ -1,0 +1,16 @@
+/* Preset list (internal). Dropdown rows (40px, 16px padding) with 8px above and below. Tokens only. */
+.ds-preset-list { padding-block: var(--component-dropdown-list-padding-block); }
+.ds-preset-panel { width: var(--component-date-picker-presets-width); max-width: calc(100vw - 2 * var(--component-date-picker-panel-gap)); }
+
+.ds-preset-list .ds-dd-item[data-selected] .ds-dd-item__label { font: var(--text-style-label-md-font); letter-spacing: var(--text-style-label-md-letter-spacing); }
+.ds-preset-list .ds-dd-item__meta { display: inline-flex; color: inherit; }
+.ds-preset-list .ds-dd-item__meta svg { width: var(--icon-size-200); height: var(--icon-size-200); }
+[dir='rtl'] .ds-preset-list .ds-dd-item__meta svg { transform: scaleX(-1); }
+
+.ds-preset-list .ds-dd-item:hover:not(:active) { --_bg: var(--color-background-neutral-transparent-hover); }
+.ds-preset-list .ds-dd-item[data-selected]:hover:not(:active) { --_bg: var(--color-background-selected-hover); }
+.ds-preset-list .ds-dd-item:focus { outline: none; }
+.ds-preset-list .ds-dd-item:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-thick));
+}
