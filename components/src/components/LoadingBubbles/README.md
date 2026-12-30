@@ -9,7 +9,7 @@ Loading Bubbles are three dots whose sizes cycle large, medium, small to show th
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Loading Bubbles (run `npm run storybook` in `components/`) |
+| **Storybook** | Atoms / Loading Bubbles (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/LoadingBubbles/LoadingBubbles.tsx` · import `{ LoadingBubbles }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot of the full set (Size × Colour × Phase), no Figma file. Dot sizes and spacing were measured in pixels and match exactly: Standard 12/8/4, Compact 9/6/3, Ultra Compact 6/4/2. The dots sit in three fixed slots as wide as the large dot, spaced by the small dot, so their centres never move. Colours match the existing `component-color-background-loading-bubble-*` tokens. New tokens: `dot-size-50/75/350/400` (2/3/9/12px) and `component-loading-bubbles-*`.
@@ -114,7 +114,7 @@ Family page: **Status & Feedback Indicators** [needs input: or a "Loading" famil
 
 **Loading Bubbles** · 45 instances · Size × 3 · Colour × 5 · Phase × 3 · defaults: Standard, Neutral, animated (Phase 1 first).
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark (the Inverse rows sit on a strong fill). Live table on the review page and in Storybook (Components / Loading Bubbles / Component set). Columns: Instance · Size · Colour · Phase · Dots (slot 1/2/3). Rows ordered by size, then colour, then phase.
+Read the table as: one row per variant; the Instance column is the real component in light and dark (the Inverse rows sit on a strong fill). Live table on the review page and in Storybook (Atoms / Loading Bubbles / Component set). Columns: Instance · Size · Colour · Phase · Dots (slot 1/2/3). Rows ordered by size, then colour, then phase.
 
 ## 08 Accessibility
 

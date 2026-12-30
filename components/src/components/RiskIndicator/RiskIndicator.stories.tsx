@@ -4,7 +4,7 @@ import { expect } from 'storybook/test';
 import { RiskIndicator, RISK_LEVELS, RISK_SIZES, RISK_VARIANTS } from './RiskIndicator';
 
 const meta = {
-  title: 'Components/Risk Indicator',
+  title: 'Atoms/Risk Indicator',
   component: RiskIndicator,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

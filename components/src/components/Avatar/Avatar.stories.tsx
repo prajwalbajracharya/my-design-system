@@ -3,7 +3,7 @@ import { expect } from 'storybook/test';
 import { Avatar, AVATAR_SIZES, AVATAR_PX } from './Avatar';
 
 const meta = {
-  title: 'Components/Avatar',
+  title: 'Atoms/Avatar',
   component: Avatar,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

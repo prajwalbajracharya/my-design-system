@@ -13,7 +13,7 @@ const SEMANTIC_LABEL: Record<string, string> = {
 const SIZES: [BadgeSize, string][] = [['standard', 'Standard'], ['compact', 'Compact']];
 
 const meta = {
-  title: 'Components/Badge',
+  title: 'Atoms/Badge',
   component: Badge,
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },

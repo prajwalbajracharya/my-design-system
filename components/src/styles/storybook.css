@@ -7,4 +7,5 @@ body { margin: 0; }
   min-height: 100%;
   box-sizing: border-box;
 }
+.sb-main-fullscreen #storybook-root > .sb-theme-panel { min-height: 100vh; }
 .sb-theme-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }

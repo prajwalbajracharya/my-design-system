@@ -1,0 +1,70 @@
+/* Layout for Patterns and Kitchen Sink (Storybook only). Tokens only; there are no page-width or breakpoint tokens,
+   so widths are multiples of a size token and rows wrap on their own. */
+.ex {
+  display: grid;
+  gap: var(--space-stack-xl);
+  max-width: calc(var(--size-1100) * 7);
+  margin-inline: auto;
+  color: var(--color-text-default);
+}
+.ex--narrow { max-width: calc(var(--size-1100) * 4); }
+.ex h1, .ex h2, .ex h3, .ex p, .ex ul { margin: var(--space-0); }
+.ex ul { padding: var(--space-0); list-style: none; }
+.ex > *, .ex-card > *, .ex-columns > * { min-width: 0; }
+
+.ex-subtle { color: var(--color-text-subtle); }
+.ex-stack-xs { display: grid; gap: var(--space-stack-xs); }
+.ex-stack { display: grid; gap: var(--space-stack-md); justify-items: start; }
+.ex-stack--fill { justify-items: stretch; }
+.ex-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inline-sm) var(--space-inline-md); }
+.ex-row--between { justify-content: space-between; }
+.ex-row--end { justify-content: flex-end; }
+.ex-row--fields { align-items: flex-end; }
+.ex-grow { flex: 1 1 var(--size-1100); min-width: 0; }
+.ex-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-1100) * 2)), 1fr)); gap: var(--space-stack-lg); align-items: start; }
+
+.ex-card {
+  display: grid;
+  gap: var(--space-stack-lg);
+  padding: var(--space-inset-xl);
+  border: var(--border-width-standard) solid var(--color-border-neutral-subtle);
+  border-radius: var(--corner-radius-400);
+  background: var(--color-background-surface-default);
+}
+.ex-fieldset { display: grid; gap: var(--space-stack-md); justify-items: start; min-width: 0; margin: var(--space-0); padding: var(--space-0); border: var(--border-width-none); }
+.ex-fieldset > legend { margin-block-end: var(--space-stack-md); padding: var(--space-0); }
+.ex-nested { display: grid; gap: var(--space-stack-sm); padding-inline-start: var(--space-inset-xl); }
+
+/* Holds the height of the Action Bar, so rows don't jump when it appears. */
+.ex-toolbar { min-height: var(--size-700); }
+/* Lines up with the row checkboxes below. */
+.ex-select-all { padding-inline-start: var(--space-inset-sm); }
+
+.ex-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-inline-sm) var(--space-inline-lg);
+  padding: var(--space-inset-md) var(--space-inset-sm);
+  border-block-start: var(--border-width-standard) solid var(--color-border-neutral-subtle);
+}
+.ex-list > li[data-selected="true"] { background: var(--color-background-selected-default); }
+
+.ex-uses { display: grid; gap: var(--space-stack-xs); padding-block-start: var(--space-stack-lg); border-block-start: var(--border-width-standard) solid var(--color-border-neutral-subtle); color: var(--color-text-default); }
+.ex-uses ul { display: flex; flex-wrap: wrap; gap: var(--space-stack-xs) var(--space-inline-lg); }
+
+/* Fixed, so a scrolling container can't clip it; MenuButton sets the position. */
+.ex-menu { position: fixed; z-index: 1; }
+
+.ex-table-wrap { overflow-x: auto; }
+.ex-table-wrap:focus-visible { outline: var(--border-width-thick) solid var(--color-border-focus); }
+.ex-table { width: 100%; border-collapse: collapse; font: var(--text-style-text-md-font); }
+.ex-table th, .ex-table td { padding: var(--space-inset-sm); border-block-end: var(--border-width-standard) solid var(--color-border-neutral-subtle); text-align: start; white-space: nowrap; }
+/* The checkbox column takes only the width it needs. */
+.ex-table thead td:first-child { width: var(--size-700); }
+.ex-table thead th { font: var(--text-style-label-md-strong-font); }
+.ex-table tbody th { font: var(--text-style-text-md-font); }
+.ex-table tr[data-selected="true"] { background: var(--color-background-selected-default); }
+.ex-table__name { display: flex; align-items: center; gap: var(--space-inline-sm); min-height: var(--size-500); }
+.ex-table__name[data-level="2"] { padding-inline-start: var(--space-2); }
+.ex-table__name[data-level="3"] { padding-inline-start: var(--space-4); }

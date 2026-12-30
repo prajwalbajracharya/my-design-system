@@ -1,0 +1,4 @@
+.ex--wide { max-width: none; }
+/* Variant grids can be wider than the page: each scrolls on its own. */
+.ac-preview { overflow-x: auto; padding: var(--space-inset-xs); }
+.ac-preview:focus-visible { outline: var(--border-width-thick) solid var(--color-border-focus); }

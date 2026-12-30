@@ -3,7 +3,7 @@ import { expect, fn, userEvent } from 'storybook/test';
 import { Tag } from './Tag';
 
 const meta = {
-  title: 'Components/Tag',
+  title: 'Atoms/Tag',
   component: Tag,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

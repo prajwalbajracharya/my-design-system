@@ -6,7 +6,7 @@ const three = [{ name: 'Ana Bell' }, { name: 'Ben Okafor' }, { name: 'Chen Li' }
 const five = [...three, { name: 'Dana Ruiz' }, { name: 'Eli Stone' }];
 
 const meta = {
-  title: 'Components/Avatar Group',
+  title: 'Molecules/Avatar Group',
   component: AvatarGroup,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

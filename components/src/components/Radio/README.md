@@ -9,7 +9,7 @@ A Radio lets a person pick exactly one option from a short list. Radios always c
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Radio; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
+| **Storybook** | Atoms / Radio; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Radio/Radio.tsx` · import `{ Radio }` from the package |
 
 > **Where the design came from.** The public Radio panel in the first screenshot was blank, so only the hidden base set (Selected No / Yes × 5 states) was available. Ring, dot, halo, focus ring and colours were measured from it and match exactly in light mode. The label and secondary text layout is copied from Checkbox *(needs input: confirm the public Radio set looks like Checkbox)*.

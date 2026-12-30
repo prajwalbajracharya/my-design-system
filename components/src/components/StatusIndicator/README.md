@@ -9,7 +9,7 @@ A Status Indicator shows the state of an item (a job, a service, an order) as a 
 | **Version** | 0.1.1 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Status Indicator (run `npm run storybook` in `components/`) |
+| **Storybook** | Atoms / Status Indicator (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/StatusIndicator/StatusIndicator.tsx` · import `{ StatusIndicator }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot of the full set (Type × Size/background × Semantic), no Figma file. Text sizes, dot (6px), icon glyphs (15px and 10px) and the compact pill (16px tall) were measured. Three colours match the screenshot exactly; Warning and Neutral were darkened one step for contrast (see 05). Gaps are mapped to the nearest token *(guess)*. Candidate component tokens sit in `StatusIndicator.css` as `--ds-status-*`.
@@ -114,7 +114,7 @@ Family page: **Status & Feedback Indicators**.
 
 **Status Indicator** · 30 instances · Type × 2 · Size/background × 3 (Standard/no bg, Compact/no bg, Compact/has bg) · Semantic × 5 · defaults: Dot, Standard, no bg, Neutral.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Status Indicator / Component set). Columns: Instance · Type · Size · Has bg · Semantic · Label. Rows ordered by type, then size/background, then semantic.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Atoms / Status Indicator / Component set). Columns: Instance · Type · Size · Has bg · Semantic · Label. Rows ordered by type, then size/background, then semantic.
 
 ## 08 Accessibility
 

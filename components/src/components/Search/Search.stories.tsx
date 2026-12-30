@@ -4,7 +4,7 @@ import { Fragment, useRef, useState, type CSSProperties } from 'react';
 import { Search, type SearchProps } from './Search';
 
 const meta = {
-  title: 'Components/Search',
+  title: 'Molecules/Search',
   component: Search,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },

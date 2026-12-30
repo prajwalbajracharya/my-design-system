@@ -9,7 +9,7 @@ A Checkbox lets a person select any number of options from a list, or turn on on
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Checkbox; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
+| **Storybook** | Atoms / Checkbox; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Checkbox/Checkbox.tsx` · import `{ Checkbox }` from the package |
 
 > **Where the sizes came from.** Two 2x screenshots: the public set (Unselected / Selected / Indeterminate × 5 states, with label and secondary text) and the hidden base set (the bare box). Box, border, halo, focus ring and colours were measured from pixels; every colour matches the screenshot exactly in light mode. Corner radius, icon drawing, gap to text and dark-mode values were guesses; PJ accepted them as final on 2026-12-11.

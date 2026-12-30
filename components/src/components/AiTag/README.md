@@ -9,7 +9,7 @@ An AI Tag shows a tag that AI proposed, on the AI gradient. It comes in three ty
 | **Version** | 0.1.2 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / AI Tag (run `npm run storybook` in `components/`) |
+| **Storybook** | Molecules / AI Tag (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/AiTag/AiTag.tsx` · import `{ AiTag }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (Suggested, Choice, Loading), no Figma file. Height (24px), gradient, divider and loader colours match existing tokens exactly (`color-gradient-ai-background-subtle-*`, `component-color-border-divider-ai`, `component-color-background-loading-bubble-ai`). Padding, gaps and icon sizes are mapped to the nearest token, marked *(guess)* where unclear. No hover/pressed/focus states were in the set; PJ decided (2026-12-11) they work like the Input Chip's X and apply only to the check and cross buttons. Candidate component tokens sit in `AiTag.css` as `--ds-ai-tag-*`.
@@ -108,7 +108,7 @@ Family page: **Tags & Chips** [needs input: confirm family name].
 
 **AI Tag** · 3 instances · Type × 3 · default: Suggested.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / AI Tag / Component set). Columns: Instance · Type · Has icon · Label · Trailing.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Molecules / AI Tag / Component set). Columns: Instance · Type · Has icon · Label · Trailing.
 
 **Supporting components** · `.icon-action` (20px, solid fills, same states as the Input Chip X) (not published) and the public **Loading Bubbles** (Ultra Compact, AI colour).
 

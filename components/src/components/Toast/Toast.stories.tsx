@@ -6,7 +6,7 @@ import { Button } from '../Button/Button';
 const action = (label: string) => <Button variant="secondary-subtle" size="compact">{label}</Button>;
 
 const meta = {
-  title: 'Components/Toast',
+  title: 'Organisms/Toast',
   component: Toast,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

@@ -5,7 +5,7 @@ import { Button, type ButtonSize, type ButtonVariant, type IconLayout } from './
 import { StarIcon } from '../../icons/StarIcon';
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Atoms/Button',
   component: Button,
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },

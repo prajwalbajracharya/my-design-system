@@ -9,7 +9,7 @@ A Risk Indicator shows a risk level as a letter in a circle: H (High), M (Modera
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Risk Indicator (run `npm run storybook` in `components/`) |
+| **Storybook** | Atoms / Risk Indicator (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/RiskIndicator/RiskIndicator.tsx` · import `{ RiskIndicator }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (Size × Risk × Type), no Figma file. Circle sizes (16/20/24/28/36), ring widths and letter sizes were measured; Subtle ring colours match tokens exactly. NA letter size was a best guess, accepted as final on 2026-12-11. Prominent fills are one step darker than the screenshot (see 05). Candidate component tokens sit in `RiskIndicator.css` as `--ds-risk-*`.
@@ -95,7 +95,7 @@ Family page: **Status & Feedback Indicators**.
 
 **Risk Indicator** · 40 instances · Size × 5 · Type × 2 · Risk × 4 · default: Subtle, MD.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Risk Indicator / Component set). Columns: Instance · Size · Type · Risk · Letter.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Atoms / Risk Indicator / Component set). Columns: Instance · Size · Type · Risk · Letter.
 
 ## 08 Accessibility
 

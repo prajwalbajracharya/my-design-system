@@ -4,7 +4,7 @@ import { Fragment, type CSSProperties } from 'react';
 import { Link, type LinkSize, type LinkVariant } from './Link';
 
 const meta = {
-  title: 'Components/Link',
+  title: 'Atoms/Link',
   component: Link,
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },

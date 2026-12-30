@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { StartHere } from './StartHere';
+
+<Meta title="Kitchen Sink/Introduction" />
+
+# Kitchen Sink
+
+The Kitchen Sink shows the components working together. **Atoms**, **Molecules** and **Organisms** document each component on its own; this section answers the questions that only show up in combination: how the parts compose into a real screen, how they behave when someone uses several at once, and whether every component still looks right next to the others.
+
+Everything here is built from this system's components, and every colour, text style and surface comes from the tokens (see **Foundations**). No hard-coded values.
+
+## Start here
+
+<StartHere />
+
+## How to read this section
+
+- **Scenarios** are small, realistic screens with working state. Use them to judge composition: spacing between components, which variants sit well together, and how interactions flow across components. Each scenario lists the components it uses at the bottom, linked to their docs.
+- **All Components** is generated from the existing stories, so it is always complete and never needs editing when a component changes. Use it to compare components side by side and to spot a variant that looks out of place.
+- **Patterns**, in its own section, sit between the two: one recurring task, such as filtering a list, solved once.
+- To change how a single component behaves, go to its own page; the Kitchen Sink only uses components, it never redefines them.
+
+## Rules for this section
+
+- **System components only.** If a screen needs a component that doesn't exist yet, the scenario says so under "Waiting for a component" and leaves that part out.
+- **Tokens only.** Colours, typography and spacing use the tokens and `.type-*` classes. Never raw hex values or inline colours.
+- **New component?** Decide where it belongs in the scenarios when you add it. It shows up in **All Components** on its own, but a scenario only changes when someone puts the component there.
+
+For the details of one component, open its docs page, for example [Button](./?path=/docs/atoms-button--docs) or [Action Bar](./?path=/docs/organisms-action-bar--docs).

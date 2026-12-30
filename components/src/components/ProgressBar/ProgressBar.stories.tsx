@@ -7,7 +7,7 @@ import { EXAMPLES } from './examples';
 const pad: CSSProperties = { padding: 'var(--space-inset-xl)', maxWidth: 360 };
 
 const meta = {
-  title: 'Components/Progress Bar',
+  title: 'Molecules/Progress Bar',
   component: ProgressBar,
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },

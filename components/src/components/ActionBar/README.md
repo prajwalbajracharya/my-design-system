@@ -9,7 +9,7 @@ An Action Bar appears while items are selected in a list, table or grid. It show
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-07 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Action Bar (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
+| **Storybook** | Organisms / Action Bar (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/ActionBar/ActionBar.tsx` · import `{ ActionBar }` from the package |
 
 > **Where the sizes came from.** One screenshot, no Figma file and no hidden/base set. Every size and colour was inferred and mapped to the nearest existing token, marked *[guess]* below. They are kept as `--ds-action-bar-*` properties at the top of `ActionBar.css` (candidate component tokens) so this component doesn't touch the generated token files yet. Once approved they move to `component.tokens.json` / the alias files.

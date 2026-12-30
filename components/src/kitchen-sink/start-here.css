@@ -1,0 +1,18 @@
+/* Kitchen Sink introduction cards (Storybook only). Tokens only. */
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-1100) * 2)), 1fr)); gap: var(--space-stack-lg); margin: var(--space-0); padding: var(--space-0); list-style: none; }
+.sh-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--space-inset-lg);
+  border: var(--border-width-standard) solid var(--color-border-neutral-subtle);
+  border-radius: var(--corner-radius-400);
+  background: var(--color-background-surface-default);
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+.sh-card:hover { border-color: var(--color-border-neutral-strong); }
+.sh-card:focus-visible { outline: var(--border-width-thick) solid var(--color-border-focus); }
+.sh-card__text { color: var(--color-text-subtle); }

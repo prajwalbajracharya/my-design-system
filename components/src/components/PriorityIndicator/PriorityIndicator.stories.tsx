@@ -3,7 +3,7 @@ import { expect } from 'storybook/test';
 import { PriorityIndicator, PRIORITY_LEVELS } from './PriorityIndicator';
 
 const meta = {
-  title: 'Components/Priority Indicator',
+  title: 'Atoms/Priority Indicator',
   component: PriorityIndicator,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

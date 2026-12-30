@@ -9,7 +9,7 @@ Search is a field for finding content: a leading search icon, a clear X once the
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Search (run `npm run storybook` in `components/`) |
+| **Storybook** | Molecules / Search (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/Search/Search.tsx` · import `{ Search }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot of the set (Compact True/False × 8 states), no Figma file. Heights, padding, icon slots, divider and colours were measured. Every size is a component token (`component.field.*`, `component.search.*`). Two colours differ from the screenshot on purpose, see 05.
@@ -131,7 +131,7 @@ Family page: **Inputs & Forms**.
 
 **Search** · 16 instances · Compact × 2 · State × 8 · default: Compact False, Enabled, submit arrow shown.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page (`components/docs/text-fields.html`) and in Storybook (Components / Search / Component set). Columns: Instance · Compact · State · Value · Leading · Clear X · Submit arrow.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page (`components/docs/text-fields.html`) and in Storybook (Molecules / Search / Component set). Columns: Instance · Compact · State · Value · Leading · Clear X · Submit arrow.
 
 **Supporting component · .field-box** · internal bordered surface shared with Text Input and Textarea. Not published.
 **Supporting component · .icon-action** · internal round icon button (the clear X). Not published.

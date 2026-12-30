@@ -41,6 +41,18 @@ const preview: Preview = {
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: true },
+    options: {
+      // Sidebar order. A new component picks its level in its story title, e.g. 'Molecules/Search' (see README).
+      storySort: {
+        order: [
+          'Foundations', ['Design Tokens', 'Typography Tokens'],
+          'Atoms', 'Molecules', 'Organisms', 'Patterns',
+          'Kitchen Sink', ['Introduction', 'Scenarios', ['Task Review', 'Preferences', 'Employee Snapshot', 'Unit Roster'], 'All Components'],
+          'Internal',
+        ],
+        method: 'alphabetical',
+      },
+    },
 
     a11y: {
       // 'todo' - show a11y violations in the test UI only

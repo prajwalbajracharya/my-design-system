@@ -10,7 +10,7 @@ const undo = (onClick?: () => void) => (
 );
 
 const meta = {
-  title: 'Components/Inline Alert',
+  title: 'Organisms/Inline Alert',
   component: InlineAlert,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

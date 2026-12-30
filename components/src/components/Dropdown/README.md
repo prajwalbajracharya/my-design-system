@@ -9,7 +9,7 @@ A Dropdown is a floating panel that lets a person pick one or more options from 
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-15 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Dropdown. [needs input: hosted Storybook URL] |
+| **Storybook** | Organisms / Dropdown. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Dropdown/` · import `{ Dropdown, DropdownPanel, DropdownFooter }` from the package |
 
 > **Where the sizes came from.** PJ's spec sheet (anatomy, redlines, type variants, width and height behaviour, footer layouts). Every size in the redlines is used as given. Guesses: shadow geometry and colour, the dropdown border colour, the control-to-label gap (8px, measured), density 0 row height, the search field (a temporary stand-in until the Search component lands) and dark-mode values.

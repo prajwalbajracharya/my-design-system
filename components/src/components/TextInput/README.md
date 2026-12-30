@@ -9,7 +9,7 @@ A Text Input lets people enter one line of text, such as a name or an email addr
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Text Input (run `npm run storybook` in `components/`) |
+| **Storybook** | Molecules / Text Input (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/TextInput/TextInput.tsx` · import `{ TextInput }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (Compact True/False × 8 states), no Figma file. All sizes and colours were measured; sizes are component tokens (`component.field.*`). Label, helper and box come from internal parts shared with Textarea. The example value in the screenshot named a real company domain; the docs use `name@example.com` to stay brand-agnostic.
@@ -123,7 +123,7 @@ Family page: **Inputs & Forms**.
 
 **Text Input** · 16 instances · Compact × 2 · State × 8 · default: Compact False, Enabled.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page (`components/docs/text-fields.html`) and in Storybook (Components / Text Input / Component set). Columns: Instance · Compact · State · Value · Helper text · Error. Every instance: Label "Label", Required Yes, Info Yes, Leading icon Mail.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page (`components/docs/text-fields.html`) and in Storybook (Molecules / Text Input / Component set). Columns: Instance · Compact · State · Value · Helper text · Error. Every instance: Label "Label", Required Yes, Info Yes, Leading icon Mail.
 
 **Supporting component · .form-field** · internal label / info / helper wrapper, shared with Textarea. Not published.
 **Supporting component · .field-box** · internal bordered surface, shared with Textarea and Search. Not published.

@@ -9,7 +9,7 @@ A Date Range Picker is a compact button that filters a page or report by time: a
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-23 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / DateRangePicker. [needs input: hosted Storybook URL] |
+| **Storybook** | Molecules / Date Range Picker. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/DateRangePicker/` · import `{ DateRangePicker, rollingDays }` from the package |
 
 > **Where the sizes came from.** PJ's 2x screenshots (desktop with separate presets, desktop with presets in one panel, responsive). Measured and mapped to tokens: 44px calendar cells, 40px days, 40px preset rows, 32px button. Guesses: dark-mode band colour, the small-screen breakpoint, hover and pressed fills of the button.

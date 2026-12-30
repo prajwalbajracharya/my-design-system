@@ -9,7 +9,7 @@ A Time Picker is a form field for one time of day, from a list every 15 minutes 
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-23 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / TimePicker. [needs input: hosted Storybook URL] |
+| **Storybook** | Molecules / Time Picker. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/TimePicker/` · import `{ TimePicker }` from the package |
 
 > **Where the sizes came from.** PJ's two screenshots (the 15-minute list and the six-step precise flow). Precise: 80px columns, 36px rows, 288 high (measured 81, 36, 286). The list uses the design system's Dropdown rows (40 high, full width); the screenshot shows 34px rows with an inset rounded highlight [needs input: keep the Dropdown rows?]. Guesses: dark-mode values, compact, error and disabled looks (taken from Text Input).

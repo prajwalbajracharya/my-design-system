@@ -4,7 +4,7 @@ import { Fragment, type CSSProperties } from 'react';
 import { Toggle } from './Toggle';
 
 const meta = {
-  title: 'Components/Toggle',
+  title: 'Atoms/Toggle',
   component: Toggle,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },

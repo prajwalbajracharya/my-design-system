@@ -11,7 +11,7 @@ import {
 const cap = (s: string) => (s === 'ai' ? 'AI' : s[0].toUpperCase() + s.slice(1).replace('-', ' '));
 
 const meta = {
-  title: 'Components/Loading Bubbles',
+  title: 'Atoms/Loading Bubbles',
   component: LoadingBubbles,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

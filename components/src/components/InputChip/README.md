@@ -9,7 +9,7 @@ An Input Chip shows a value that a person entered into or picked for a field (a 
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-10 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Input Chip (run `npm run storybook` in `components/`) |
+| **Storybook** | Molecules / Input Chip (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/InputChip/InputChip.tsx` · import `{ InputChip }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot of the set (Enabled, Hover, Pressed, Focused), no Figma file. Height (24px), fill and the X states were measured and match existing tokens exactly. Padding, gaps and icon size are mapped to the nearest token and marked *(guess)* where the measurement was ambiguous. Candidate component tokens sit in `InputChip.css` as `--ds-input-chip-*`.
@@ -112,7 +112,7 @@ Family page: **Tags & Chips** [needs input: confirm family name; could live in "
 
 **Input Chip** · 4 instances · State × 4 · default: Enabled, tag icon shown.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page (`components/docs/tags-and-indicators.html`) and in Storybook (Components / Input Chip / Component set). Columns: Instance · State · Has icon · Label · Remove (X).
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page (`components/docs/tags-and-indicators.html`) and in Storybook (Molecules / Input Chip / Component set). Columns: Instance · State · Has icon · Label · Remove (X).
 
 **Supporting component · .icon-action** · internal round icon-only button (16px, solid fills here; 20px, transparent fills in AI Tag). Not published.
 

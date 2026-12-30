@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { InputChip } from './InputChip';
 
 const meta = {
-  title: 'Components/Input Chip',
+  title: 'Molecules/Input Chip',
   component: InputChip,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

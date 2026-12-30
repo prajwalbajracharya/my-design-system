@@ -9,7 +9,7 @@ import { Button } from '../Button/Button';
 const opts = (n: number): DropdownOption[] => Array.from({ length: n }, (_, i) => ({ value: `o${i + 1}`, label: `Option ${i + 1}` }));
 
 const meta = {
-  title: 'Components/Dropdown',
+  title: 'Organisms/Dropdown',
   component: Dropdown,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },
