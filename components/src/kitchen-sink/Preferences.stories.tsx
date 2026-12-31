@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
-import { useRef, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import { Button } from '../components/Button/Button';
 import { Checkbox } from '../components/Checkbox/Checkbox';
 import { InlineAlert } from '../components/InlineAlert/InlineAlert';
@@ -27,6 +27,8 @@ function PreferencesScreen() {
   const [toast, setToast] = useState(false);
   const save = useFakeRequest();
   const input = useRef<HTMLInputElement>(null);
+  // Unique per panel: the Light + Dark view renders this twice, and a shared name would merge the two radio groups.
+  const frequencyName = useId();
 
   const change = (patch: Partial<typeof SAVED>) => setDraft((d) => ({ ...d, ...patch }));
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
@@ -58,7 +60,7 @@ function PreferencesScreen() {
           <fieldset className="ex-fieldset">
             <legend className="type-label-lg-strong">Frequency</legend>
             {FREQUENCIES.map(([value, label]) => (
-              <Radio key={value} name="frequency" label={label} disabled={off} checked={draft.frequency === value} onChange={() => change({ frequency: value })} />
+              <Radio key={value} name={frequencyName} label={label} disabled={off} checked={draft.frequency === value} onChange={() => change({ frequency: value })} />
             ))}
             {draft.frequency !== 'instant' && <TimePicker label="Send at" value={draft.time} disabled={off} onValueChange={(time) => change({ time })} />}
           </fieldset>
