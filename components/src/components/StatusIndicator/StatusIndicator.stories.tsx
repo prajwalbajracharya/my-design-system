@@ -14,7 +14,7 @@ const ROWS: [StatusType, StatusSize, boolean, string][] = [
 ];
 
 const meta = {
-  title: 'Components/Status Indicator',
+  title: 'Atoms/Status Indicator',
   component: StatusIndicator,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

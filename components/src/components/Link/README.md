@@ -9,7 +9,7 @@ A Link takes a person to another page, section or resource. It changes the URL; 
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-07 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Link (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
+| **Storybook** | Atoms / Link (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Link/Link.tsx` · import `{ Link }` from the package |
 
 > **Where the sizes came from.** There was no Figma file to measure, only one screenshot of the set (Standalone and Inline × LG/MD/SM × Rest/Hover/Focused). Text sizes read as 16/14/12px and map to existing text styles. Icon size, icon gap and the focus-ring gap are guesses mapped to the nearest token, marked *(guess)* below. No new tokens were added; every value is an existing global, semantic or alias token.
@@ -134,7 +134,7 @@ No component tokens: Link uses global, semantic and alias tokens directly. [need
 
 ## Variants
 
-The full set is **2 styles × 3 sizes × 3 states = 18 instances**. The live grid and variants table are on the review page (`components/docs/link.html`) and in Storybook (Components / Link / Component set). No supporting (base) components: the arrow is a shared icon.
+The full set is **2 styles × 3 sizes × 3 states = 18 instances**. The live grid and variants table are on the review page (`components/docs/link.html`) and in Storybook (Atoms / Link / Component set). No supporting (base) components: the arrow is a shared icon.
 
 | Style | Use |
 |---|---|

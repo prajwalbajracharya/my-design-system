@@ -1,0 +1,67 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { byPrefix, fontFamily } from './tokenData';
+import { TextStyleTable, TypeTable } from './TokenTables';
+
+<Meta title="Foundations/Typography Tokens" />
+
+# Typography Tokens
+
+Font family, size, weight, line height and letter spacing tokens, plus the text styles built from them, rendered directly from the generated token files.
+
+Each token sets **one property only**. A text style combines a size, a line height, a weight and a letter spacing, and has one `.type-*` class. **Use the text styles in UI**; the single tokens exist to build them, and for an app to override. Text colour comes from the `color-text-*` tokens on [Design Tokens](./?path=/docs/foundations-design-tokens--docs).
+
+> The tables read `tokens/tokens.index.json` and `tokens/global.tokens.json`. After changing a token, run the build scripts listed in `tokens/AI-GUIDE.md`; a stale index means a stale page.
+
+## Text Styles
+
+Set a style with its class, or with `font: var(--text-style-text-md-font)` and the matching `letter-spacing` variable.
+
+### Text
+
+Reading text. `type-text-md` is the default.
+
+<TextStyleTable tokens={byPrefix('--text-style-text-')} />
+
+### Label
+
+UI text on controls, tabs and badges.
+
+<TextStyleTable tokens={byPrefix('--text-style-label-')} />
+
+### Titling
+
+<TextStyleTable tokens={byPrefix('--text-style-titling-')} />
+
+### Display
+
+<TextStyleTable tokens={byPrefix('--text-style-display-')} />
+
+## Font Family
+
+One family, swappable per app.
+
+<TypeTable tokens={fontFamily} property="fontFamily" />
+
+## Font Size
+
+Sets `font-size` only.
+
+<TypeTable tokens={byPrefix('--font-size-')} property="fontSize" />
+
+## Font Weight
+
+Three weights only.
+
+<TypeTable tokens={byPrefix('--font-weight-')} property="fontWeight" />
+
+## Line Height
+
+Sets `line-height` only.
+
+<TypeTable tokens={byPrefix('--line-height-')} property="lineHeight" />
+
+## Letter Spacing
+
+Relative to the font size.
+
+<TypeTable tokens={byPrefix('--letter-spacing-')} property="letterSpacing" />

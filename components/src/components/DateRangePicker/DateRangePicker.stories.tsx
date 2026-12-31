@@ -3,7 +3,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { DateRangePicker } from './DateRangePicker';
 
 const meta = {
-  title: 'Components/DateRangePicker',
+  title: 'Molecules/Date Range Picker',
   component: DateRangePicker,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },

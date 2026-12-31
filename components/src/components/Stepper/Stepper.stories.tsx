@@ -7,7 +7,7 @@ import { stepsOf } from './examples';
 const pad: CSSProperties = { padding: 'var(--space-inset-xl)' };
 
 const meta = {
-  title: 'Components/Stepper',
+  title: 'Molecules/Stepper',
   component: Stepper,
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },

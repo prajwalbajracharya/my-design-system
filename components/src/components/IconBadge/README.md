@@ -9,7 +9,7 @@ An Icon Badge is a round, non-interactive badge that holds one icon. It marks an
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Icon Badge (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
+| **Storybook** | Atoms / Icon Badge (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
 | **Code** | `components/src/components/IconBadge/IconBadge.tsx` · import `{ IconBadge }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (8 semantics × Standard/Compact/Ultra Compact). Circle sizes 36/32/24px were measured and map to `size-600/550/400`. Icon sizes were estimated from the glyph size; PJ confirmed them as final on 2026-12-11. Colours are the same `.badge-tone` as Badge. No new tokens.
@@ -95,7 +95,7 @@ Family page: **Status & Feedback Indicators**.
 
 **Icon Badge** · 24 instances · 8 semantics × 3 sizes · defaults: Neutral, Standard · AI uses the sparkle.
 
-Columns: Instance · Semantic · Size · Icon. Rows ordered by semantic, then size. Live table on the review page (`components/docs/badge.html`) and in Storybook (Components / Icon Badge / Component set).
+Columns: Instance · Semantic · Size · Icon. Rows ordered by semantic, then size. Live table on the review page (`components/docs/badge.html`) and in Storybook (Atoms / Icon Badge / Component set).
 
 Supporting component: shares **.badge-tone** with Badge (see Badge).
 

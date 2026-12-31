@@ -9,7 +9,7 @@ An Inline Alert is a short message that sits inside the page, next to what it is
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Inline Alert (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
+| **Storybook** | Organisms / Inline Alert (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
 | **Code** | `components/src/components/InlineAlert/InlineAlert.tsx` · import `{ InlineAlert }` from the package |
 
 > **Where the sizes came from.** There was no Figma file, only one 2x screenshot of the set (6 semantics × Stacked Off/On). Every fill, border, text and icon colour matched an existing alias token exactly. Heights (48px one-line, 100px stacked two-line), padding and the 32px action button were measured. Sizes and gaps are component tokens, `component.inline-alert.*`, each pointing at an existing global or semantic token. Icon size, icon gap and corner radius were the least certain measurements.
@@ -153,7 +153,7 @@ Family page: **Status & Feedback Indicators**.
 
 **Inline Alert** · 12 variants · 6 semantics × Stacked Off/On · Has Icon and Has Action are boolean properties · defaults: Core, Stacked Off, Has Icon Yes.
 
-Read the table as: one row per variant; the Instance column is the real component rendered in light and dark. The live table is on the review page (`components/docs/inline-alert-and-toast.html`) and in Storybook (Components / Inline Alert / Component set).
+Read the table as: one row per variant; the Instance column is the real component rendered in light and dark. The live table is on the review page (`components/docs/inline-alert-and-toast.html`) and in Storybook (Organisms / Inline Alert / Component set).
 
 Columns: Instance · Semantic · Has Icon · Has Action · Action · Stacked. Rows ordered by semantic (Figma order: Core/Info, Danger/Error, Pending/Warning, Success, Support/Notice, Neutral), then Stacked Off, On; three extra Core rows show Has Icon No and Has Action No ("— (hidden)").
 

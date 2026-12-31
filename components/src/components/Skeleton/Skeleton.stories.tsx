@@ -3,7 +3,7 @@ import { expect } from 'storybook/test';
 import { Skeleton, SKELETON_SHAPES, SKELETON_TEXT_SIZES } from './Skeleton';
 
 const meta = {
-  title: 'Components/Skeleton',
+  title: 'Atoms/Skeleton',
   component: Skeleton,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

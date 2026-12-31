@@ -1,0 +1,56 @@
+/* Foundations docs tables (Storybook only). Tokens only. */
+.fd-frame {
+  overflow-x: auto;
+  margin-block: var(--space-stack-lg) var(--space-stack-2xl);
+  border: var(--border-width-standard) solid var(--color-border-neutral-subtle);
+  border-radius: var(--corner-radius-200);
+  background: var(--color-background-surface-default);
+  color: var(--color-text-default);
+}
+.fd-frame:focus-visible { outline: var(--border-width-thick) solid var(--color-border-focus); }
+.fd-table { width: 100%; border-collapse: collapse; font: var(--text-style-text-md-font); text-align: start; }
+.fd-table th, .fd-table td {
+  padding: var(--space-inset-sm) var(--space-inset-md);
+  border-block-end: var(--border-width-standard) solid var(--color-border-neutral-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+.fd-table tbody tr:last-child > * { border-block-end: var(--border-width-none); }
+.fd-table thead th { background: var(--color-background-neutral-subtle); font: var(--text-style-label-md-strong-font); }
+.fd-table tbody th { font: var(--text-style-label-md-font); }
+/* The docs page has its own code font; keep token names in it, without Storybook's box. */
+.fd-table code { font-family: ui-monospace, monospace; font-size: var(--font-size-100); overflow-wrap: anywhere; }
+
+.fd-value { display: grid; }
+.fd-value__resolved { font: var(--text-style-text-sm-font); color: var(--color-text-subtle); }
+.fd-color { display: flex; gap: var(--space-inline-sm); align-items: flex-start; }
+
+/* The swatch paints its own mode's surface first, so translucent colours show as they would in use. */
+.fd-swatch {
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  width: var(--size-550);
+  height: var(--size-550);
+  border: var(--border-width-standard) solid var(--color-border-neutral-strong);
+  border-radius: var(--corner-radius-200);
+  background: var(--color-background-surface-default);
+}
+.fd-swatch > span { display: block; width: 100%; height: 100%; }
+
+.fd-ramp { display: flex; flex-wrap: wrap; gap: var(--space-stack-md) var(--space-inline-md); margin: var(--space-0); padding: var(--space-0); list-style: none; }
+.fd-ramp li { display: grid; justify-items: start; min-width: var(--size-850); font: var(--text-style-label-sm-strong-font); }
+.fd-ramp .fd-value { font: var(--text-style-text-sm-font); }
+
+.fd-bar { display: block; height: var(--size-200); background: var(--color-background-core-strong); }
+.fd-box { display: block; width: var(--size-850); height: var(--size-700); border: var(--border-width-standard) solid var(--color-border-core-strong); background: var(--color-background-core-subtle); }
+.fd-rule { display: block; width: var(--size-1000); margin-block: var(--space-stack-sm); border: var(--border-width-none) solid var(--color-border-core-strong); }
+.fd-mover { display: block; width: var(--size-200); height: var(--size-200); border-radius: var(--corner-radius-rounded); background: var(--color-background-core-strong); }
+@media (prefers-reduced-motion: no-preference) {
+  .fd-mover { animation: fd-move calc(var(--motion-duration-loop) * 2) var(--motion-easing-standard) infinite alternate; }
+}
+@keyframes fd-move { to { transform: translateX(var(--size-1000)); } }
+
+.fd-sample { font: var(--text-style-text-lg-font); }
+.fd-sample--fontSize { line-height: normal; white-space: nowrap; }
+.fd-sample--lineHeight { display: block; background: var(--color-background-core-subtle); }

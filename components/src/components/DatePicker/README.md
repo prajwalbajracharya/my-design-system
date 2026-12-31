@@ -9,7 +9,7 @@ A Date Picker is a form field for one date. People type it or pick it from a cal
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-23 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / DatePicker. [needs input: hosted Storybook URL] |
+| **Storybook** | Molecules / Date Picker. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/DatePicker/` · import `{ DatePicker }` from the package |
 
 > **Where the sizes came from.** PJ's 2x screenshots ("Only calendar dropdown" and the responsive Birthdate flow). The field is the shared Text Input box; the calendar is the same one as in Date Range Picker. Guesses: compact, error and disabled looks (taken from Text Input) and the small-screen breakpoint.

@@ -19,7 +19,7 @@ const actions = (onClick = fn()): ActionBarAction[] => [
 const pad: CSSProperties = { padding: 'var(--space-inset-xl)' };
 
 const meta = {
-  title: 'Components/Action Bar',
+  title: 'Organisms/Action Bar',
   component: ActionBar,
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },

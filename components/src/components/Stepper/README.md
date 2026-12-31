@@ -9,7 +9,7 @@ A Stepper shows where a person is in a multi-step flow (a setup wizard, a long f
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Stepper (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
+| **Storybook** | Molecules / Stepper (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Stepper/Stepper.tsx` · import `{ Stepper }` from the package |
 
 > **Where the sizes came from.** One screenshot (2x export) of the set: "# of steps" 3, 4, 5 and 6, each with step 1 complete, step 2 current and the rest upcoming. Colours were sampled and match existing tokens exactly. The segment height uses the existing `component-size-stepper-segment-height` token (6px). Gaps and text styles were measured and mapped to the nearest token; uncertain values are marked *(guess)*.
@@ -145,7 +145,7 @@ import { Stepper } from '@my-ds/components';
 
 ## Variants
 
-The Figma set has **4 instances** ("# of steps" = 3, 4, 5, 6), each showing all three step states. Code adds **clickable completed steps** in Enabled, Hover and Focused (3 more instances on the review page). The live set and the variants table (light and dark) are on the review page (`components/docs/progress-and-stepper.html`) and in Storybook (Components / Stepper / Component set).
+The Figma set has **4 instances** ("# of steps" = 3, 4, 5, 6), each showing all three step states. Code adds **clickable completed steps** in Enabled, Hover and Focused (3 more instances on the review page). The live set and the variants table (light and dark) are on the review page (`components/docs/progress-and-stepper.html`) and in Storybook (Molecules / Stepper / Component set).
 
 Supporting components (internal): **StepIndicator** (Complete / Current / Upcoming) and **ProgressTrack** (segment thickness).
 

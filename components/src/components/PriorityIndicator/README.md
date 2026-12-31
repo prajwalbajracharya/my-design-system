@@ -9,7 +9,7 @@ A Priority Indicator shows how urgent a task, ticket or request is, as a coloure
 | **Version** | 0.1.1 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Priority Indicator (run `npm run storybook` in `components/`) |
+| **Storybook** | Atoms / Priority Indicator (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/PriorityIndicator/PriorityIndicator.tsx` · import `{ PriorityIndicator }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (High, Medium, Low), no Figma file. Text (14px), chevron glyphs (9px wide) and the 4px gap were measured; High and Low match existing tokens exactly; Medium is one step darker for contrast. Icon box size is a guess. Candidate component tokens sit in `PriorityIndicator.css` as `--ds-priority-*`.
@@ -83,7 +83,7 @@ Family page: **Status & Feedback Indicators**.
 
 **Priority Indicator** · 3 instances · Priority × 3.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Priority Indicator / Component set). Columns: Instance · Priority · Icon · Label.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Atoms / Priority Indicator / Component set). Columns: Instance · Priority · Icon · Label.
 
 ## 08 Accessibility
 

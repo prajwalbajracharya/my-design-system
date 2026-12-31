@@ -4,7 +4,7 @@ import { Fragment, type CSSProperties } from 'react';
 import { Radio } from './Radio';
 
 const meta = {
-  title: 'Components/Radio',
+  title: 'Atoms/Radio',
   component: Radio,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },

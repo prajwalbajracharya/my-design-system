@@ -9,7 +9,7 @@ A Tag labels content with a keyword or category that the person can remove: rect
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-10 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Tag (run `npm run storybook` in `components/`) |
+| **Storybook** | Atoms / Tag (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/Tag/Tag.tsx` · import `{ Tag }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (Enabled, Hover, Pressed, Focused, Disabled), no Figma file. Height (24px), border, padding, gap, the focus ring and all colours were measured. The light hover fill (#FAFAFA) had no token, so two component tokens were added: `component-color-background-tag-hover` and `-tag-pressed` (dark values are guesses). Candidate size tokens sit in `Tag.css` as `--ds-tag-*`.
@@ -101,7 +101,7 @@ Family page: **Tags & Chips** [needs input: confirm family name].
 
 **Tag** · 5 instances · State × 5 · default: Enabled.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Tag / Component set). Columns: Instance · State · Label · Remove (X).
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Atoms / Tag / Component set). Columns: Instance · State · Label · Remove (X).
 
 ## 08 Accessibility
 

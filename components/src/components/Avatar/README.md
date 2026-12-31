@@ -9,7 +9,7 @@ An Avatar represents a person as their initials in a circle, in eight sizes from
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Avatar (run `npm run storybook` in `components/`) |
+| **Storybook** | Atoms / Avatar (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/Avatar/Avatar.tsx` · import `{ Avatar }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot with sizes and usage notes, no Figma file. Circle sizes are given in the screenshot and match the size tokens; fill (#C7D6DE) and initials (#233A45) match `accent-6` tokens exactly. Initials sizes were measured; 2XL and 4XL fall between font-size tokens; the nearest tokens were accepted on 2026-12-11. Photo support is an addition, kept. Candidate component tokens sit in `Avatar.css` as `--ds-avatar-*`.
@@ -111,7 +111,7 @@ Family page: **Avatars**.
 
 **Avatar** · 8 instances · Size × 8 · default: MD.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Avatar / Component set). Columns: Instance · Size · px · Initials · Usage.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Atoms / Avatar / Component set). Columns: Instance · Size · px · Initials · Usage.
 
 ## 08 Accessibility
 

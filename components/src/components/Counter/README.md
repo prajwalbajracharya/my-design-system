@@ -9,7 +9,7 @@ A Counter shows how many items something holds, as a small pill with a list icon
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Counter (run `npm run storybook` in `components/`) |
+| **Storybook** | Atoms / Counter (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/Counter/Counter.tsx` · import `{ Counter }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (Type × Semantic, number "2"), no Figma file. Height (20px), width with one digit (33px) and all Subtle fills were measured and match tokens exactly. Icon size, gap and text size were best guesses, accepted as final on 2026-12-11. Prominent fills for Success, Warning and Critical are one step darker than the screenshot (see 05). Candidate component tokens sit in `Counter.css` as `--ds-counter-*`.
@@ -99,7 +99,7 @@ Family page: **Status & Feedback Indicators**.
 
 **Counter** · 10 instances · Type × 2 · Semantic × 5 · default: Subtle, Neutral.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Counter / Component set). Columns: Instance · Type · Semantic · Icon · Value.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Atoms / Counter / Component set). Columns: Instance · Type · Semantic · Icon · Value.
 
 ## 08 Accessibility
 

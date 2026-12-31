@@ -9,7 +9,7 @@ A Button starts an action in the current view, such as saving, submitting or ope
 | **Version** | 0.4.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Button (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
+| **Storybook** | Atoms / Button (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Button/Button.tsx` · import `{ Button }` from the package |
 
 > **Where the sizes came from.** There was no Figma file to measure, only two screenshots. Sizes were inferred and mapped to the nearest existing token, and PJ approved them as they are (2026-12-01). To change one later, edit the token reference in `scripts/build_global.py` (component `button` group) and rebuild; the component follows.
@@ -182,7 +182,7 @@ Button labels are Regular (400), per PJ. They use the `label-*-regular` text sty
 
 ## Variants
 
-The full set is **5 types × 3 sizes × 6 states × 4 icon layouts = 360 instances**. The live grid and variants table are on the review page (`components/docs/button.html`) and in Storybook (Components / Button / Component set). Supporting component **.Button content**: 3 sizes × 5 content colours × 4 icon layouts = 60 instances, plus the loader.
+The full set is **5 types × 3 sizes × 6 states × 4 icon layouts = 360 instances**. The live grid and variants table are on the review page (`components/docs/button.html`) and in Storybook (Atoms / Button / Component set). Supporting component **.Button content**: 3 sizes × 5 content colours × 4 icon layouts = 60 instances, plus the loader.
 
 | Type | Content colour (base) | Use |
 |---|---|---|
@@ -194,7 +194,7 @@ The full set is **5 types × 3 sizes × 6 states × 4 icon layouts = 360 instanc
 
 ### Destructive button
 
-**3 types × 3 sizes × 6 states × 4 icon layouts = 216 instances**, shown in its own table on the review page and in Storybook (Components / Button / Destructive · Component set).
+**3 types × 3 sizes × 6 states × 4 icon layouts = 216 instances**, shown in its own table on the review page and in Storybook (Atoms / Button / Destructive · Component set).
 
 | Type | Code | Content colour (base) | Use |
 |---|---|---|---|

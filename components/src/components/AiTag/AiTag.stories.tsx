@@ -3,7 +3,7 @@ import { expect, fn, userEvent } from 'storybook/test';
 import { AiTag } from './AiTag';
 
 const meta = {
-  title: 'Components/AI Tag',
+  title: 'Molecules/AI Tag',
   component: AiTag,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

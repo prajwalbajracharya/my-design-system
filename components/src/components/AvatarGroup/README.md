@@ -9,7 +9,7 @@ An Avatar Group shows a few people as overlapping avatars, with a "+N" chip when
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Avatar Group (run `npm run storybook` in `components/`) |
+| **Storybook** | Molecules / Avatar Group (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/AvatarGroup/AvatarGroup.tsx` · import `{ AvatarGroup }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (Size × Overflow), no Figma file. Avatar sizes (28/36/40), overlaps (4/4/6px) and the overflow fill (#E5EFFF) were measured and match existing tokens exactly, including the `component-avatar-group-*` tokens that already existed. The 2px ring was measured. Overflow behaviour (how many to show) was a best guess, accepted as final on 2026-12-11.
@@ -90,7 +90,7 @@ Family page: **Avatars**.
 
 **Avatar Group** · 6 instances · Size × 3 · Overflow × 2 · default: MD, Overflow False.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Avatar Group / Component set). Columns: Instance · Size · Overflow · Avatars shown · Overlap.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Molecules / Avatar Group / Component set). Columns: Instance · Size · Overflow · Avatars shown · Overlap.
 
 ## 08 Accessibility
 

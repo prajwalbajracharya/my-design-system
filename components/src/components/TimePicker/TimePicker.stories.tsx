@@ -3,7 +3,7 @@ import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import { TimePicker } from './TimePicker';
 
 const meta = {
-  title: 'Components/TimePicker',
+  title: 'Molecules/Time Picker',
   component: TimePicker,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },

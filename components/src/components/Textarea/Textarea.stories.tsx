@@ -7,7 +7,7 @@ const HELPER = 'This is helper text that should not exceed two lines.';
 const VALUE = 'This is a text area that can span multiple lines and expand if needed';
 
 const meta = {
-  title: 'Components/Textarea',
+  title: 'Molecules/Textarea',
   component: Textarea,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },

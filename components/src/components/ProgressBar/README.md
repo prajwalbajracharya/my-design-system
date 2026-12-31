@@ -9,7 +9,7 @@ A Progress Bar shows how far a task with a known length has got (an upload, an i
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Progress Bar (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
+| **Storybook** | Molecules / Progress Bar (run `npm run storybook` in `components/`). [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/ProgressBar/ProgressBar.tsx` · import `{ ProgressBar }` from the package |
 
 > **Where the sizes came from.** There was no Figma file, only one screenshot of the set (4 semantics × 3 label layouts × 2 sizes) exported at 2x. Colours were sampled from it and match existing tokens exactly (fills are the role's 500 step, text is the role's text token). Bar thickness, spacing and text styles were measured from the screenshot and mapped to the nearest token; anything not certain is marked *(guess)*. Track thickness lives in local CSS variables for now (candidate component tokens, see 05).
@@ -160,7 +160,7 @@ Compact only changes the bar thickness; the text is the same size in both (as in
 
 ## Variants
 
-The Figma set is **4 semantics × 3 label layouts × 2 sizes = 24 instances**, plus **4 indeterminate** instances (Info × Label Top/Bottom × 2 sizes) added in code. The live set and the variants table (light and dark) are on the review page (`components/docs/progress-and-stepper.html`) and in Storybook (Components / Progress Bar / Component set).
+The Figma set is **4 semantics × 3 label layouts × 2 sizes = 24 instances**, plus **4 indeterminate** instances (Info × Label Top/Bottom × 2 sizes) added in code. The live set and the variants table (light and dark) are on the review page (`components/docs/progress-and-stepper.html`) and in Storybook (Molecules / Progress Bar / Component set).
 
 | Label layout | Use |
 |---|---|

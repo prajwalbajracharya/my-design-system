@@ -9,7 +9,7 @@ A Skeleton is a grey placeholder in the shape of content that is still loading: 
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Skeleton (run `npm run storybook` in `components/`) |
+| **Storybook** | Atoms / Skeleton (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/Skeleton/Skeleton.tsx` · import `{ Skeleton }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (Rectangle, Circle, Text in SM/MD/LG), no Figma file. Measured: Rectangle 80 × 40px with 4px corners, Circle 24px, Text bars 80px wide and as tall as the font size (12/14/16px), fully rounded, 20px apart. Fill #E6E6E6 = existing `component-color-background-skeleton-base`. The pulse animation, multi-line behaviour and default text width are *guesses*. New tokens: `component-skeleton-*`.
@@ -96,7 +96,7 @@ Family page: **Status & Feedback Indicators** [needs input: or a "Loading" famil
 
 **Skeleton** · 5 instances · Shape × 3 · Text size × 3 · default: Rectangle.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Components / Skeleton / Component set). Columns: Instance · Shape · Text size · Size · Corners.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page and in Storybook (Atoms / Skeleton / Component set). Columns: Instance · Shape · Text size · Size · Corners.
 
 ## 08 Accessibility
 

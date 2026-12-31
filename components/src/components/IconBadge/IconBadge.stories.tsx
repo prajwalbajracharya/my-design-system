@@ -12,7 +12,7 @@ const SEMANTIC_LABEL: Record<string, string> = {
 const SIZES: [IconBadgeSize, string][] = [['standard', 'Standard'], ['compact', 'Compact'], ['ultra-compact', 'Ultra Compact']];
 
 const meta = {
-  title: 'Components/Icon Badge',
+  title: 'Atoms/Icon Badge',
   component: IconBadge,
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },

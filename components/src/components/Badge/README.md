@@ -9,7 +9,7 @@ A Badge is a small, non-interactive label that shows the status or category of s
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Badge (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
+| **Storybook** | Atoms / Badge (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
 | **Code** | `components/src/components/Badge/Badge.tsx` · import `{ Badge }` from the package |
 
 > **Where the sizes came from.** There was no Figma file, only one 2x screenshot of the set (8 semantics × Standard/Compact). Heights (26px and 20px) and colours were measured from it; every fill and border colour matched an existing alias token exactly. Padding, gap and icon size were estimated and mapped to the nearest token; PJ confirmed them as final on 2026-12-11. No new tokens were added: candidate component tokens sit in `Badge.css` as `--ds-badge-*` (sizes now confirmed; they can move to `component.tokens.json`).
@@ -143,7 +143,7 @@ Family page: **Status & Feedback Indicators**.
 
 **Badge** · 32 instances · 8 semantics × 2 sizes × Has Icon Yes/No · defaults: Neutral, Standard, no icon. AI always adds the trailing sparkle.
 
-Read the table as: one row per variant; the Instance column is the real component rendered in light and dark. The live table is on the review page (`components/docs/badge.html`) and in Storybook (Components / Badge / Component set).
+Read the table as: one row per variant; the Instance column is the real component rendered in light and dark. The live table is on the review page (`components/docs/badge.html`) and in Storybook (Atoms / Badge / Component set).
 
 Columns: Instance · Semantic · Size · Has Icon · AI sparkle · Label. Rows ordered by semantic, then size, then icon.
 

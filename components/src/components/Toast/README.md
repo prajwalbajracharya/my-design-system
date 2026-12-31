@@ -9,7 +9,7 @@ A Toast is a short, temporary message about something the app just did, shown ab
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Toast (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
+| **Storybook** | Organisms / Toast (run `npm run storybook` in `components/`). Hosted: Design System Storybook artifact. |
 | **Code** | `components/src/components/Toast/Toast.tsx` · import `{ Toast }` from the package |
 
 > **Where the sizes came from.** There was no Figma file, only one 2x screenshot of the set (Success, Warning, Error, Info). Every fill, bar, text and icon colour matched an existing alias token exactly. Width (480px, now the max width), height (64px one line), padding, the 4px bar and the 24px icon were measured. All sizes and gaps are component tokens, `component.toast.*`. No shadow for now (no shadow tokens yet).
@@ -146,7 +146,7 @@ Family page: **Status & Feedback Indicators**.
 
 **Toast** · 4 variants · Success, Pending (Warning), Danger (Error), Core (Info) · each shown with an action ("Undo"; "Retry" for Danger) and close · default Core · shown in a Toast Region.
 
-Read the table as: one row per variant; the Instance column is the real component rendered in light and dark. The live table is on the review page (`components/docs/inline-alert-and-toast.html`) and in Storybook (Components / Toast / Component set).
+Read the table as: one row per variant; the Instance column is the real component rendered in light and dark. The live table is on the review page (`components/docs/inline-alert-and-toast.html`) and in Storybook (Organisms / Toast / Component set).
 
 Columns: Instance · Semantic · Icon · Action · Has Close. Rows in Figma order.
 

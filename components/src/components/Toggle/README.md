@@ -9,7 +9,7 @@ A Toggle (switch) turns one setting on or off, and the change takes effect immed
 | **Version** | 0.2.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Toggle; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
+| **Storybook** | Atoms / Toggle; base part in Internal / Selection control base parts. [needs input: hosted Storybook URL] |
 | **Code** | `components/src/components/Toggle/Toggle.tsx` · import `{ Toggle }` from the package |
 
 > **Where the sizes came from.** Two 2x screenshots: the public set (Label Right / Left × Off / On × 5 states) and the hidden switch set. Track, thumb, focus ring and every track colour were measured and match in light mode. The thumb's faint shadow is left out (no shadow tokens yet). PJ made the Off track darker for contrast and accepted the dark-mode values (2026-12-11).

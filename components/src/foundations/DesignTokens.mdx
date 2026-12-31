@@ -1,0 +1,119 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { byPrefix, motionDuration, motionEasing, tokens } from './tokenData';
+import { ColorTable, RampTable, ValueTable } from './TokenTables';
+
+<Meta title="Foundations/Design Tokens" />
+
+# Design Tokens
+
+Colour, spacing, sizing, shape and motion tokens, rendered directly from the generated token files so this page always reflects what ships. Fonts and text styles are on [Typography Tokens](./?path=/docs/foundations-typography-tokens--docs).
+
+Use the highest layer that fits: a **component** token inside its component, then an **alias** or **semantic** token, and a **global** step only when nothing else fits. Write the token name, never the value it holds today: `var(--color-text-default)`.
+
+> The tables read `tokens/tokens.index.json` and `tokens/global.tokens.json`. After changing a token, run the build scripts listed in `tokens/AI-GUIDE.md`; a stale index means a stale page.
+
+## Colour
+
+Every colour has a light and a dark value. The small print is the value the reference resolves to today.
+
+### Background
+
+<ColorTable tokens={byPrefix('--color-background-', 'alias')} />
+
+### Border
+
+<ColorTable tokens={byPrefix('--color-border-', 'alias')} />
+
+### Text
+
+<ColorTable tokens={byPrefix('--color-text-', 'alias')} />
+
+### Icon
+
+<ColorTable tokens={byPrefix('--color-icon-', 'alias')} />
+
+### AI gradient
+
+<ColorTable tokens={byPrefix('--color-gradient-', 'alias')} />
+
+### Chart
+
+<ColorTable tokens={byPrefix('--color-chart-', 'alias')} />
+
+### Shadow
+
+<ColorTable tokens={byPrefix('--color-shadow-', 'alias')} />
+
+## Spacing
+
+Padding and gaps. Start with the semantic tokens; the global steps are what they point at.
+
+### Semantic spacing
+
+<ValueTable tokens={byPrefix('--space-', 'semantic')} kind="length" />
+
+### Global spacing
+
+<ValueTable tokens={byPrefix('--space-', 'global')} kind="length" />
+
+## Sizing
+
+Widths and heights, never padding or gaps.
+
+### Size
+
+<ValueTable tokens={byPrefix('--size-')} kind="length" />
+
+### Icon size
+
+<ValueTable tokens={byPrefix('--icon-size-')} kind="length" />
+
+### Dot size
+
+<ValueTable tokens={byPrefix('--dot-size-')} kind="length" />
+
+## Shape
+
+### Corner radius
+
+<ValueTable tokens={byPrefix('--corner-radius-')} kind="radius" />
+
+### Border width
+
+<ValueTable tokens={byPrefix('--border-width-')} kind="border" />
+
+## Motion
+
+The duration previews run at a quarter of the speed so the difference is visible. They stay still when your system asks for reduced motion.
+
+### Duration
+
+<ValueTable tokens={motionDuration} kind="duration" />
+
+### Easing
+
+<ValueTable tokens={motionEasing} kind="easing" />
+
+## Component tokens
+
+Each belongs to one component. Use it only inside that component.
+
+### Component colours
+
+<ColorTable tokens={byPrefix('--component-color-')} />
+
+### Component sizes
+
+<ValueTable tokens={tokens.filter((t) => t.layer === 'component' && t.type !== 'color')} kind="none" />
+
+## Theme roles
+
+Not for direct use in UI. An app is re-themed here, by pointing a role at another palette in `theme.tokens.json`; every alias above follows.
+
+<RampTable tokens={tokens.filter((t) => t.layer === 'theme')} />
+
+## Global palettes
+
+Not for direct use in UI. Raw colours that the theme roles, accents and charts reference.
+
+<RampTable tokens={byPrefix('--color-', 'global')} />

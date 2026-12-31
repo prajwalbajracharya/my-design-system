@@ -3,7 +3,7 @@ import { expect } from 'storybook/test';
 import { Counter, COUNTER_SEMANTICS, COUNTER_VARIANTS } from './Counter';
 
 const meta = {
-  title: 'Components/Counter',
+  title: 'Atoms/Counter',
   component: Counter,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

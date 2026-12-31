@@ -9,7 +9,7 @@ A Textarea lets people enter several lines of text, such as a note or a descript
 | **Version** | 0.1.0 |
 | **Last updated** | 2026-12-11 |
 | **Figma** | [needs input: Figma link] |
-| **Storybook** | Components / Textarea (run `npm run storybook` in `components/`) |
+| **Storybook** | Molecules / Textarea (run `npm run storybook` in `components/`) |
 | **Code** | `components/src/components/Textarea/Textarea.tsx` · import `{ Textarea }` from the package |
 
 > **Where the sizes came from.** One 2x screenshot (8 states, no Compact property), no Figma file. Sizes are component tokens (`component.field.*`, `component.textarea.*`).
@@ -86,7 +86,7 @@ Family page: **Inputs & Forms**.
 
 **Textarea** · 8 instances · State × 8 · default: Enabled.
 
-Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page (`components/docs/text-fields.html`) and in Storybook (Components / Textarea / Component set). Columns: Instance · State · Value · Helper text · Error.
+Read the table as: one row per variant; the Instance column is the real component in light and dark. Live table on the review page (`components/docs/text-fields.html`) and in Storybook (Molecules / Textarea / Component set). Columns: Instance · State · Value · Helper text · Error.
 
 **Supporting component · .form-field**, **.field-box** · shared with Text Input. Not published.
 

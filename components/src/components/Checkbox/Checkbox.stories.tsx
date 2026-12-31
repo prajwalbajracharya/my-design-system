@@ -4,7 +4,7 @@ import { Fragment, useState, type CSSProperties } from 'react';
 import { Checkbox } from './Checkbox';
 
 const meta = {
-  title: 'Components/Checkbox',
+  title: 'Atoms/Checkbox',
   component: Checkbox,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },

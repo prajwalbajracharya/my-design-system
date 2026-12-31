@@ -8,7 +8,7 @@ const HELPER = 'This is helper text that should not exceed two lines.';
 const VALUE = 'name@example.com';
 
 const meta = {
-  title: 'Components/Text Input',
+  title: 'Molecules/Text Input',
   component: TextInput,
   tags: ['autodocs'],
   parameters: { a11y: { test: 'error' } },
