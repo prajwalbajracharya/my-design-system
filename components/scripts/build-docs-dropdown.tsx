@@ -12,7 +12,7 @@ import { marked } from 'marked';
 import { Dropdown, type DropdownOption } from '../src/components/Dropdown/Dropdown';
 import { DropdownFooter } from '../src/components/Dropdown/DropdownFooter';
 import { DropdownItem, type DropdownItemControl } from '../src/internal/DropdownItem/DropdownItem';
-import { DropdownSearchField } from '../src/internal/DropdownSearchField/DropdownSearchField';
+import { Search } from '../src/components/Search/Search';
 
 const root = resolve(process.cwd());
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
@@ -74,7 +74,7 @@ const footers: [string, string, ReactNode][] = [
   ['Inline · Overflow=Yes', '3 buttons', <DropdownFooter data-overflow="" onSaveAsDefault={noop} onClear={noop} onApply={noop} />],
   ['Inline · Disabled', '3 buttons', <DropdownFooter disabled onSaveAsDefault={noop} onClear={noop} onApply={noop} />],
 ];
-const search = (v: string) => <div style={{ width: 254 }}><DropdownSearchField aria-label="Search" placeholder="Search" value={v} onValueChange={noop} /></div>;
+const search = (v: string) => <div style={{ width: 254 }}><Search compact showSubmit={false} aria-label="Search" value={v} onChange={noop} /></div>;
 
 const labelled = (title: string, note: string, node: ReactNode) => (
   <figure style={{ margin: 0, display: 'grid', gap: 'var(--space-stack-sm)', alignContent: 'start' }}>
@@ -95,7 +95,7 @@ function Canvas({ mode }: { mode: 'light' | 'dark' }) {
         </div>
         <section className="panel">
           <header className="panel__head"><h4>Base/hidden components</h4><span className="pill">INTERNAL</span></header>
-          <p className="panel__sub">.list-item: control × selected as columns, states as rows. .search (temporary stand-in). .dropdown-footer layouts.</p>
+          <p className="panel__sub">.list-item: control × selected as columns, states as rows. .search = the public Search, Compact, no submit. .dropdown-footer layouts.</p>
           <div className="dashed" style={{ display: 'grid', gap: 'var(--space-stack-lg)' }}>
             <ItemGrid />
             <div style={{ display: 'flex', gap: 'var(--space-inline-lg)' }}>{search('')}{search('Michael Fox')}</div>
@@ -174,8 +174,8 @@ function Variants() {
       <p className="summary">6 instances · Layout Inline / Stacked, 3 / 2 / 1 buttons, Overflow · Figma hidden; exported as DropdownFooter for custom panels</p>
       <Table head={['Layout', 'Buttons', 'Save as default', 'Clear', 'Apply']} rows={footers.map(([l, b, f]) => [f, l, b, b === '3 buttons' ? 'Tertiary Prominent' : '— (hidden)', b === '1 button' ? '— (hidden)' : 'Tertiary Subtle', 'Primary'])} />
 
-      <h3>Supporting component · .search (temporary)</h3>
-      <p className="summary">2 instances · stand-in for Search Input Compact until the Search component lands · internal</p>
+      <h3>Supporting component · Search (Compact)</h3>
+      <p className="summary">2 instances · the public Search component, compact, showSubmit off · documented on its own page</p>
       <Table head={['Value', 'Clear button']} rows={[[search(''), 'Empty (placeholder)', 'No'], [search('Michael Fox'), '"Michael Fox"', 'Yes']]} />
     </>
   );
@@ -226,7 +226,10 @@ const compCss = [
   'src/internal/SelectionControl/SelectionControl.css',
   'src/internal/CheckboxBox/CheckboxBox.css',
   'src/internal/RadioDot/RadioDot.css',
-  'src/internal/DropdownSearchField/DropdownSearchField.css',
+  'src/components/LoadingBubbles/LoadingBubbles.css',
+  'src/internal/IconAction/IconAction.css',
+  'src/internal/FieldBox/FieldBox.css',
+  'src/components/Search/Search.css',
   'src/internal/DropdownItem/DropdownItem.css',
   'src/components/Dropdown/Dropdown.css',
 ].map(read).join('\n');

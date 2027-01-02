@@ -30,6 +30,8 @@
   padding: var(--component-dropdown-search-padding-block) var(--component-dropdown-search-padding-inline);
   border-block-end: var(--border-width-standard) solid var(--component-color-border-divider);
 }
+/* The search field never sets the panel width: the options do. */
+.ds-dropdown__search .ds-search__input { width: 0; flex: 1 1 auto; }
 
 .ds-dropdown__body {
   flex: 1 1 auto;
